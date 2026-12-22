@@ -17,19 +17,19 @@ body{background:linear-gradient(180deg,var(--bg2),var(--bg) 560px) var(--bg);col
 body[data-shop="HC"]{--acc:#e3bc5e}
 /* 單店標誌：左邊顯示所選分店 logo，右邊大字顯示該店單剪價錢（NB HK$70／HC HK$80）；滑動切換掣只顯示店名及地區 */
 .top .lang-pill{margin-left:0}
-.lang-pill{position:relative;display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:0 16px;min-height:42px;cursor:pointer;
+.lang-pill{position:relative;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:0 12px;min-height:30px;cursor:pointer;
 background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));
 border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28)}
-.lang-pill .lang-word{font-weight:800;font-size:13.5px;letter-spacing:.02em;color:var(--ink)}
+.lang-pill .lang-word{font-weight:800;font-size:12.5px;letter-spacing:.02em;color:var(--ink)}
 .lang-pill .lang-chev{color:var(--muted);font-size:11px;pointer-events:none}
 /* 按鈕只顯示 Language；原生下拉覆蓋整個按鈕，點按後才顯示語言選項 */
 #langSel{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;cursor:pointer;appearance:none;-webkit-appearance:none;outline:none}
 #langSel option{color:#122036;background:#fff}
 .lang-pill:focus-within{outline:2px solid var(--acc);outline-offset:2px}
-@media(max-width:480px){.lang-pill{padding:0 14px;gap:6px}.lang-pill .lang-word{font-size:13px}}
+@media(max-width:480px){.lang-pill{padding:0 12px;gap:6px}.lang-pill .lang-word{font-size:12.5px}}
 /* NB / HC 動態玻璃（Liquid Glass）左右滑動切換 */
-.switcher{position:sticky;top:58px;z-index:19;padding:10px 0 2px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 92%,transparent) 78%,transparent);backdrop-filter:blur(10px);border-radius:0 0 18px 18px}
+.switcher{position:sticky;top:48px;z-index:19;padding:10px 0 2px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 92%,transparent) 78%,transparent);backdrop-filter:blur(10px);border-radius:0 0 18px 18px}
 .switch-track{--thumb:0px;position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:999px;padding:5px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent;
 background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 45%,rgba(255,255,255,.11) 80%,rgba(255,255,255,.04));
 border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(20px) saturate(190%);-webkit-backdrop-filter:blur(20px) saturate(190%);
@@ -182,7 +182,6 @@ details[open] summary::after{content:"－"}details p{margin:0 0 16px;color:var(-
 .follow .go{margin-top:12px;font-weight:800;color:var(--acc);font-size:14px}
 footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 42px;text-align:center;color:var(--muted);font-size:14px}
 footer .b{font-weight:800;color:var(--ink);margin-bottom:6px}
-@media(max-width:560px){.lang-pill{padding:0 11px}}
 /* ===== 定版結構（色彩多）：單店 logo＋大價錢下「只做單剪，專注剪髮」標語＋說明，其後標籤／營業狀態＋剪髮流程三步卡＋時間表直接展開可見；地址卡保留、卡下加橙色導航按鈕，再下 WhatsApp（左，無綠底綠圖標）／電話 6333 0567（右，無綠底綠圖標）縮小並排，整組移到時間表日曆下面，上方不再重複地址小字；常見問題／追蹤聯絡摺疊 ===== */
 .hs-hours{display:none}
 /* 地址卡＋導航按鈕整組移到時間表日曆下面（JS搬移同一組節點） */
@@ -237,9 +236,10 @@ body .mini-flow-head{margin-top:0;padding-top:0;border-top:0}
 .mini-step{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.4}
 .mini-step .n{display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:14px}
 @media(max-width:480px){body .mini{padding:14px}.mini-step{font-size:12.5px;padding:9px 4px}.mini-tag{font-size:13px;padding:5px 10px}}
-/* 分享按鈕：小按鈕放在頂部 Language 左手邊同一行；系統分享，唔支援就複製正式網站連結 */
+/* 分享按鈕：放在頂部 Language 左手邊同一行，與 Language 同邊框（玻璃）、同高度（30px）、同內距及字體大小；系統分享，唔支援就複製正式網站連結 */
 .share-row{margin-left:auto;line-height:1}
-.share-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,var(--acc) 65%,transparent);background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--muted);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;min-height:30px}
+.share-btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:0 12px;font-size:12.5px;font-weight:800;color:var(--ink);min-height:30px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28)}
+.share-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .share-btn:active{transform:scale(.97)}
 .share-btn svg{width:14px;height:14px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 .share-toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);z-index:50;background:#f4f1ea;color:#122036;font-weight:800;font-size:15px;padding:12px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
@@ -265,7 +265,7 @@ backdrop-filter:blur(7px) saturate(170%);-webkit-backdrop-filter:blur(7px) satur
 .mag-name{font-size:19px;font-weight:900;line-height:1.3;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#888) 24%,rgba(10,21,38,.72));border:1.5px solid color-mix(in srgb,var(--c,#888) 65%,transparent);border-radius:999px;padding:4px 13px;white-space:nowrap}
 .mag-empty{color:#dbe6f5;font-weight:800;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 /* 切換掣黏頂時用實底＋下方間距，logo／價錢捲到下面時完整遮住，不再半露被切 */
-body .switcher{top:60px;padding:8px 0 14px;background:color-mix(in srgb,var(--bg2) 96%,transparent);backdrop-filter:blur(12px);border-radius:0 0 18px 18px}
+body .switcher{top:48px;padding:8px 0 14px;background:color-mix(in srgb,var(--bg2) 96%,transparent);backdrop-filter:blur(12px);border-radius:0 0 18px 18px}
 body .hero{padding-top:22px}
 </style></head>
 <body data-shop="NB">
