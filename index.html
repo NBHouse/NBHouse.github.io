@@ -126,13 +126,11 @@ section{padding:40px 0 2px;scroll-margin-top:64px}h2{font-size:25px;margin:0 0 6
 .day .today-tag{display:inline-block;font-size:10px;font-weight:800;color:var(--acc-ink);background:var(--acc);border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:2px}
 .day .names{margin-top:5px;display:flex;flex-direction:column;gap:3px}
 .day .name{font-size:13.5px;font-weight:900;line-height:1.3;letter-spacing:.01em;word-break:normal;overflow-wrap:normal;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#888) 17%,transparent);border:1px solid color-mix(in srgb,var(--c,#888) 42%,transparent);border-radius:7px;padding:2px 5px}
-.today-line{margin:0 0 10px;padding:9px 10px 10px;border:1.5px solid var(--acc);border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,var(--soft));font-size:14.5px;font-weight:800;text-align:center;line-height:1.45}
+/* 今日上班同事：無邊框、無背景色，標題一行、名字下一行（名字保留各自固定顏色） */
+.today-line{width:fit-content;max-width:100%;margin:0 auto 8px;padding:2px 6px 3px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:13.5px;font-weight:800;text-align:center;line-height:1.35;color:#fff}
 .today-line .today-title{display:block;white-space:nowrap}
-.today-line .today-names{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:7px}
-.today-line .nm{display:inline-block;margin:0;font-weight:900;font-size:15.5px;line-height:1.3;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#888) 20%,transparent);border:1px solid color-mix(in srgb,var(--c,#888) 55%,transparent);border-radius:999px;padding:1px 10px;white-space:nowrap}
-.legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
-.legend .chip{font-size:13.5px;font-weight:900;padding:5px 12px;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#888) 15%,transparent);border:1px solid color-mix(in srgb,var(--c,#888) 42%,transparent);border-radius:999px}
-.cal-note{margin-top:12px;color:var(--muted);font-size:13px;text-align:center}
+.today-line .today-names{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;margin-top:4px}
+.today-line .nm{display:inline-block;margin:0;font-weight:900;font-size:14px;line-height:1.3;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#888) 32%,#101c30);border:1px solid color-mix(in srgb,var(--c,#888) 70%,transparent);border-radius:999px;padding:0 9px;white-space:nowrap}
 @media(max-width:560px){
 .wrap{padding:0 12px}.cal-card{padding:9px}.cal{gap:2px}.day{min-height:76px;padding:5px 1px;border-radius:10px}
 .day .d{font-size:13px}.day .name{font-size:11px;padding:3px 0;letter-spacing:-.35px;text-align:center}.day .today-tag{display:none}
@@ -241,13 +239,15 @@ body .mini-flow-head{margin-top:0;padding-top:0;border-top:0}
 .share-btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:0 12px;font-size:12.5px;font-weight:800;color:var(--ink);min-height:30px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28)}
 .share-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .share-btn:active{transform:scale(.97)}
-.share-btn svg{width:14px;height:14px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.share-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 .share-toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);z-index:50;background:#f4f1ea;color:#122036;font-weight:800;font-size:15px;padding:12px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
 .share-toast.show{opacity:1;transform:translate(-50%,0)}
 /* 日曆放大鏡：點按日期停留放大，或按住拖動跟手指放大所指日期、放開消失（透明玻璃圓鏡） */
 .cal-card{position:relative}
 .cal{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.day[data-day]{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,box-shadow .2s}
+.day[data-day]{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:border-color .2s,box-shadow .2s}
+/* 整格可點：日期數字、名字牌及格內空白都屬同一格，子元素不攔截點按 */
+.day[data-day] *{pointer-events:none}
 .day.selected{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc),0 6px 16px rgba(0,0,0,.3)}
 .day:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .magnifier{position:absolute;z-index:30;width:min(202px,72vw);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.55);opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s cubic-bezier(.34,1.45,.5,1),opacity .18s,visibility .18s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;
@@ -256,8 +256,9 @@ border:3px solid rgba(255,255,255,.78);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -18px 34px rgba(255,255,255,.10),0 22px 48px rgba(0,0,0,.45),0 0 0 1px rgba(240,154,62,.35);
 backdrop-filter:blur(7px) saturate(170%);-webkit-backdrop-filter:blur(7px) saturate(170%)}
 .magnifier.show{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible}
-/* 點按停留時圓鏡本身可點按收起；按住拖動時不攔截手指，圓鏡繼續跟手 */
-.magnifier.pinned{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* 圓鏡永不攔截點按：未放大時點任何一格（包括名字）即放大該格；放大後再點任何位置
+   （包括另一格）只收起，不切換另一日；按住拖動時圓鏡繼續跟手 */
+.magnifier.pinned{pointer-events:none}
 .magnifier::before{content:"";position:absolute;top:15px;left:28px;width:68px;height:32px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.5),rgba(255,255,255,0) 70%);transform:rotate(-24deg);pointer-events:none}
 .mag-shop{font-size:12px;font-weight:800;color:var(--acc);letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .mag-date{font-size:20px;font-weight:900;line-height:1.25;margin:3px 0 9px;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.55)}
@@ -329,8 +330,6 @@ body .hero{padding-top:22px}
 <p class="today-line" id="todayLine"></p>
 <div class="cal" id="calGrid"></div>
 <div class="magnifier" id="magnifier" aria-hidden="true"><div class="mag-shop" id="magShop"></div><div class="mag-date" id="magDate"></div><div class="mag-names" id="magNames"></div></div>
-<div class="legend" id="calLegend" aria-label="Staff colours"></div>
-<p class="cal-note" data-zh="日期下方為當日上班同事，每位同事顏色固定。時間表如有更改，以店內公布為準。" data-en="Names under each date are the colleagues on duty that day; each colleague has a fixed colour. In-store notices prevail if the roster changes.">日期下方為當日上班同事，每位同事顏色固定。時間表如有更改，以店內公布為準。</p>
 </div></section>
 
 <div class="addr-group" id="addrGroup"></div>
@@ -472,20 +471,21 @@ document.getElementById('statusText').textContent=open
 :T('現時休息 · 每日 10:00–20:00 營業','Closed now · open daily 10:00–20:00'));
 renderHours(p);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function calMonths(){var p=hkParts(),base=new Date(p.year,p.month-1,1),off=p.day>=20?[0,1]:[-1,0];
+/* 日曆月份界限：每月 15 號及之前顯示上月＋本月，16 號起顯示本月＋下月 */
+function calMonths(){var p=hkParts(),base=new Date(p.year,p.month-1,1),off=p.day>=16?[0,1]:[-1,0];
 return off.map(function(o){var d=new Date(base.getFullYear(),base.getMonth()+o,1);return{y:d.getFullYear(),m:d.getMonth()}})}
 function monthLabel(y,m){if(lang!=='en')return y+T('年','')+(m+1)+T('月','');
 return['January','February','March','April','May','June','July','August','September','October','November','December'][m]+' '+y}
 function nameChip(id,cls){var s=STAFF_BY_ID[id];return '<span class="'+cls+'" style="--c:'+s.color+'" title="'+esc(s.full)+'">'+esc(s.name).replace(/\//g,'/<wbr>')+'</span>'}
 function renderCal(){var p=hkParts(),months=calMonths();
-if(calMonthIdx===null)calMonthIdx=p.day>=20?0:1;
+if(calMonthIdx===null)calMonthIdx=p.day>=16?0:1;
 months.forEach(function(mm,i){var b=document.getElementById('month'+i);b.textContent=monthLabel(mm.y,mm.m);
 b.className=i===calMonthIdx?'on':'';b.setAttribute('aria-pressed',i===calMonthIdx)});
 var cur=months[calMonthIdx],y=cur.y,m=cur.m;
 var shopName=calShop==='NB'?'NB CUT':'HC HAIR CUT';
 var area=T(calShop==='NB'?'將軍澳店':'長沙灣店',calShop==='NB'?'Tseung Kwan O':'Cheung Sha Wan');
 document.getElementById('calTitle').innerHTML='<span class="'+(calShop==='NB'?'o':'g')+'">'+shopName+'</span> '+esc(area)+' · '+esc(monthLabel(y,m));
-document.getElementById('calHint').textContent=T('🔍 點按或按住拖動放大；點按其他地方收起','🔍 Tap or press and drag to magnify; tap elsewhere to close');
+document.getElementById('calHint').textContent=T('🔍 點按日期放大，再點任何位置收起；或按住拖動放大','🔍 Tap a date to magnify, tap anywhere again to close; or press and drag');
 var data=rosterFor(calShop,y,m);
 var notice=document.getElementById('calNotice');
 notice.hidden=!!data;
@@ -501,9 +501,6 @@ todayLine.innerHTML='<span class="today-title">'+(lang==='en'
 :'📅 '+esc(T('今日','Today'))+' '+esc(dateTxt)+esc(T('上班同事：','')))+'</span><span class="today-names">'+todayIds.map(function(id){return nameChip(id,'nm')}).join('')+'</span>';
 todayLine.hidden=false;
 }else{todayLine.hidden=true}
-/* 同事顏色圖例（所選分店） */
-document.getElementById('calLegend').innerHTML=SHOP_ORDER[calShop].map(function(id){
-var s=STAFF_BY_ID[id];return '<span class="chip" style="--c:'+s.color+'">'+esc(s.full)+'</span>'}).join('');
 var wd=lang==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','一','二','三','四','五','六'];
 var html=wd.map(function(w,i){return '<div class="wd'+(i===0||i===6?' we':'')+'">'+w+'</div>'}).join('');
 var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
@@ -519,11 +516,11 @@ html+='<div class="day'+(dow===0||dow===6?' we':'')+(isToday?' today':'')+'" dat
 +'</div>'}
 document.getElementById('calGrid').innerHTML=html;
 syncMagnifier(y,m);}
-/* 日曆放大鏡（兩種用法）：①點按日期，透明圓鏡放大該日並停留；再點同一日、點圓鏡本身、
-   點日期以外任何地方或捲動頁面即收起，點另一日轉去該日；
-   ②按住整個日曆啟動圓鏡，跟手指拖動放大所指日期，放開消失。
-   切換分店或語言時同日內容跟住更新；切換月份就收起。鍵盤 Enter／Space 亦可開關，Esc 收起。 */
-var magState=null,holdActive=false,holdClient=null;
+/* 日曆放大鏡（兩種用法）：①點按整格任何位置（日期數字、名字或空白），透明圓鏡放大該日並停留；
+   放大後再點任何位置（包括另一格）只收起，不切換另一日；捲動頁面亦收起；圓鏡不攔截點按；
+   ②未放大時按住整個日曆啟動圓鏡，跟手指拖動放大所指日期，放開消失。
+   鍵盤 Enter／Space 亦可開關（放大後按任何一格只收起），Esc 收起。 */
+var magState=null,holdActive=false,holdClient=null,magOpenedAt=0;
 function positionLens(clientX,clientY){
 var lens=document.getElementById('magnifier'),card=document.querySelector('.cal-card');
 var size=lens.offsetWidth||202,cr=card.getBoundingClientRect();
@@ -564,15 +561,17 @@ var x=r.left+r.width/2-cr.left,yPos=r.top+r.height/2-cr.top;
 x=Math.max(size/2+4,Math.min(card.clientWidth-size/2-4,x));
 yPos=Math.max(size/2+4,Math.min(card.clientHeight-size/2-4,yPos));
 lens.style.left=x+'px';lens.style.top=yPos+'px';}
-/* 點按停留：圓鏡可點按收起；按住拖動：圓鏡不攔截手指 */
+/* 圓鏡不攔截點按（pinned 只標示點按停留狀態） */
 lens.classList.toggle('pinned',!holdActive);
 lens.classList.add('show');lens.setAttribute('aria-hidden','false');
 }
 function toggleMagnifier(cell){
+/* 已放大時再點任何一格只收起，不切換到另一日 */
+if(magState&&!holdActive){closeMagnifier();return}
 var months=calMonths(),cur=months[calMonthIdx===null?0:calMonthIdx],d=+cell.getAttribute('data-day');
-if(magState&&magState.y===cur.y&&magState.m===cur.m&&magState.d===d){closeMagnifier();return}
 document.querySelectorAll('#calGrid .day.selected').forEach(function(el){el.classList.remove('selected')});
 magState={y:cur.y,m:cur.m,d:d};
+magOpenedAt=Date.now();
 syncMagnifier(cur.y,cur.m);
 }
 /* 兩店資料：切換後只顯示所選分店的價格、地址、流程及時間表 */
@@ -717,11 +716,11 @@ if(Date.now()<suppressClickUntil&&e.target.closest&&e.target.closest('#switchTra
 },true);
 document.getElementById('month0').addEventListener('click',function(){calMonthIdx=0;renderCal()});
 document.getElementById('month1').addEventListener('click',function(){calMonthIdx=1;renderCal()});
-/* 放大鏡兩種用法：點按日期即放大該日並停留（再點同一日收起）；按住整個日曆約 0.2 秒啟動，
-   跟手指拖動放大所指日期，放開即消失。移動超過 12px 視為捲動／滑動，兩種都不啟動；
-   鍵盤 Enter／Space 開關，Esc 收起。 */
+/* 放大鏡兩種用法：點按日期即放大該日並停留，放大後再點任何位置只收起、不切換另一日；
+   未放大時按住整個日曆約 0.2 秒啟動，跟手指拖動放大所指日期，放開即消失。
+   移動超過 12px 視為捲動／滑動，兩種都不啟動；鍵盤 Enter／Space 開關，Esc 收起。 */
 var calGrid=document.getElementById('calGrid');
-var holdTimer=null,holdId=null,holdStart=null;
+var holdTimer=null,holdId=null,holdStart=null,lastTapHandled=null,magClosePending=false;
 function cellAtPoint(x,y){var el=document.elementFromPoint(x,y);
 return el&&el.closest?el.closest('#calGrid .day[data-day]'):null}
 function nearestCell(x,y){var best=null,bestDist=Infinity;
@@ -752,8 +751,17 @@ if(holdActive){holdActive=false;holdClient=null;suppressClickUntil=Date.now()+45
 calGrid.addEventListener('pointerdown',function(e){
 if(holdId!==null)return;
 if(e.pointerType==='mouse'&&e.button!==0)return;
+/* 已放大停留：再點日曆任何一格（同一日或另一日）即時收起，不切換另一日，
+   亦不啟動按住拖動；隨後的 click 要擋住，免得放手時重新放大該格 */
+if(magState&&!holdActive){
+closeMagnifier();
+magClosePending=true;
+suppressClickUntil=Date.now()+450;
+return;
+}
+magClosePending=false;
 holdId=e.pointerId;
-holdStart={x:e.clientX,y:e.clientY,t:Date.now(),cell:e.target.closest?e.target.closest('.day[data-day]'):null,
+holdStart={x:e.clientX,y:e.clientY,t:Date.now(),cell:(e.target.closest?e.target.closest('.day[data-day]'):null)||cellAtPoint(e.clientX,e.clientY),
 magBefore:magState?{y:magState.y,m:magState.m,d:magState.d}:null};
 var x=e.clientX,y=e.clientY;
 holdTimer=setTimeout(function(){holdTimer=null;if(holdId!==null)startHold(x,y)},200);
@@ -771,22 +779,40 @@ if(holdTimer){clearTimeout(holdTimer);holdTimer=null}
 holdId=null;holdStart=null}
 });
 calGrid.addEventListener('pointerup',function(e){
+/* 收起那一下按了多久都好，放手後的 click 都要擋住，免得重新放大 */
+if(magClosePending){magClosePending=false;suppressClickUntil=Date.now()+450}
 if(e.pointerId!==holdId)return;
-/* 點按（短按、無移動）：放大該日並停留；再點同一日收起，點另一日轉去該日。
+/* 點按（短按、無移動）：放大該日並停留（放大後再點任何位置收起，見 pointerdown）。
    按住較久或拖動過：屬按住放大，放開即消失（endHold）。 */
-var start=holdStart,cell=cellAtPoint(e.clientX,e.clientY)||(start&&start.cell);
+var start=holdStart,cell=(start&&start.cell)||cellAtPoint(e.clientX,e.clientY);
 var isTap=start&&cell&&Date.now()-start.t<=400&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<=12;
 if(!isTap){endHold();return}
 if(holdTimer){clearTimeout(holdTimer);holdTimer=null}
 holdId=null;holdStart=null;holdActive=false;holdClient=null;
+lastTapHandled={t:Date.now(),d:+cell.getAttribute('data-day')};
 var months=calMonths(),cur=months[calMonthIdx===null?0:calMonthIdx],d=+cell.getAttribute('data-day');
 var before=start.magBefore;
-if(before&&before.y===cur.y&&before.m===cur.m&&before.d===d){closeMagnifier();return}
+if(before){closeMagnifier();return}
 document.querySelectorAll('#calGrid .day.selected').forEach(function(el){el.classList.remove('selected')});
 magState={y:cur.y,m:cur.m,d:d};
+magOpenedAt=Date.now();
 syncMagnifier(cur.y,cur.m);
 });
-calGrid.addEventListener('pointercancel',function(e){if(e.pointerId===holdId)endHold()});
+calGrid.addEventListener('pointercancel',function(e){
+if(magClosePending){magClosePending=false;suppressClickUntil=Date.now()+450}
+if(e.pointerId===holdId)endHold()});
+/* 後備：未放大時任何 click 落在整格任何位置（日期、名字或空白）都放大該格；
+   已放大時 click 任何一格只收起（toggleMagnifier 處理），不切換另一日；
+   pointerup 已處理的同一次點按不重複觸發，收起／按住拖動放開後的 click 亦不觸發 */
+calGrid.addEventListener('click',function(e){
+if(holdActive||Date.now()<suppressClickUntil)return;
+var cell=e.target.closest?e.target.closest('.day[data-day]'):null;
+if(!cell)cell=cellAtPoint(e.clientX,e.clientY);
+if(!cell)return;
+if(lastTapHandled&&Date.now()-lastTapHandled.t<600&&lastTapHandled.d===+cell.getAttribute('data-day'))return;
+lastTapHandled={t:Date.now(),d:+cell.getAttribute('data-day')};
+toggleMagnifier(cell);
+});
 calGrid.addEventListener('touchmove',function(e){if(holdActive&&e.cancelable)e.preventDefault()},{passive:false});
 calGrid.addEventListener('contextmenu',function(e){e.preventDefault()});
 window.addEventListener('blur',endHold);
@@ -795,13 +821,12 @@ if(e.key!=='Enter'&&e.key!==' ')return;
 var cell=e.target.closest('.day[data-day]');if(cell){e.preventDefault();toggleMagnifier(cell)}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMagnifier()}});
 window.addEventListener('resize',function(){if(magState)syncMagnifier(magState.y,magState.m)});
-/* 點按停留後的正常收起邏輯：點圓鏡本身、或日期以外任何地方（日曆空白、標題、按鈕、頁面其他位置）
-   即收起；點另一日由上面日曆邏輯切換到該日，不在此收起。捲動頁面亦收起。
-   按住拖動期間不觸發（放開時 endHold 已收起）。 */
+/* 點按停留後的收起邏輯：再點任何位置（另一格、同一格、日曆空白、標題、按鈕、
+   頁面其他位置）都只收起，不切換另一日。捲動頁面亦收起。
+   按住拖動期間不觸發（放開時 endHold 已收起）；剛放大那一下隨後的 click 不當作再點。 */
 function closeOnOutsideTap(e){
 if(!magState||holdActive)return;
-var t=e.target;
-if(t&&t.closest&&t.closest('#calGrid .day[data-day]'))return;
+if(e.type==='click'&&Date.now()-magOpenedAt<600)return;
 closeMagnifier();
 }
 document.addEventListener('pointerdown',closeOnOutsideTap);
