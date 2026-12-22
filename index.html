@@ -195,10 +195,10 @@ section{padding:40px 0 2px;scroll-margin-top:64px}h2{font-size:25px;margin:0 0 6
 .btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .btn{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:13px 8px;border-radius:var(--btn-r);min-height:48px;display:flex;align-items:center;justify-content:center}
 .btn-p{background:var(--acc);color:var(--acc-ink)}.btn-g{border:1px solid var(--line);color:var(--ink)}
-details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 20px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:800;padding:14px 0;font-size:16px;list-style:none}
-summary::-webkit-details-marker{display:none}summary::after{content:"＋";float:right;color:var(--acc)}
-details[open] summary::after{content:"－"}details p{margin:0 0 16px;color:var(--muted)}
+/* 常見問題：展開後全部問題連答案直接顯示，每題不再摺疊、無 ＋／－ */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 20px;margin-bottom:10px}
+.faq-q{font-weight:800;padding:14px 0 6px;margin:0;font-size:16px}
+.faq-item p{margin:0 0 16px;color:var(--muted)}
 .follow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media(max-width:860px){.follow{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.follow{grid-template-columns:1fr 1fr}}
@@ -250,6 +250,8 @@ body section.foldable.open>h2::after{content:"－"}
 body section.foldable>h2:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 body section.foldable:not(.open)>*:not(h2){display:none}
 body section.foldable.open>.lead{margin-top:14px}
+body #follow>.lead{margin-bottom:0}
+body section.foldable.open>h2+*{margin-top:14px}
 body footer{margin-top:22px;padding:18px 0 30px}
 body #footerAddr{display:none}
 @media(max-width:480px){body .hero-mark .mark-logo{width:56px;height:56px}body .hero-mark .mark-badge{gap:17px;padding:2px 0}body .mark-price strong{font-size:34px}}
@@ -327,7 +329,7 @@ radial-gradient(480px 400px at 78% 72%,rgba(227,188,94,.06),transparent 65%),
 radial-gradient(520px 420px at 8% 88%,rgba(45,212,191,.04),transparent 65%)}
 .top{background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09));border-bottom:1px solid rgba(255,255,255,.22);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.25)}
 body .switcher{background:linear-gradient(180deg,rgba(11,18,34,.78),rgba(11,18,34,.18));backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%)}
-.card,.cal-card,details,.follow a,body section.foldable>h2,body .addr-group .hero-shop,.hero-shop{
+.card,.cal-card,.faq-item,.follow a,body section.foldable>h2,body .addr-group .hero-shop,.hero-shop{
 background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.045) 46%,rgba(255,255,255,.10) 82%,rgba(255,255,255,.03)),rgba(15,26,46,.58);
 border:1px solid rgba(255,255,255,.24);
 backdrop-filter:blur(20px) saturate(185%);-webkit-backdrop-filter:blur(20px) saturate(185%);
@@ -360,10 +362,10 @@ box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -14px 26px rgba(255,255
 /* 入內：所選分店 logo 在切換掣下方左上角、略靠右與上方切換圓內側對齊；價錢（連現金／八達通）保持中間並上移，與 logo 同一水平線（上下緣及中心對齊） */
 body .hero-mark{position:relative;width:100%}
 body .hero-mark .mark-badge{justify-content:center;width:100%}
-body .hero-mark .mark-logo{position:absolute;top:-24px;left:8px;width:60px;height:60px;border-radius:50%}
+body .hero-mark .mark-logo{position:absolute;top:-17px;left:8px;width:66px;height:66px;border-radius:50%}
 body .hero-mark .mark-logo.hc{border-width:2px}
-body .mark-price{align-items:center;text-align:center;margin-top:-26px}
-@media(max-width:480px){body .hero-mark .mark-logo{top:-22px;width:56px;height:56px;border-radius:50%}body .mark-price{margin-top:-24px}}
+body .mark-price{align-items:center;text-align:center;margin-top:-16px}
+@media(max-width:480px){body .hero-mark .mark-logo{top:-15px;width:62px;height:62px;border-radius:50%}body .mark-price{margin-top:-14px}}
 /* 本月同事選擇＋個人月曆＋保存月曆（液態玻璃，與全站一致） */
 .staff-picker{margin:4px 0 14px;text-align:center}
 /* 保存月曆統一放在標題店名後面右邊（標題不寫年月）；整店／個人月曆共用同一按鈕 */
@@ -558,7 +560,6 @@ body[data-shop="HC"] .img-modal-btns .primary{background:linear-gradient(150deg,
 <div class="addr-group" id="addrGroup"></div>
 
 <section id="features" class="foldable"><h2 data-zh="服務特點" data-en="Service features">服務特點</h2>
-<p class="lead" data-zh="專注剪髮，衛生、快捷、明碼實價。" data-en="Focused cuts — hygienic, fast and honestly priced.">專注剪髮，衛生、快捷、明碼實價。</p>
 <div class="feat">
 <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
 <h3 data-zh="可指定髮型師" data-en="Hairstylist can be specified">可指定髮型師</h3>
@@ -581,7 +582,6 @@ body[data-shop="HC"] .img-modal-btns .primary{background:linear-gradient(150deg,
 </div></section>
 
 <section id="how" class="foldable"><h2 id="howTitle" data-zh="剪髮流程" data-en="How it works">剪髮流程</h2>
-<p class="lead" id="howLead"></p>
 <div class="grid shop-grid">
 <div class="card flow-card" data-shop="NB"><span class="tag">NB CUT · <span data-zh="將軍澳" data-en="Tseung Kwan O">將軍澳</span> · HK$70</span>
 <h3 data-zh="先剪髮，後付款" data-en="Cut first, pay after">先剪髮，後付款</h3>
@@ -608,25 +608,25 @@ body[data-shop="HC"] .img-modal-btns .primary{background:linear-gradient(150deg,
 </div></section>
 
 <section id="faq" class="foldable"><h2 data-zh="常見問題" data-en="FAQ">常見問題</h2>
-<p class="lead" data-zh="首次到訪，請參閱以下資料。" data-en="First visit? Start here.">首次到訪，請參閱以下資料。</p>
-<details><summary data-zh="需要預約嗎？" data-en="Do I need to book?">需要預約嗎？</summary><p data-hours="faqBook" data-zh="不需要。每日 10:00–20:00 直接到店，取籌排隊即可剪髮。" data-en="No. Walk in any day 10:00–20:00, take a number and queue.">不需要。每日 10:00–20:00 直接到店，取籌排隊即可剪髮。</p></details>
-<details><summary data-zh="可以指定髮型師嗎？" data-en="Can I specify a hairstylist?">可以指定髮型師嗎？</summary><p data-zh="可以。可查看網站上方時間表，查看每日上班同事，再按時間到店指定髮型師。" data-en="Yes. Check the roster at the top of this page for who is on duty each day, then visit and specify your hairstylist.">可以。可查看網站上方時間表，查看每日上班同事，再按時間到店指定髮型師。</p></details>
-<details><summary data-zh="只剪髮？是否提供洗頭、染髮服務？" data-en="Cut only? Wash or colour?">只剪髮？是否提供洗頭、染髮服務？</summary><p data-zh="是，只提供單剪服務，專注剪髮。不設洗吹、染髮、燙髮。" data-en="Yes, haircuts only. No wash, colour or perm.">是，只提供單剪服務，專注剪髮。不設洗吹、染髮、燙髮。</p></details>
-<details><summary data-zh="收費多少？如何付款？" data-en="How much? How do I pay?">收費多少？如何付款？</summary><p id="faqPrice"></p></details>
-<details><summary data-zh="衛生方面有何安排？" data-en="What about hygiene?">衛生方面有何安排？</summary><p data-zh="每位顧客使用全新一次性圍巾；工具使用紫外光及酒精消毒；並以 AIR WASHER 清理頭髮碎。" data-en="Every customer gets a new disposable scarf; tools are disinfected with UV light and alcohol; an air washer clears hair debris.">每位顧客使用全新一次性圍巾；工具使用紫外光及酒精消毒；並以 AIR WASHER 清理頭髮碎。</p></details>
-<details><summary data-zh="節日是否營業？" data-en="Open on holidays?">節日是否營業？</summary><p data-hours="faqHoliday" data-zh="每日 10:00–20:00 營業；節日特別安排會先於 Instagram、Facebook 及 WhatsApp 頻道公布。" data-en="Open daily 10:00–20:00. Holiday changes are posted first on Instagram, Facebook and WhatsApp.">每日 10:00–20:00 營業；節日特別安排會先於 Instagram、Facebook 及 WhatsApp 頻道公布。</p></details>
-<details><summary data-zh="如何查看另一間分店？" data-en="How do I see the other shop?">如何查看另一間分店？</summary><p data-zh="在頁面左右滑動，或點按上方 NB CUT／HC HAIR CUT 按鈕，即可切換查看另一間分店的收費、地址、流程及時間表。" data-en="Swipe left or right on the page, or tap the NB CUT / HC HAIR CUT buttons at the top, to see the other shop's price, address, steps and roster.">在頁面左右滑動，或點按上方 NB CUT／HC HAIR CUT 按鈕，即可切換查看另一間分店的收費、地址、流程及時間表。</p></details>
+<div class="faq-item"><h3 class="faq-q" data-zh="需要預約嗎？" data-en="Do I need to book?">需要預約嗎？</h3><p data-hours="faqBook" data-zh="不需要。每日 10:00–20:00 直接到店，取籌排隊即可剪髮。" data-en="No. Walk in any day 10:00–20:00, take a number and queue.">不需要。每日 10:00–20:00 直接到店，取籌排隊即可剪髮。</p></div>
+<div class="faq-item"><h3 class="faq-q" data-zh="可以指定髮型師嗎？" data-en="Can I specify a hairstylist?">可以指定髮型師嗎？</h3><p data-zh="可以。可查看網站上方時間表，查看每日上班同事，再按時間到店指定髮型師。" data-en="Yes. Check the roster at the top of this page for who is on duty each day, then visit and specify your hairstylist.">可以。可查看網站上方時間表，查看每日上班同事，再按時間到店指定髮型師。</p></div>
+<div class="faq-item"><h3 class="faq-q" data-zh="只剪髮？是否提供洗頭、染髮服務？" data-en="Cut only? Wash or colour?">只剪髮？是否提供洗頭、染髮服務？</h3><p data-zh="是，只提供單剪服務，專注剪髮。不設洗吹、染髮、燙髮。" data-en="Yes, haircuts only. No wash, colour or perm.">是，只提供單剪服務，專注剪髮。不設洗吹、染髮、燙髮。</p></div>
+<div class="faq-item"><h3 class="faq-q" data-zh="收費多少？如何付款？" data-en="How much? How do I pay?">收費多少？如何付款？</h3><p id="faqPrice"></p></div>
+<div class="faq-item"><h3 class="faq-q" data-zh="衛生方面有何安排？" data-en="What about hygiene?">衛生方面有何安排？</h3><p data-zh="每位顧客使用全新一次性圍巾；工具使用紫外光及酒精消毒；並以 AIR WASHER 清理頭髮碎。" data-en="Every customer gets a new disposable scarf; tools are disinfected with UV light and alcohol; an air washer clears hair debris.">每位顧客使用全新一次性圍巾；工具使用紫外光及酒精消毒；並以 AIR WASHER 清理頭髮碎。</p></div>
+<div class="faq-item"><h3 class="faq-q" data-zh="節日是否營業？" data-en="Open on holidays?">節日是否營業？</h3><p data-hours="faqHoliday" data-zh="每日 10:00–20:00 營業；節日特別安排會先於 Instagram、Facebook 及 WhatsApp 頻道公布。" data-en="Open daily 10:00–20:00. Holiday changes are posted first on Instagram, Facebook and WhatsApp.">每日 10:00–20:00 營業；節日特別安排會先於 Instagram、Facebook 及 WhatsApp 頻道公布。</p></div>
+<div class="faq-item"><h3 class="faq-q" data-zh="如何查看另一間分店？" data-en="How do I see the other shop?">如何查看另一間分店？</h3><p data-zh="在頁面左右滑動，或點按上方 NB CUT／HC HAIR CUT 按鈕，即可切換查看另一間分店的收費、地址、流程及時間表。" data-en="Swipe left or right on the page, or tap the NB CUT / HC HAIR CUT buttons at the top, to see the other shop's price, address, steps and roster.">在頁面左右滑動，或點按上方 NB CUT／HC HAIR CUT 按鈕，即可切換查看另一間分店的收費、地址、流程及時間表。</p></div>
 </section>
 
 <section id="follow" class="foldable"><h2 data-zh="追蹤及聯絡我們" data-en="Follow &amp; contact us">追蹤及聯絡我們</h2>
-<p class="lead" data-zh="有任何查詢，歡迎以 WhatsApp 直接聯絡我們；節日營業安排及最新消息，會先於社交平台及 WhatsApp 頻道公布。" data-en="Message us directly on WhatsApp with any enquiry. Holiday hours and news are posted first on social channels and our WhatsApp channel.">有任何查詢，歡迎以 WhatsApp 直接聯絡我們；節日營業安排及最新消息，會先於社交平台及 WhatsApp 頻道公布。</p>
 <div class="follow">
 <a href="https://www.instagram.com/nbcut.hchaircut/" target="_blank" rel="noopener"><div class="t">📸 Instagram</div><div class="d">@nbcut.hchaircut</div><div class="go" data-zh="兩店共用帳戶 →" data-en="Shared account for both shops →">兩店共用帳戶 →</div></a>
 <a data-shop="NB" href="https://www.facebook.com/profile.php?id=61595736540488" target="_blank" rel="noopener"><div class="t">Facebook · NB CUT</div><div class="d" data-zh="將軍澳店專頁" data-en="Tseung Kwan O page">將軍澳店專頁</div><div class="go" data-zh="前往專頁 →" data-en="Open page →">前往專頁 →</div></a>
 <a data-shop="HC" href="https://www.facebook.com/profile.php?id=100078908045354&amp;mibextid=9R9pXO" target="_blank" rel="noopener"><div class="t">Facebook · HC HAIR CUT</div><div class="d" data-zh="長沙灣店專頁" data-en="Cheung Sha Wan page">長沙灣店專頁</div><div class="go" data-zh="前往專頁 →" data-en="Open page →">前往專頁 →</div></a>
 <a class="wa" href="https://wa.me/message/WL2PQCN74DPTL1" target="_blank" rel="noopener"><div class="t"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-zh="WhatsApp 聯絡" data-en="WhatsApp contact">WhatsApp 聯絡</span></div><div class="d" data-zh="直接聯絡我們查詢" data-en="Message us directly">直接聯絡我們查詢</div><div class="go" data-zh="聯絡我們 →" data-en="Message us →">聯絡我們 →</div></a>
 <a class="wa" href="https://whatsapp.com/channel/0029Va6r0hDKrWQuvrLhTI1N" target="_blank" rel="noopener"><div class="t" data-zh="📢 WhatsApp 頻道" data-en="📢 WhatsApp channel">📢 WhatsApp 頻道</div><div class="d" data-zh="官方頻道，接收最新消息" data-en="Official channel for updates">官方頻道，接收最新消息</div><div class="go" data-zh="加入頻道 →" data-en="Join channel →">加入頻道 →</div></a>
-</div></section>
+</div>
+<p class="lead" data-zh="有任何查詢，歡迎以 WhatsApp 直接聯絡我們；節日營業安排及最新消息，會先於社交平台及 WhatsApp 頻道公布。" data-en="Message us directly on WhatsApp with any enquiry. Holiday hours and news are posted first on social channels and our WhatsApp channel.">有任何查詢，歡迎以 WhatsApp 直接聯絡我們；節日營業安排及最新消息，會先於社交平台及 WhatsApp 頻道公布。</p>
+</section>
 </main>
 
 <footer><div class="wrap"><div class="b">NB CUT · HC HAIR CUT</div>
@@ -753,7 +753,8 @@ renderStaffSection(data,y,m);
 syncMagnifier(y,m);}
 /* 本月同事選擇＋個人月曆：預設只顯示整店日曆；今日同事下方列出「本月」＋所選分店、所選月份
    上班同事名字（短名無姓、固定顏色，與今日上班同事名同一大小），點名字後只顯示該同事個人月曆（整店日曆收起；每日上班／休息，
-   Ivan 直接寫將軍澳／長沙灣，Heidy 非 HC 上班日顯示休息）；點「本月」、再點同一名字、✕ 或其他地方返回整店日曆。 */
+   Ivan 直接寫將軍澳／長沙灣，Heidy 只有星期二顯示休息、長沙灣上班日顯示長沙灣、其他日子顯示 LT）；
+   點「本月」、再點同一名字、✕ 或其他地方返回整店日曆。 */
 function staffCodes(id,y,m){
 var key=y+'-'+String(m+1).padStart(2,'0'),src=ROSTER_CODES[key];
 return src&&src[id]?src[id].split(','):null;
@@ -761,14 +762,22 @@ return src&&src[id]?src[id].split(','):null;
 function personalStatus(id,shop,y,m,d){
 var codes=staffCodes(id,y,m),code=codes?codes[d-1]:'O';
 var shopCode=shop==='NB'?'NB':'LK';
-/* Ivan 兩店都上班：個人月曆直接寫將軍澳／長沙灣中文，不寫「上班」或代碼 */
+/* Ivan 兩店都上班：個人月曆直接寫將軍澳／長沙灣中文，不寫「上班」或代碼；
+   Heidy：長沙灣上班日直接寫「長沙灣」，只有星期二顯示「休息」，其他日子（藍田店）顯示「LT」；
+   頂部統計休息日數因此只計星期二，LT 日另計 */
 if(id==='ivan'&&(code==='NB'||code==='LK'))return{kind:code===shopCode?'work':'other',place:code==='NB'?'tko':'csw',label:code==='NB'?T('將軍澳','將軍澳'):T('長沙灣','長沙灣')};
+if(id==='heidykenny'){
+if(code==='LK')return{kind:'work',place:'csw',label:T('長沙灣','長沙灣')};
+if(new Date(y,m,d).getDay()===2)return{kind:'rest',label:T('休息','Off')};
+return{kind:'other',label:'LT'};
+}
 if(code===shopCode)return{kind:'work',label:T('上班','On duty')};
 if(code==='NB'||code==='LK')return{kind:'other',label:code==='NB'?T('NB上班','At NB CUT'):T('HC上班','At HC')};
 return{kind:'rest',label:T('休息','Off')};
 }
 function personalStatLabels(id){
 if(id==='ivan')return{work:calShop==='NB'?T('將軍澳','將軍澳'):T('長沙灣','長沙灣'),other:calShop==='NB'?T('長沙灣','長沙灣'):T('將軍澳','將軍澳')};
+if(id==='heidykenny')return{work:T('長沙灣','長沙灣'),other:'LT'};
 return{work:T('上班','On duty'),other:T(calShop==='NB'?'HC上班':'NB上班',calShop==='NB'?'At HC':'At NB CUT')};
 }
 function monthStaffIds(data){
@@ -810,7 +819,7 @@ var shopName=calShop==='NB'?'NB CUT':'HC HAIR CUT';
 var area=T(calShop==='NB'?'將軍澳店':'長沙灣店',calShop==='NB'?'Tseung Kwan O':'Cheung Sha Wan');
 panel.style.setProperty('--c',staff.color);
 var statLabels=personalStatLabels(selectedStaffId);
-var workPlace=selectedStaffId==='ivan'?(calShop==='NB'?' tko':' csw'):'',otherPlace=selectedStaffId==='ivan'?(calShop==='NB'?' csw':' tko'):'';
+var workPlace=selectedStaffId==='ivan'?(calShop==='NB'?' tko':' csw'):(selectedStaffId==='heidykenny'?' csw':''),otherPlace=selectedStaffId==='ivan'?(calShop==='NB'?' csw':' tko'):'';
 panel.innerHTML='<div class="personal-head"><span class="personal-title" title="'+esc(staff.full)+'">'+esc(staff.name)+'</span>'
 +'<span class="personal-sub">'+esc((selectedStaffId==='ivan'?T('將軍澳 · 長沙灣','將軍澳 · 長沙灣'):shopName+' · '+area)+' · '+monthLabel(y,m))+'</span>'
 +'<button type="button" class="personal-close" id="personalClose" aria-label="'+esc(T('返回整店日曆','Back to shop calendar'))+'">✕</button></div>'
@@ -1000,7 +1009,7 @@ ctx.font='800 38px '+IMG_FONT;ctx.fillStyle='#f4f1ea';
 ctx.fillText(info.name+' · '+T(info.areaZh,info.areaEn)+' · '+monthLabel(y,m),pad,pad+122);
 var statLabels=personalStatLabels(selectedStaffId);
 var isIvan=selectedStaffId==='ivan';
-var stats=[{t:statLabels.work+' '+counts.work+' '+T('日','days'),c:isIvan?(calShop==='NB'?'#8ed1f5':'#fff6a3'):'#5fce96'}];
+var stats=[{t:statLabels.work+' '+counts.work+' '+T('日','days'),c:isIvan?(calShop==='NB'?'#8ed1f5':'#fff6a3'):(selectedStaffId==='heidykenny'?'#fff6a3':'#5fce96')}];
 if(counts.other)stats.push({t:statLabels.other+' '+counts.other+' '+T('日','days'),c:isIvan?(calShop==='NB'?'#fff6a3':'#8ed1f5'):'#8fd3ff'});
 stats.push({t:T('休息','Off')+' '+counts.rest+' '+T('日','days'),c:'#fff',bg:'#e03131'});
 var sx=pad;
@@ -1204,7 +1213,6 @@ document.getElementById('heroShopAddr').style.whiteSpace='pre-line';
 var nav=document.getElementById('heroNav');nav.href=info.nav;
 nav.textContent=T('📍 導航前往'+info.areaZh,'📍 Directions to '+info.name);
 document.getElementById('scheduleLead').textContent=T(info.name+' '+info.areaZh+'時間表：選擇月份，查看每日上班的同事。可指定髮型師，歡迎按時間表到店。','Roster for '+info.name+', '+info.areaEn+': pick a month to see who is on duty each day. Hairstylists can be specified.');
-document.getElementById('howLead').textContent=T(info.name+' '+info.areaZh+'流程：'+info.flowZh+'，請按以下步驟取籌排隊。',info.name+' ('+info.areaEn+'): '+info.flowEn.toLowerCase()+' — please follow the steps below.');
 document.getElementById('faqPrice').textContent=calShop==='NB'
 ?T('將軍澳 NB CUT 單剪 HK$70，先剪髮，服務完成後付款。接受現金及八達通，明碼實價，無隱藏收費。','NB CUT in Tseung Kwan O: HK$70, pay after your cut. Cash and Octopus accepted, no hidden charges.')
 :T('長沙灣 HC HAIR CUT 單剪 HK$80，請先購票付款及取籌，再等候叫號剪髮。接受現金及八達通，明碼實價，無隱藏收費。','HC HAIR CUT in Cheung Sha Wan: HK$80 — purchase a ticket and pay first, then wait to be called. Cash and Octopus accepted, no hidden charges.');
