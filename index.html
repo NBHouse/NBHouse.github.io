@@ -661,7 +661,7 @@ var STAFF=[
 {id:'hinson',name:'Hinson',full:'Hinson Tam',color:'#9b5de5',shops:['NB']}
 ];
 var STAFF_BY_ID={};STAFF.forEach(function(s){STAFF_BY_ID[s.id]=s});
-/* 2026年12月時間表（店鋪管理同步，1–31日代碼：NB=NB上班、LK=HC上班、LT不計HC上班、O休息） */
+/* 2026年12月及2027年1月時間表（店鋪管理同步，1–31日代碼：NB=NB上班、LK=HC上班、LT不計HC上班、O休息） */
 var ROSTER_CODES={'2026-12':{
 ivan:'NB,O,NB,O,NB,NB,LK,O,NB,NB,O,NB,NB,LK,O,NB,NB,O,NB,O,NB,NB,O,O,O,O,NB,NB,LK,LK,NB',
 heidykenny:'O,LT,LK,LT,LT,LT,LT,O,LT,LK,LT,LT,LT,LT,O,LT,LT,LT,LT,LT,LT,O,LT,LK,LT,LT,LT,LT,O,LT,LK',
@@ -670,6 +670,14 @@ ken:'LK,LK,LK,O,LK,LK,LK,LK,O,LK,O,LK,LK,LK,O,O,LK,LK,LK,O,LK,LK,LK,LK,O,LK,LK,L
 joe:'LK,LK,O,LK,LK,LK,LK,O,LK,O,LK,LK,O,LK,LK,LK,O,O,LK,LK,LK,LK,LK,O,LK,LK,LK,LK,O,LK,LK',
 ail:'O,NB,NB,NB,O,NB,NB,NB,O,NB,NB,O,NB,NB,NB,O,NB,NB,O,NB,NB,O,NB,NB,NB,NB,NB,O,NB,NB,NB',
 hinson:'NB,NB,O,NB,NB,O,NB,NB,NB,O,NB,NB,O,NB,NB,NB,O,NB,NB,NB,O,NB,NB,NB,NB,NB,O,NB,NB,NB,O'
+},'2027-01':{
+ivan:'NB,O,NB,LK,NB,O,O,NB,NB,O,LK,O,NB,NB,O,NB,NB,LK,NB,O,O,NB,NB,NB,LK,O,NB,NB,LK,O,NB',
+heidykenny:'LT,LT,LT,LT,O,LT,LK,LT,LT,LK,LT,O,LT,LK,LT,LT,LT,O,O,LT,LK,LT,LT,LT,LT,O,LT,LK,LT,LT,LT',
+jacky:'LK,LK,LK,LK,LK,O,LK,O,O,O,O,O,O,O,LK,LK,LK,LK,LK,O,LK,LK,LK,LK,O,O,O,LK,LK,LK,LK',
+ken:'LK,LK,LK,O,LK,LK,O,LK,LK,LK,O,LK,LK,LK,O,LK,LK,O,LK,LK,O,LK,LK,LK,O,LK,LK,LK,O,LK,LK',
+joe:'O,LK,LK,LK,O,LK,LK,LK,LK,O,LK,LK,LK,O,LK,LK,O,LK,O,LK,LK,O,LK,LK,LK,LK,LK,O,LK,LK,LK',
+ail:'O,NB,NB,NB,O,NB,NB,NB,O,NB,NB,NB,NB,O,NB,NB,NB,NB,O,NB,NB,NB,NB,O,NB,NB,O,NB,NB,NB,O',
+hinson:'NB,NB,O,NB,NB,NB,NB,O,NB,NB,NB,NB,O,NB,NB,O,O,NB,NB,NB,NB,O,O,NB,NB,NB,NB,O,NB,NB,NB'
 }};
 /* 每店顯示次序：Ivan、Heidy 永遠排最下面（圖例、今日上班名單及日曆名字皆然） */
 var SHOP_ORDER={NB:['ail','hinson','ivan'],HC:['jacky','ken','joe','heidykenny','ivan']};
