@@ -397,7 +397,7 @@ background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05));c
 .personal-stats{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px}
 .personal-stat{border-radius:999px;padding:4px 13px;font-size:13.5px;font-weight:800;border:1px solid rgba(255,255,255,.24);
 background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.04)),rgba(17,30,54,.50)}
-.personal-stat.work{color:#5fce96}.personal-stat.rest{color:#fff;background:#e03131;border-color:#e03131}.personal-stat.other{color:#8fd3ff}
+.personal-stat.work{color:#5fce96}.personal-stat.rest{color:#ff8787}.personal-stat.other{color:#8fd3ff}
 .personal-stat.tko{color:#8ed1f5}.personal-stat.csw{color:#fff6a3}
 .personal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .personal-grid .wd{text-align:center;font-size:12.5px;font-weight:800;color:var(--muted);padding:2px 0}
@@ -416,7 +416,7 @@ background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),r
 .pday:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .pday .pstatus{display:inline-block;margin-top:5px;border-radius:999px;padding:2px 8px;font-size:12.5px;font-weight:900;line-height:1.35;white-space:nowrap}
 .pday.work .pstatus{color:#0c2b1a;background:#5fce96}
-.pday.rest .pstatus{color:#fff;background:#e03131;border:1px solid #e03131}
+.pday.rest .pstatus{color:#ff8787;background:transparent;border:1px solid transparent}
 .pday.other .pstatus{color:#bfe6ff;background:rgba(77,171,247,.18);border:1px solid rgba(77,171,247,.55)}
 /* Ivan 個人月曆：將軍澳淺藍、長沙灣淺黃（跟參考圖一樣） */
 .pday.tko .pstatus{color:#0b2f4a;background:#8ed1f5;border:1px solid #8ed1f5}
@@ -994,7 +994,7 @@ var statLabels=personalStatLabels(selectedStaffId);
 var isIvan=selectedStaffId==='ivan';
 var stats=[{t:statLabels.work+' '+counts.work+' '+T('日','days'),c:isIvan?(calShop==='NB'?'#8ed1f5':'#fff6a3'):(selectedStaffId==='heidykenny'?'#fff6a3':'#5fce96')}];
 if(counts.other)stats.push({t:statLabels.other+' '+counts.other+' '+T('日','days'),c:isIvan?(calShop==='NB'?'#fff6a3':'#8ed1f5'):'#8fd3ff'});
-stats.push({t:T('休息','Off')+' '+counts.rest+' '+T('日','days'),c:'#fff',bg:'#e03131'});
+stats.push({t:T('休息','Off')+' '+counts.rest+' '+T('日','days'),c:'#ff8787'});
 var sx=pad;
 ctx.font='900 30px '+IMG_FONT;
 stats.forEach(function(st){
@@ -1027,7 +1027,7 @@ if(st.place==='tko'){ctx.fillStyle='#8ed1f5';ctx.fill();ctx.fillStyle='#0b2f4a'}
 else if(st.place==='csw'){ctx.fillStyle='#fff6a3';ctx.fill();ctx.fillStyle='#4a3f00'}
 else if(st.kind==='work'){ctx.fillStyle='#5fce96';ctx.fill();ctx.fillStyle='#0c2b1a'}
 else if(st.kind==='other'){ctx.fillStyle='rgba(77,171,247,.22)';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='rgba(77,171,247,.65)';ctx.stroke();ctx.fillStyle='#bfe6ff'}
-else{ctx.fillStyle='#e03131';ctx.fill();ctx.fillStyle='#fff'}
+else{ctx.fillStyle='#ff8787'}
 ctx.font='900 27px '+IMG_FONT;ctx.textAlign='center';
 ctx.fillText(st.label,x+colW/2,py+33);ctx.textAlign='left';
 }
