@@ -37,19 +37,31 @@ body{background:linear-gradient(180deg,var(--bg2),var(--bg) 560px) var(--bg);col
 .top .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:8px;flex-wrap:wrap}
 body[data-shop="HC"]{--acc:#e3bc5e}
 /* 單店標誌：左邊顯示所選分店 logo，右邊大字顯示該店單剪價錢（NB HK$70／HC HK$80）；滑動切換掣只顯示店名及地區 */
-.top .lang-pill{margin-left:0}
-.lang-pill{position:relative;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:0 12px;min-height:30px;cursor:pointer;
+.top .lang-wrap{margin-left:0}
+/* 語言下拉：右上只寫 Language，下拉繁體中文（默認）／English／簡體中文；
+   與左邊分享小按鈕同高度（30px）、同內距、同玻璃邊框 */
+.lang-wrap{position:relative;display:inline-flex}
+.lang-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;padding:0 12px;min-height:30px;height:30px;cursor:pointer;
+color:var(--ink);font-weight:800;font-size:12.5px;letter-spacing:.02em;text-align:center;-webkit-tap-highlight-color:transparent;
 background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));
 border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
 box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28)}
-.lang-pill .lang-word{font-weight:800;font-size:12.5px;letter-spacing:.02em;color:var(--ink)}
-.lang-pill .lang-chev{color:var(--muted);font-size:11px;pointer-events:none}
-/* 按鈕只顯示 Language；原生下拉本身顯示 Language，點按後才顯示語言選項，選完回復 Language */
-.lang-pill .lang-word{display:none}
-.lang-pill select{background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:12.5px;letter-spacing:.02em;border:0;padding:0;margin:0;cursor:pointer;appearance:none;-webkit-appearance:none;outline:none}
-.lang-pill select option{color:#122036;background:#fff}
-.lang-pill:focus-within{outline:2px solid var(--acc);outline-offset:2px}
-@media(max-width:480px){.lang-pill{padding:0 12px;gap:6px}.lang-pill .lang-word{font-size:12.5px}}
+.lang-pill:active{transform:scale(.97)}
+.lang-pill:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:480px){.lang-pill{padding:0 12px}}
+.lang-caret{width:10px;height:10px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.lang-wrap.open .lang-caret{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:60;min-width:172px;padding:6px;border-radius:16px;
+background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10)),rgba(13,22,40,.94);
+border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(20px) saturate(185%);-webkit-backdrop-filter:blur(20px) saturate(185%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 18px 42px rgba(0,0,0,.42)}
+.lang-menu[hidden]{display:none}
+.lang-option{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;min-height:42px;border:0;border-radius:11px;background:transparent;color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.3;text-align:left;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.lang-option:hover,.lang-option:focus-visible{background:rgba(255,255,255,.13);outline:none}
+.lang-option:active{transform:scale(.98)}
+.lang-option .lang-check{width:16px;flex:0 0 16px;text-align:center;color:var(--acc);font-weight:900;visibility:hidden}
+.lang-option[aria-checked="true"]{background:rgba(240,154,62,.20)}
+.lang-option[aria-checked="true"] .lang-check{visibility:visible}
 /* NB / HC 動態玻璃（Liquid Glass）左右滑動切換 */
 .switcher{position:sticky;top:48px;z-index:19;padding:10px 0 2px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 92%,transparent) 78%,transparent);backdrop-filter:blur(10px);border-radius:0 0 18px 18px}
 .switch-track{--thumb:0px;position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:999px;padding:3px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent;
@@ -152,12 +164,13 @@ section{padding:40px 0 2px;scroll-margin-top:64px}h2{font-size:25px;margin:0 0 6
 .day.today{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .day .today-tag{display:inline-block;font-size:10px;font-weight:800;color:var(--acc-ink);background:var(--acc);border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:2px}
 .day .names{margin-top:5px;display:flex;flex-direction:column;gap:3px}
-.day .name{font-size:11px;font-weight:900;line-height:1.25;letter-spacing:0;word-break:normal;overflow-wrap:normal;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#888) 14%,transparent);border:1px solid color-mix(in srgb,var(--c,#888) 60%,transparent);border-radius:6px;padding:1px 4px}
+/* 日曆格內同事名字只留彩色字：無邊框、無底色，版面清爽 */
+.day .name{font-size:11px;font-weight:900;line-height:1.25;letter-spacing:0;word-break:normal;overflow-wrap:normal;color:var(--c,var(--ink));background:transparent;border:none;border-radius:0;box-shadow:none;padding:1px 0}
 /* 今日上班同事：無邊框、無背景色，標題與名字同一排靠左（名字保留各自固定顏色，唔夠位先換行） */
 .today-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px;max-width:100%;margin:0 0 8px;padding:2px 6px 3px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:13.5px;font-weight:800;text-align:left;line-height:1.35;color:#fff}
 .today-line .today-title{white-space:nowrap}
 .today-line .today-names{display:contents}
-/* 今日上班同事名字只留彩色字：去邊框、去底色，避免看似可按的按鈕（下方本月／同事按鈕保留原樣） */
+/* 今日上班同事名字只留彩色字：去邊框、去底色，避免看似可按的按鈕（下方本月／同事選擇同樣只留彩色字） */
 .today-line .nm{display:inline-block;margin:0;font-weight:900;font-size:12px;line-height:1.3;color:var(--c,var(--ink));background:transparent;border:none;border-radius:0;box-shadow:none;padding:0;white-space:nowrap}
 @media(max-width:560px){
 .wrap{padding:0 12px}.cal-card{padding:9px}.cal{gap:2px}.day{min-height:60px;padding:5px 1px;border-radius:10px}
@@ -267,9 +280,9 @@ body .mini-flow-head{margin-top:0;padding-top:0;border-top:0}
 .mini-step{background:none;border:0;box-shadow:none;padding:10px 8px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.4}
 .mini-step .n{display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:14px}
 @media(max-width:480px){body .mini{padding:14px}.mini-step{font-size:12.5px;padding:9px 4px}.mini-tag{font-size:13px;padding:5px 10px}}
-/* 分享按鈕：放在頂部 Language 左手邊同一行，與 Language 同邊框（玻璃）、同高度（30px）、同內距及字體大小；系統分享，唔支援就複製正式網站連結 */
+/* 分享按鈕：放在頂部語言掣左手邊同一行，與語言掣同邊框（玻璃）、同高度（30px）、同內距及字體大小；系統分享，唔支援就複製正式網站連結 */
 .share-row{margin-left:auto;line-height:1}
-.share-btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:0 12px;font-size:12.5px;font-weight:800;color:var(--ink);min-height:30px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28)}
+.share-btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:0 12px;font-size:12.5px;font-weight:800;color:var(--ink);min-height:30px;height:30px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28)}
 .share-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .share-btn:active{transform:scale(.97)}
 .share-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
@@ -295,8 +308,9 @@ backdrop-filter:blur(7px) saturate(170%);-webkit-backdrop-filter:blur(7px) satur
 .magnifier::before{content:"";position:absolute;top:15px;left:28px;width:68px;height:32px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.5),rgba(255,255,255,0) 70%);transform:rotate(-24deg);pointer-events:none}
 .mag-shop{font-size:12px;font-weight:800;color:var(--acc);letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .mag-date{font-size:20px;font-weight:900;line-height:1.25;margin:3px 0 9px;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.55)}
-.mag-names{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:172px}
-.mag-name{font-size:19px;font-weight:900;line-height:1.3;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#888) 24%,rgba(10,21,38,.72));border:1.5px solid color-mix(in srgb,var(--c,#888) 65%,transparent);border-radius:999px;padding:4px 13px;white-space:nowrap}
+.mag-names{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;max-width:172px}
+/* 圓鏡內名字同樣只留彩色字：無邊框、無底色，靠字距分隔 */
+.mag-name{font-size:19px;font-weight:900;line-height:1.3;color:var(--c,var(--ink));background:transparent;border:none;border-radius:0;box-shadow:none;padding:0;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .mag-empty{color:#dbe6f5;font-weight:800;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 /* 切換掣黏頂時用實底＋下方間距，logo／價錢捲到下面時完整遮住，不再半露被切 */
 body .switcher{top:48px;padding:8px 0 14px;background:color-mix(in srgb,var(--bg2) 96%,transparent);backdrop-filter:blur(12px);border-radius:0 0 18px 18px}
@@ -356,7 +370,7 @@ box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -14px 26px rgba(255,255
 .chooser-card.nb:hover{border-color:rgba(240,154,62,.75);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 20px 44px rgba(240,154,62,.28)}
 .chooser-card.hc:hover{border-color:rgba(227,188,94,.75);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 20px 44px rgba(227,188,94,.26)}
 .chooser-title,.chooser-sub,.chooser-note{text-shadow:0 2px 14px rgba(0,0,0,.45)}
-/* 選擇分店頁右上角 Language：與入內頂部 Language 同一 lang-pill 樣式、同一大小，位置對齊頂部列 */
+/* 選擇分店頁右上角語言下拉：與入內頂部同一 Language 樣式、同一大小，位置對齊頂部列，兩處顯示一致 */
 .chooser-lang{position:absolute;top:10px;right:20px;z-index:2}
 @media(max-width:560px){.chooser-lang{right:12px}}
 /* 入內：所選分店 logo 在切換掣下方左上角、略靠右與上方切換圓內側對齊；價錢（連現金／八達通）保持中間並上移，與 logo 同一水平線（上下緣及中心對齊） */
@@ -376,14 +390,11 @@ body .mark-price{align-items:center;text-align:center;margin-top:-16px}
 .staff-picker-head{display:flex;align-items:center;gap:8px;margin:0 0 8px;text-align:left}
 .staff-picker-label{flex:1 1 auto;min-width:0;font-size:15px;font-weight:800;color:var(--muted);margin:0;line-height:1.45}
 .staff-picker-names{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
-.staff-pick{border-radius:999px;padding:5px 13px;min-height:34px;font-size:13px;font-weight:900;color:var(--c,var(--ink));
-background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),color-mix(in srgb,var(--c,#888) 16%,rgba(16,34,61,.55));
-border:1.5px solid color-mix(in srgb,var(--c,#888) 55%,transparent);
-backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
-box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.22);transition:transform .15s,box-shadow .15s,background .15s;-webkit-tap-highlight-color:transparent}
+/* 本月／同事選擇只留彩色字：無邊框、無底色（保留按壓範圍方便點按），選中以底線標示 */
+.staff-pick{border:0;border-radius:0;padding:5px 13px;min-height:34px;font-size:13px;font-weight:900;color:var(--c,var(--ink));
+background:transparent;box-shadow:none;transition:transform .15s;-webkit-tap-highlight-color:transparent}
 .staff-pick:active{transform:scale(.96)}
-.staff-pick.on{background:linear-gradient(135deg,rgba(255,255,255,.30),rgba(255,255,255,.08)),color-mix(in srgb,var(--c,#888) 38%,rgba(16,34,61,.55));
-border-color:var(--c,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1.5px var(--c,#fff),0 10px 22px rgba(0,0,0,.30)}
+.staff-pick.on{background:transparent;border:0;box-shadow:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .staff-pick:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .personal-cal{margin:0 0 16px;padding:16px 14px 14px;border-radius:18px;text-align:left;
 background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.045) 46%,rgba(255,255,255,.10)),rgba(16,34,61,.55);
@@ -415,13 +426,18 @@ background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),r
 .pday.selected{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc),0 6px 16px rgba(0,0,0,.3)}
 .pday:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .pday .pstatus{display:inline-block;margin-top:5px;border-radius:999px;padding:2px 8px;font-size:12.5px;font-weight:900;line-height:1.35;white-space:nowrap}
-.pday.work .pstatus{color:#0c2b1a;background:#5fce96}
+/* 英文地名較長（Tseung Kwan O／Cheung Sha Wan）：個人月曆格內縮小並換行，不溢出 */
+html:lang(en) .pday .pstatus{font-size:10.5px;line-height:1.25;padding:2px 2px;letter-spacing:-.2px;white-space:normal;overflow-wrap:break-word}
+html:lang(en) .mag-shop{font-size:11px;line-height:1.35}
+html:lang(en) .mag-name{white-space:normal;text-align:center}
+/* 個人月曆上班／休息只留彩色字：無背景色、無邊框 */
+.pday.work .pstatus{color:#5fce96;background:transparent;border:1px solid transparent}
 .pday.rest .pstatus{color:#ff8787;background:transparent;border:1px solid transparent}
-.pday.other .pstatus{color:#bfe6ff;background:rgba(77,171,247,.18);border:1px solid rgba(77,171,247,.55)}
-/* Ivan 個人月曆：將軍澳淺藍、長沙灣淺黃（跟參考圖一樣） */
-.pday.tko .pstatus{color:#0b2f4a;background:#8ed1f5;border:1px solid #8ed1f5}
-.pday.csw .pstatus{color:#4a3f00;background:#fff6a3;border:1px solid #fff6a3}
-@media(max-width:560px){.personal-cal{padding:13px 8px 11px}.personal-grid{gap:3px}.pday{min-height:56px;border-radius:9px;padding:4px 0}.pday .pstatus{font-size:11px;padding:2px 3px;letter-spacing:-.2px}.staff-pick{font-size:12px;padding:4px 11px;min-height:32px}}
+.pday.other .pstatus{color:#bfe6ff;background:transparent;border:1px solid transparent}
+/* Ivan 個人月曆：將軍澳淺藍字、長沙灣淺黃字 */
+.pday.tko .pstatus{color:#8ed1f5;background:transparent;border:1px solid transparent}
+.pday.csw .pstatus{color:#fff6a3;background:transparent;border:1px solid transparent}
+@media(max-width:560px){.personal-cal{padding:13px 8px 11px}.personal-grid{gap:3px}.pday{min-height:56px;border-radius:9px;padding:4px 0}.pday .pstatus{font-size:11px;padding:2px 3px;letter-spacing:-.2px}html:lang(en) .pday .pstatus{font-size:9.5px;padding:2px 1px}.staff-pick{font-size:12px;padding:4px 11px;min-height:32px}}
 .save-img-btn{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 12px;min-height:30px;font-size:12.5px;font-weight:900;color:var(--ink);white-space:nowrap;flex:0 0 auto;
 background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 55%,rgba(255,255,255,.11)),rgba(20,42,74,.50);
 border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(16px) saturate(185%);-webkit-backdrop-filter:blur(16px) saturate(185%);
@@ -432,20 +448,18 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 22px rgba(0,0,0,.25);transi
 .personal-head .personal-close{margin-left:auto;flex:0 0 auto}
 .staff-pick.month-pick{color:#bfe6ff}
 /* 今日上班同事名與本月同事名統一大小（短名、無姓）；今日一行不換行，
-   兩位或三位同事名字一齊放在同一個框內（名字各自保留固定顏色，框內不再逐個加邊框） */
+   名字只留彩色字，無外框、無底色（各自保留固定顏色） */
 .cal-card{--staff-chip-fs:13px}
 .today-line{flex-wrap:nowrap}
 .today-line .today-title{flex:0 1 auto;min-width:0}
 .today-line .today-names{display:inline-flex;flex:0 1 auto;min-width:0;align-items:center;gap:10px;
-padding:4px 13px;border:1px solid rgba(255,255,255,.30);border-radius:999px;
-background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 55%,rgba(255,255,255,.08)),rgba(20,42,74,.38);
-box-shadow:inset 0 1px 0 rgba(255,255,255,.32)}
+padding:0;border:none;border-radius:0;background:transparent;box-shadow:none}
 .staff-pick{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:4px 11px;font-size:var(--staff-chip-fs);line-height:1.3;font-weight:900;white-space:nowrap}
 .today-line .nm{display:inline-flex;align-items:center;justify-content:center;min-height:0;padding:0;background:transparent;border:none;box-shadow:none;font-size:var(--staff-chip-fs);line-height:1.3;font-weight:900;white-space:nowrap}
 @media(max-width:560px){
 .cal-card{--staff-chip-fs:clamp(11px,3.4vw,13px)}
 .today-line{font-size:clamp(11px,3.5vw,13.5px);gap:4px;padding-left:2px;padding-right:2px}
-.today-line .today-names{gap:8px;padding:3px 10px}
+.today-line .today-names{gap:8px;padding:0}
 .staff-pick{min-height:28px;padding:3px 8px}
 .today-line .nm{min-height:0;padding:0}
 .staff-picker-names{gap:6px}
@@ -454,12 +468,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.32)}
 <body data-shop="NB" class="chooser-open">
 <noscript><style>.shop-chooser{display:none}body.chooser-open{overflow:auto}</style></noscript>
 <div class="shop-chooser" id="shopChooser" role="dialog" aria-modal="true" aria-labelledby="chooserTitle">
-<label class="lang-pill chooser-lang"><select id="chooserLangSel" aria-label="Language">
-<option value="" selected hidden>Language</option>
-<option value="zh">繁體中文</option>
-<option value="en">English</option>
-<option value="zhs">簡體中文</option>
-</select><span class="lang-chev" aria-hidden="true">▾</span></label>
+<div class="lang-wrap chooser-lang"><button type="button" class="lang-pill" aria-haspopup="menu" aria-expanded="false" aria-label="Language">Language<svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button><div class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" class="lang-option" role="menuitemradio" aria-checked="true" data-lang-option="zh"><span>繁體中文</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="en"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="zhs"><span>簡體中文</span><span class="lang-check" aria-hidden="true">✓</span></button></div></div>
 <div class="chooser-inner">
 <h1 class="chooser-title" id="chooserTitle" data-zh="選擇分店" data-en="Choose a shop">選擇分店</h1>
 <p class="chooser-sub" data-zh="只做單剪，專注剪髮 · 每日 10:00–20:00" data-en="Haircuts only · Open daily 10:00–20:00">只做單剪，專注剪髮 · 每日 10:00–20:00</p>
@@ -477,12 +486,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.32)}
 <header class="top">
 <div class="wrap">
 <div class="share-row"><button type="button" class="share-btn" id="shareBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg><span data-zh="分享網站" data-en="Share this page">分享網站</span></button></div>
-<label class="lang-pill"><select id="langSel" aria-label="Language">
-<option value="" selected hidden>Language</option>
-<option value="zh">繁體中文</option>
-<option value="en">English</option>
-<option value="zhs">簡體中文</option>
-</select><span class="lang-chev" aria-hidden="true">▾</span></label></div>
+<div class="lang-wrap"><button type="button" class="lang-pill" aria-haspopup="menu" aria-expanded="false" aria-label="Language">Language<svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button><div class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" class="lang-option" role="menuitemradio" aria-checked="true" data-lang-option="zh"><span>繁體中文</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="en"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="zhs"><span>簡體中文</span><span class="lang-check" aria-hidden="true">✓</span></button></div></div></div>
 </header>
 
 <main class="wrap" id="main">
@@ -745,12 +749,12 @@ return src&&src[id]?src[id].split(','):null;
 function personalStatus(id,shop,y,m,d){
 var codes=staffCodes(id,y,m),code=codes?codes[d-1]:'O';
 var shopCode=shop==='NB'?'NB':'LK';
-/* Ivan 兩店都上班：個人月曆直接寫將軍澳／長沙灣中文，不寫「上班」或代碼；
+/* Ivan 兩店都上班：個人月曆直接寫將軍澳／長沙灣（英文界面 Tseung Kwan O／Cheung Sha Wan，簡體界面將軍澳／長沙灣轉簡體），不寫「上班」或代碼；
    Heidy：長沙灣上班日直接寫「長沙灣」，只有星期二顯示「休息」，其他日子（藍田店）顯示「LT」；
    頂部統計休息日數因此只計星期二，LT 日另計 */
-if(id==='ivan'&&(code==='NB'||code==='LK'))return{kind:code===shopCode?'work':'other',place:code==='NB'?'tko':'csw',label:code==='NB'?T('將軍澳','將軍澳'):T('長沙灣','長沙灣')};
+if(id==='ivan'&&(code==='NB'||code==='LK'))return{kind:code===shopCode?'work':'other',place:code==='NB'?'tko':'csw',label:code==='NB'?T('將軍澳','Tseung Kwan O'):T('長沙灣','Cheung Sha Wan')};
 if(id==='heidykenny'){
-if(code==='LK')return{kind:'work',place:'csw',label:T('長沙灣','長沙灣')};
+if(code==='LK')return{kind:'work',place:'csw',label:T('長沙灣','Cheung Sha Wan')};
 if(new Date(y,m,d).getDay()===2)return{kind:'rest',label:T('休息','Off')};
 return{kind:'other',label:'LT'};
 }
@@ -759,8 +763,8 @@ if(code==='NB'||code==='LK')return{kind:'other',label:code==='NB'?T('NB上班','
 return{kind:'rest',label:T('休息','Off')};
 }
 function personalStatLabels(id){
-if(id==='ivan')return{work:calShop==='NB'?T('將軍澳','將軍澳'):T('長沙灣','長沙灣'),other:calShop==='NB'?T('長沙灣','長沙灣'):T('將軍澳','將軍澳')};
-if(id==='heidykenny')return{work:T('長沙灣','長沙灣'),other:'LT'};
+if(id==='ivan')return{work:calShop==='NB'?T('將軍澳','Tseung Kwan O'):T('長沙灣','Cheung Sha Wan'),other:calShop==='NB'?T('長沙灣','Cheung Sha Wan'):T('將軍澳','Tseung Kwan O')};
+if(id==='heidykenny')return{work:T('長沙灣','Cheung Sha Wan'),other:'LT'};
 return{work:T('上班','On duty'),other:T(calShop==='NB'?'HC上班':'NB上班',calShop==='NB'?'At HC':'At NB CUT')};
 }
 function monthStaffIds(data){
@@ -804,7 +808,7 @@ panel.style.setProperty('--c',staff.color);
 var statLabels=personalStatLabels(selectedStaffId);
 var workPlace=selectedStaffId==='ivan'?(calShop==='NB'?' tko':' csw'):(selectedStaffId==='heidykenny'?' csw':''),otherPlace=selectedStaffId==='ivan'?(calShop==='NB'?' csw':' tko'):'';
 panel.innerHTML='<div class="personal-head"><span class="personal-title" title="'+esc(staff.full)+'">'+esc(staff.name)+'</span>'
-+'<span class="personal-sub">'+esc((selectedStaffId==='ivan'?T('將軍澳 · 長沙灣','將軍澳 · 長沙灣'):shopName+' · '+area)+' · '+monthLabel(y,m))+'</span>'
++'<span class="personal-sub">'+esc((selectedStaffId==='ivan'?T('將軍澳 · 長沙灣','Tseung Kwan O · Cheung Sha Wan'):shopName+' · '+area)+' · '+monthLabel(y,m))+'</span>'
 +'<button type="button" class="personal-close" id="personalClose" aria-label="'+esc(T('返回整店日曆','Back to shop calendar'))+'">✕</button></div>'
 +'<div class="personal-stats">'
 +'<span class="personal-stat work'+workPlace+'">'+esc(statLabels.work)+' '+counts.work+' '+esc(T('日','days'))+'</span>'
@@ -837,7 +841,7 @@ document.addEventListener('click',function(e){
 if(!selectedStaffId||Date.now()<suppressPersonalExitUntil)return;
 var t=e.target;
 /* [data-staff]：點名字後 renderCal 會重建名字按鈕、原按鈕脫離 DOM，closest('#staffPicker') 會失效，要靠按鈕本身辨認 */
-if(t.closest&&t.closest('#personalCal,#staffPicker,[data-staff],#personalClose,.months,.lang-pill,#shareBtn,#shopChooser,#saveCalBtn'))return;
+if(t.closest&&t.closest('#personalCal,#staffPicker,[data-staff],#personalClose,.months,.lang-wrap,#shareBtn,#shopChooser,#saveCalBtn'))return;
 selectedStaffId=null;renderCal();
 });
 
@@ -907,9 +911,9 @@ var measure=document.createElement('canvas').getContext('2d');
 measure.font='900 28px '+IMG_FONT;
 var legendRows=[[]],lx=0;
 ids.forEach(function(id){
-var w=measure.measureText(STAFF_BY_ID[id].full).width+40;
+var w=measure.measureText(STAFF_BY_ID[id].full).width;
 if(lx>0&&lx+w>W-pad*2){legendRows.push([]);lx=0}
-legendRows[legendRows.length-1].push({id:id,w:w});lx+=w+12;
+legendRows[legendRows.length-1].push({id:id,w:w});lx+=w+36;
 });
 var headerH=196,wdH=52,gridH=rows*cellH+(rows-1)*gap;
 var legendH=legendRows.length*56+18,footerH=104;
@@ -946,25 +950,21 @@ ctx.fillText(T('今日','Today'),x+colW-tw/2-8,cy+32);ctx.textAlign='left';
 var dayIds=data[String(d)]||[];
 dayIds.forEach(function(id,i){
 var s=STAFF_BY_ID[id],ny=cy+54+i*44;
-rrPath(ctx,x+8,ny,colW-16,38,10);
-ctx.fillStyle=hexRgba(s.color,.22);ctx.fill();
-ctx.lineWidth=1.5;ctx.strokeStyle=hexRgba(s.color,.65);ctx.stroke();
+/* 保存圖名字同網站一致：只留彩色字，無邊框、無底色 */
 ctx.font='900 27px '+IMG_FONT;ctx.fillStyle=s.color;ctx.textAlign='center';
 ctx.fillText(s.name,x+colW/2,ny+28);ctx.textAlign='left';
 });
 }
 var ly=gy+gridH+30;
 legendRows.forEach(function(rowItems){
-var total=rowItems.reduce(function(a,it){return a+it.w},0)+(rowItems.length-1)*12;
+var total=rowItems.reduce(function(a,it){return a+it.w},0)+(rowItems.length-1)*36;
 var x=(W-total)/2;
 rowItems.forEach(function(it){
 var s=STAFF_BY_ID[it.id];
-rrPath(ctx,x,ly,it.w,46,23);
-ctx.fillStyle=hexRgba(s.color,.20);ctx.fill();
-ctx.lineWidth=1.5;ctx.strokeStyle=hexRgba(s.color,.6);ctx.stroke();
+/* 圖例全名只留彩色字：無邊框、無底色 */
 ctx.font='900 28px '+IMG_FONT;ctx.fillStyle=s.color;ctx.textAlign='center';
 ctx.fillText(s.full,x+it.w/2,ly+32);ctx.textAlign='left';
-x+=it.w+12;
+x+=it.w+36;
 });
 ly+=56;
 });
@@ -996,7 +996,10 @@ var stats=[{t:statLabels.work+' '+counts.work+' '+T('日','days'),c:isIvan?(calS
 if(counts.other)stats.push({t:statLabels.other+' '+counts.other+' '+T('日','days'),c:isIvan?(calShop==='NB'?'#fff6a3':'#8ed1f5'):'#8fd3ff'});
 stats.push({t:T('休息','Off')+' '+counts.rest+' '+T('日','days'),c:'#ff8787'});
 var sx=pad;
-ctx.font='900 30px '+IMG_FONT;
+/* 英文地名統計牌較長：先量度總闊，超出圖片闊度就等比例縮小字體，唔好溢出 */
+var statFs=30;ctx.font='900 '+statFs+'px '+IMG_FONT;
+var statTotal=stats.reduce(function(a,st){return a+ctx.measureText(st.t).width+44},0)+(stats.length-1)*14;
+if(statTotal>W-pad*2){statFs=Math.max(20,Math.floor(statFs*(W-pad*2)/statTotal));ctx.font='900 '+statFs+'px '+IMG_FONT}
 stats.forEach(function(st){
 var w=ctx.measureText(st.t).width+44;
 rrPath(ctx,sx,pad+148,w,52,26);
@@ -1021,14 +1024,16 @@ ctx.strokeStyle=isToday?accent:'rgba(255,255,255,.18)';ctx.stroke();
 ctx.font='900 30px '+IMG_FONT;
 ctx.fillStyle=(dow===0||dow===6)?'#ff9d97':'#f4f1ea';
 ctx.fillText(String(d),x+14,cy+40);
-var pw=Math.min(colW-16,104),px=x+(colW-pw)/2,py=cy+62;
-rrPath(ctx,px,py,pw,46,23);
-if(st.place==='tko'){ctx.fillStyle='#8ed1f5';ctx.fill();ctx.fillStyle='#0b2f4a'}
-else if(st.place==='csw'){ctx.fillStyle='#fff6a3';ctx.fill();ctx.fillStyle='#4a3f00'}
-else if(st.kind==='work'){ctx.fillStyle='#5fce96';ctx.fill();ctx.fillStyle='#0c2b1a'}
-else if(st.kind==='other'){ctx.fillStyle='rgba(77,171,247,.22)';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='rgba(77,171,247,.65)';ctx.stroke();ctx.fillStyle='#bfe6ff'}
+var py=cy+62;
+/* 保存的個人月曆同畫面一致：上班／休息只留彩色字，無背景色、無邊框 */
+if(st.place==='tko'){ctx.fillStyle='#8ed1f5'}
+else if(st.place==='csw'){ctx.fillStyle='#fff6a3'}
+else if(st.kind==='work'){ctx.fillStyle='#5fce96'}
+else if(st.kind==='other'){ctx.fillStyle='#bfe6ff'}
 else{ctx.fillStyle='#ff8787'}
-ctx.font='900 27px '+IMG_FONT;ctx.textAlign='center';
+var labelFs=27;ctx.font='900 '+labelFs+'px '+IMG_FONT;
+while(ctx.measureText(st.label).width>colW-10&&labelFs>15){labelFs-=1;ctx.font='900 '+labelFs+'px '+IMG_FONT}
+ctx.textAlign='center';
 ctx.fillText(st.label,x+colW/2,py+33);ctx.textAlign='left';
 }
 imgFooter(ctx,W,gy+gridH+64,info);
@@ -1111,7 +1116,7 @@ var staff=STAFF_BY_ID[magState.staffId];
 var st=personalStatus(magState.staffId,calShop,y,m,magState.d);
 var stColor=st.place==='tko'?'#8ed1f5':st.place==='csw'?'#fff6a3':st.kind==='rest'?'#ff8787':st.kind==='other'?'#74c0fc':'#5fce96';
 document.getElementById('magShop').textContent=staff.name+' · '+(magState.staffId==='ivan'
-?T('將軍澳 · 長沙灣','將軍澳 · 長沙灣')
+?T('將軍澳 · 長沙灣','Tseung Kwan O · Cheung Sha Wan')
 :(calShop==='NB'?'NB CUT':'HC HAIR CUT')+' · '+T(calShop==='NB'?'將軍澳店':'長沙灣店',calShop==='NB'?'Tseung Kwan O':'Cheung Sha Wan'));
 document.getElementById('magNames').innerHTML='<span class="mag-name" style="--c:'+stColor+'">'+esc(st.label)+'</span>';
 }else{
@@ -1227,7 +1232,7 @@ document.getElementById('chooseHC').addEventListener('click',function(){chooseSh
 /* 左右滑動切換分店（向左滑 → HC，向右滑 → NB） */
 var swipeX=null,swipeY=null,swipeT=0,suppressClickUntil=0;
 document.addEventListener('touchstart',function(e){
-if(e.touches.length!==1||e.target.closest('#shopChooser')||e.target.closest('.lang-pill')||e.target.closest('#switchTrack')||e.target.closest('#calGrid')||e.target.closest('#magnifier')||e.target.closest('#staffPicker')||e.target.closest('#personalCal')||e.target.closest('#saveCalBtn')){swipeX=null;return}
+if(e.touches.length!==1||e.target.closest('#shopChooser')||e.target.closest('.lang-wrap')||e.target.closest('#switchTrack')||e.target.closest('#calGrid')||e.target.closest('#magnifier')||e.target.closest('#staffPicker')||e.target.closest('#personalCal')||e.target.closest('#saveCalBtn')){swipeX=null;return}
 swipeX=e.touches[0].clientX;swipeY=e.touches[0].clientY;swipeT=Date.now();
 },{passive:true});
 document.addEventListener('touchend',function(e){
@@ -1425,11 +1430,37 @@ if(magState&&!holdActive)closeMagnifier();
 function setLang(n){lang=n;
 document.documentElement.lang=lang==='en'?'en':(lang==='zhs'?'zh-Hans':'zh-Hant');
 document.title=lang==='en'?'NB CUT · HC HAIR CUT | Haircuts only':T('NB CUT · HC HAIR CUT｜單剪','');
+/* 語言下拉兩處同步：按鈕只寫 Language，下拉勾選目前語言（默認繁體中文） */
+document.querySelectorAll('[data-lang-option]').forEach(function(b){b.setAttribute('aria-checked',b.getAttribute('data-lang-option')===lang?'true':'false')});
 document.querySelectorAll('[data-zh]').forEach(function(el){
 el.innerHTML=lang==='en'?el.getAttribute('data-en'):(lang==='zhs'?toZhs(el.getAttribute('data-zh')):el.getAttribute('data-zh'))});
 syncHowTitle();
 renderStatus();renderShop();}
-document.querySelectorAll('.lang-pill select').forEach(function(sel){sel.addEventListener('change',function(){if(this.value)setLang(this.value);this.value=''})});
+/* 語言下拉：按 Language 展開／收起，點選繁體中文／English／簡體中文；點外面或按 Esc 收起 */
+function closeLangMenus(except){
+document.querySelectorAll('.lang-wrap').forEach(function(w){
+if(w===except)return;
+w.classList.remove('open');
+var m=w.querySelector('.lang-menu');if(m)m.hidden=true;
+var b=w.querySelector('.lang-pill');if(b)b.setAttribute('aria-expanded','false')})}
+document.querySelectorAll('.lang-wrap').forEach(function(w){
+var btn=w.querySelector('.lang-pill'),menu=w.querySelector('.lang-menu');
+btn.addEventListener('click',function(e){
+e.stopPropagation();
+var willOpen=menu.hidden;
+closeLangMenus(w);
+menu.hidden=!willOpen;
+w.classList.toggle('open',willOpen);
+btn.setAttribute('aria-expanded',willOpen?'true':'false')});
+menu.querySelectorAll('[data-lang-option]').forEach(function(opt){
+opt.addEventListener('click',function(e){
+e.stopPropagation();
+setLang(opt.getAttribute('data-lang-option'));
+closeLangMenus(null)})})});
+document.addEventListener('click',function(e){
+if(!e.target.closest||!e.target.closest('.lang-wrap'))closeLangMenus(null)});
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape')closeLangMenus(null)});
 renderStatus();renderShop();setInterval(function(){renderStatus();renderCal()},60000);
 /* 分享：優先系統分享，唔支援／失敗就複製正式網站連結（固定網址，預覽入面都分享正確連結） */
 var shareToastTimer=null;
