@@ -4,6 +4,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="NB CUT 將軍澳站 A2 出口 HK$70 · HC HAIR CUT 長沙灣站 A1 出口 HK$80 — 只做單剪，無需預約，可指定髮型師，現金／八達通付款。每日 10:00–20:00，附同事上班時間表。">
 <meta name="theme-color" content="#0b1222">
+<script>/* 首次開啟預設深色（blue），不要預設淺色；之後跟上次選擇 */try{var __t=localStorage.getItem('nbhc-theme-v3');document.documentElement.dataset.theme=(__t==='blue'||__t==='white')?__t:'blue'}catch(e){document.documentElement.dataset.theme='blue'}</script>
 <link rel="canonical" href="https://nbhouse.github.io/">
 <!-- WhatsApp／Facebook 分享預覽（Open Graph） -->
 <meta property="og:type" content="website">
@@ -106,7 +107,7 @@ main.slide-l{animation:shopInL .34s ease}main.slide-r{animation:shopInR .34s eas
 .hero-shop .hs-name{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:17px;line-height:1.3}
 .addr-logo{width:38px;height:38px;object-fit:cover;border:2px solid #e8912d;border-radius:50%;background:#fff;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .addr-logo.hc{border:2px solid #8a6d2f;border-radius:50%;background:#000}
-.hero-shop .hs-name .o{color:#f09a3e}.hero-shop .hs-name .g{color:#e3bc5e}
+.hero-shop .hs-name .o,.hero-shop .hs-name .g{color:#f09a3e}
 .hero-shop .hs-addr{color:var(--muted);font-size:13.5px;line-height:1.45}
 @media(max-width:480px){.hero-mark .mark-logo{width:62px;height:62px;border-radius:50%}.hero-mark .mark-badge{gap:18px;padding:2px 0}.mark-price strong{font-size:29px}.hero{padding-top:16px}.hero-shop{padding-left:14px;padding-right:14px}}
 .shop-logo{width:54px;height:54px;object-fit:cover;border:2px solid #e8912d;border-radius:50%;background:#fff;float:right;margin:0 0 8px 12px}
@@ -339,7 +340,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 radial-gradient(520px 380px at 12% 6%,rgba(240,154,62,.10),transparent 65%),
 radial-gradient(560px 420px at 88% 18%,rgba(64,145,255,.10),transparent 65%),
 radial-gradient(480px 400px at 78% 72%,rgba(227,188,94,.06),transparent 65%),
-radial-gradient(520px 420px at 8% 88%,rgba(45,212,191,.04),transparent 65%)}
+radial-gradient(520px 420px at 8% 88%,rgba(64,145,255,.05),transparent 65%)}
 .top{background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09));border-bottom:1px solid rgba(255,255,255,.22);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.25)}
 body .switcher{background:linear-gradient(180deg,rgba(11,18,34,.78),rgba(11,18,34,.18));backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%)}
 .card,.cal-card,.faq-item,.follow a,body section.foldable>h2,body .addr-group .hero-shop,.hero-shop{
@@ -378,8 +379,7 @@ box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -14px 26px rgba(255,255
 .chooser-card.hc:hover{border-color:rgba(227,188,94,.75);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 20px 44px rgba(227,188,94,.26)}
 .chooser-title,.chooser-sub,.chooser-note{text-shadow:0 2px 14px rgba(0,0,0,.45)}
 /* 選擇分店頁右上角語言下拉：與入內頂部同一 Language 樣式、同一大小，位置對齊頂部列，兩處顯示一致 */
-.chooser-lang{position:absolute;top:10px;right:20px;z-index:2}
-@media(max-width:560px){.chooser-lang{right:12px}}
+.chooser-lang{position:relative}
 /* 入內：所選分店 logo 在切換掣下方左上角、略靠右與上方切換圓內側對齊；價錢（連現金／八達通）保持中間並上移，與 logo 同一水平線（上下緣及中心對齊） */
 body .hero-mark{position:relative;width:100%}
 body .hero-mark .mark-badge{justify-content:center;width:100%}
@@ -428,7 +428,7 @@ background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05));c
 background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.04)),rgba(17,30,54,.50)}
 .personal-stat.work{color:#5fce96}.personal-stat.rest{color:#ff8787}.personal-stat.other{color:#8fd3ff}
 .personal-stat.tko{color:#8ed1f5}.personal-stat.csw{color:#fff6a3}
-.personal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.personal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
 .personal-grid .wd{text-align:center;font-size:12.5px;font-weight:800;color:var(--muted);padding:2px 0}
 .personal-grid .wd.we{color:#ff9d97}
 .pday{border-radius:11px;min-height:62px;padding:5px 2px;text-align:center;border:1px solid rgba(255,255,255,.16);
@@ -503,20 +503,424 @@ body .follow a .d{color:#e2ebf8;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 body .follow a .go{text-shadow:0 1px 6px rgba(0,0,0,.55)}
 body .follow a.wa .t,body .follow a.wa .go{color:#6ff0a3}
 body .follow a.wa .wa-ic{filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}
+
+/* ===== 主題切換：淺色（白底液態玻璃）／深色（原本深藍），記住選擇；選店前與進入後都在左上角 ===== */
+.theme-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;height:30px;border-radius:999px;flex:0 0 auto;
+background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));
+border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28)}
+.theme-switch button{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:var(--muted);
+border-radius:999px;padding:0 10px;min-height:24px;height:24px;font-size:12.5px;white-space:nowrap;font-weight:800;line-height:1;
+-webkit-tap-highlight-color:transparent;transition:background .25s,color .25s,transform .15s}
+.theme-switch button:active{transform:scale(.96)}
+.theme-switch button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.theme-switch button[aria-pressed="true"]{background:rgba(255,255,255,.26);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.25)}
+/* 選店前：主題切換在左上角、Language 在右上角；進入後主題切換同在頂部工具列左邊，分享／Language 靠右，位置不跳；可滑可點邏輯不變 */
+.chooser-top{position:absolute;top:10px;left:20px;right:20px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top .wrap{gap:8px;flex-wrap:nowrap}
+.top .theme-switch{order:-1}
+.top .share-row{margin-left:auto}
+@media(max-width:560px){.chooser-top{left:12px;right:12px}}
+@media(max-width:480px){.theme-switch button{padding:0 7px}.share-btn,.lang-pill{padding:0 9px}}
+@media(max-width:400px){.theme-switch button,.share-btn,.lang-pill{font-size:12px}.top .wrap,.chooser-top{gap:6px}}
+@media(max-width:340px){.share-btn span{display:none}.share-btn{padding:0 9px}}
+.card,.cal-card,.faq-item,.mini,.personal-cal,.pill,.day,body section.foldable>h2,body .cta a,body .addr-group .p{transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
+/* 淺色主題 */
+html[data-theme="white"]{background:#fff;color-scheme:light}
+html[data-theme="white"] body{--bg:#fff;--bg2:#f3f7fc;--card:#fff;--ink:#16233a;--muted:#55677e;--line:#dfe8f3;--acc:#c2610a;--acc2:#8a6d00;--acc-ink:#fff;--soft:#eef3fa;
+background:linear-gradient(180deg,#f3f7fc,#fff 560px) #fff;color:var(--ink)}
+html[data-theme="white"] body[data-shop="HC"]{--acc:#8a6d00}
+html[data-theme="white"] body::before{background:
+radial-gradient(520px 380px at 12% 6%,rgba(186,210,236,.20),transparent 65%),
+radial-gradient(560px 420px at 88% 18%,rgba(64,145,255,.07),transparent 65%),
+radial-gradient(480px 400px at 78% 72%,rgba(210,226,244,.18),transparent 65%)}
+html[data-theme="white"] .top{background:rgba(255,255,255,.90);border-bottom:1px solid #e3ebf5;box-shadow:0 6px 24px rgba(22,51,92,.06)}
+html[data-theme="white"] .lang-pill,html[data-theme="white"] .share-btn,html[data-theme="white"] .theme-switch{
+background:#fff;border:1px solid #dbe5f1;color:var(--ink);box-shadow:0 4px 14px rgba(22,51,92,.08)}
+html[data-theme="white"] .theme-switch button{color:var(--muted)}
+html[data-theme="white"] .theme-switch button[aria-pressed="true"]{background:#16335c;color:#fff;box-shadow:0 4px 12px rgba(22,51,92,.28)}
+html[data-theme="white"] .lang-menu{background:#fff;border:1px solid #dbe5f1;box-shadow:0 18px 42px rgba(22,51,92,.16)}
+html[data-theme="white"] .lang-option:hover,html[data-theme="white"] .lang-option:focus-visible{background:#eef3fa}
+html[data-theme="white"] .lang-option[aria-checked="true"]{background:#fdf0e0}
+html[data-theme="white"] body .switcher{background:linear-gradient(180deg,rgba(255,255,255,.94) 78%,rgba(255,255,255,0))}
+html[data-theme="white"] .switch-track{background:#e9eff7;border:1px solid #d7e2ef;box-shadow:inset 0 1px 3px rgba(22,51,92,.08),0 10px 26px rgba(22,51,92,.10)}
+html[data-theme="white"] .switch-track::before{background:#fff;border:1px solid #cfdeee;box-shadow:0 6px 16px rgba(22,51,92,.16)}
+html[data-theme="white"] .switch-track button{color:var(--muted);text-shadow:none}
+html[data-theme="white"] .switch-track button[aria-pressed="true"]{color:#12263f;text-shadow:none}
+html[data-theme="white"] .mark-price strong{color:#14508c}
+html[data-theme="white"] .hero-mark .mark-logo,html[data-theme="white"] .addr-logo{box-shadow:0 2px 10px rgba(22,51,92,.16)}
+html[data-theme="white"] .hero-shop .hs-name .o,html[data-theme="white"] .hero-shop .hs-name .g{color:#c2610a}
+html[data-theme="white"] .card,html[data-theme="white"] .cal-card,html[data-theme="white"] .faq-item,
+html[data-theme="white"] .follow a,html[data-theme="white"] body section.foldable>h2,
+html[data-theme="white"] body .addr-group .hero-shop,html[data-theme="white"] .hero-shop,
+html[data-theme="white"] .mini,html[data-theme="white"] .personal-cal{
+background:#fff;border:1px solid #e0e9f4;backdrop-filter:none;-webkit-backdrop-filter:none;
+box-shadow:0 10px 30px rgba(22,51,92,.07)}
+html[data-theme="white"] .pill,html[data-theme="white"] .mini-tag,html[data-theme="white"] .months button,
+html[data-theme="white"] .day:not(.blank),html[data-theme="white"] body .cta a,
+html[data-theme="white"] body .addr-group .p,html[data-theme="white"] .btn-g,html[data-theme="white"] .seg{
+background:#f5f8fc;border:1px solid #dfe8f3;color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;
+box-shadow:0 4px 14px rgba(22,51,92,.05)}
+html[data-theme="white"] .months button{color:var(--muted)}
+html[data-theme="white"] .months button.on{background:#16335c;border:1px solid #16335c;color:#fff;text-shadow:none;box-shadow:0 8px 20px rgba(22,51,92,.25)}
+html[data-theme="white"] .months button:focus-visible{outline:2px solid var(--acc)}
+html[data-theme="white"] .status{border:1px solid #dfe8f3;box-shadow:0 4px 14px rgba(22,51,92,.06)}
+html[data-theme="white"] .status.open{background:#e2f5ea;color:#0e7a4d;border-color:#bfe6cf}
+html[data-theme="white"] .status.closed{background:#fde8e8;color:#c0392b;border-color:#f5c6c6}
+html[data-theme="white"] .today-line{color:var(--ink)}
+html[data-theme="white"] .cal .wd.we,html[data-theme="white"] .day.we .d,
+html[data-theme="white"] .personal-grid .wd.we,html[data-theme="white"] .pday.we .pd{color:#d64545}
+html[data-theme="white"] .day.selected,html[data-theme="white"] .pday.selected{box-shadow:inset 0 0 0 1.5px var(--acc),0 6px 16px rgba(22,51,92,.12)}
+html[data-theme="white"] .cal-notice{background:#f5f8fc}
+html[data-theme="white"] .feat .ic{background:#eef3fa;border:1px solid #dfe8f3;box-shadow:none}
+html[data-theme="white"] body .follow a,html[data-theme="white"] body .btn{
+background:#fff;border:1px solid #e0e9f4;color:var(--ink);text-shadow:none;
+backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px rgba(22,51,92,.07)}
+html[data-theme="white"] body .follow a:hover,html[data-theme="white"] body .btn:hover{border-color:#c3d4e8;box-shadow:0 12px 32px rgba(22,51,92,.10)}
+html[data-theme="white"] body .follow a:focus-visible,html[data-theme="white"] body .btn:focus-visible{outline:2px solid var(--acc)}
+html[data-theme="white"] body .follow a .d{color:var(--muted);text-shadow:none}
+html[data-theme="white"] body .follow a .go{text-shadow:none}
+html[data-theme="white"] body .follow a.wa{border-color:#bfe6cf}
+html[data-theme="white"] body .follow a.wa .t,html[data-theme="white"] body .follow a.wa .go{color:#0e7a4d}
+html[data-theme="white"] body .follow a.wa .wa-ic{filter:none}
+html[data-theme="white"] body .cta .w .wa-ic,html[data-theme="white"] body .cta .s .tel-ic{color:#128c4a}
+html[data-theme="white"] .shop-chooser{background:linear-gradient(180deg,#f3f7fc,#fff 560px) #fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-theme="white"] .chooser-title,html[data-theme="white"] .chooser-sub,html[data-theme="white"] .chooser-note{text-shadow:none}
+html[data-theme="white"] .chooser-card{background:#fff;border:1px solid #dbe5f1;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 14px 36px rgba(22,51,92,.10)}
+html[data-theme="white"] .chooser-card::before{background:radial-gradient(ellipse at center,rgba(64,145,255,.10),rgba(64,145,255,0) 70%)}
+html[data-theme="white"] .chooser-card.nb .c-name,html[data-theme="white"] .chooser-card.hc .c-name{color:#8a6d00}
+html[data-theme="white"] .chooser-card.nb:hover{border-color:#e8912d;box-shadow:0 16px 38px rgba(194,97,10,.16)}
+html[data-theme="white"] .chooser-card.hc:hover{border-color:#c9a83c;box-shadow:0 16px 38px rgba(138,109,0,.16)}
+html[data-theme="white"] .magnifier{background:rgba(255,255,255,.94);border:3px solid #cfdeee;
+box-shadow:0 22px 48px rgba(22,51,92,.20),0 0 0 1px rgba(194,97,10,.25)}
+html[data-theme="white"] .magnifier::before{background:radial-gradient(ellipse at center,rgba(64,145,255,.14),rgba(64,145,255,0) 70%)}
+html[data-theme="white"] .mag-shop,html[data-theme="white"] .mag-date,html[data-theme="white"] .mag-name{text-shadow:none}
+html[data-theme="white"] .mag-date{color:var(--ink)}
+html[data-theme="white"] .mag-empty{color:var(--muted);text-shadow:none}
+html[data-theme="white"] .share-toast{background:#16335c;color:#fff;box-shadow:0 10px 30px rgba(22,51,92,.30)}
+html[data-theme="white"] .staff-pick{background:#fff;border:1px solid #d7e2ef;backdrop-filter:none;-webkit-backdrop-filter:none;
+box-shadow:0 4px 14px rgba(22,51,92,.08);text-shadow:none}
+html[data-theme="white"] .staff-pick:hover{border-color:#b9cde4}
+html[data-theme="white"] .staff-pick.on{background:#e3eefc;border:1px solid #8fb4da;box-shadow:0 6px 16px rgba(22,51,92,.14)}
+html[data-theme="white"] .staff-pick.month-pick{color:#0b6fa4}
+html[data-theme="white"] .personal-close{background:#f5f8fc;border:1px solid #dfe8f3;color:var(--ink)}
+html[data-theme="white"] .personal-stat{background:#f5f8fc;border:1px solid #dfe8f3}
+html[data-theme="white"] .personal-stat.work{color:#0e7a4d}
+html[data-theme="white"] .personal-stat.rest{color:#d64545}
+html[data-theme="white"] .personal-stat.other{color:#1971c2}
+html[data-theme="white"] .personal-stat.tko{color:#0b6fa4}
+html[data-theme="white"] .personal-stat.csw{color:#8a6d00}
+html[data-theme="white"] .pday{background:#f7fafd;border:1px solid #e0e9f4}
+html[data-theme="white"] .pday.blank{background:transparent;border-color:transparent}
+html[data-theme="white"] .pday.work .pstatus{color:#0e7a4d}
+html[data-theme="white"] .pday.rest .pstatus{color:#d64545}
+html[data-theme="white"] .pday.other .pstatus{color:#1971c2}
+html[data-theme="white"] .pday.tko .pstatus{color:#0b6fa4}
+html[data-theme="white"] .pday.csw .pstatus{color:#8a6d00}
+html[data-theme="white"] .save-img-btn{background:#fff;border:1px solid #d7e2ef;color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 4px 14px rgba(22,51,92,.08)}
+
+/* 淺色主題液態玻璃加強：半透明玻璃面＋背景模糊飽和＋高光邊框＋內側反光＋浮起柔和陰影，
+   大圓角、層次分明；底色保留白色清爽，靠柔和淺藍灰光暈透出玻璃感，文字深色清楚 */
+html[data-theme="white"] body{--radius:26px;--btn-r:18px;
+background:radial-gradient(760px 520px at 88% -4%,rgba(96,165,250,.20),transparent 65%),
+radial-gradient(680px 480px at 4% 10%,rgba(203,224,247,.22),transparent 65%),
+linear-gradient(180deg,#eef5fd,#fff 640px) #fff}
+html[data-theme="white"] body::before{background:
+radial-gradient(560px 420px at 10% 4%,rgba(190,214,240,.20),transparent 65%),
+radial-gradient(620px 470px at 90% 16%,rgba(64,145,255,.20),transparent 65%),
+radial-gradient(540px 450px at 80% 70%,rgba(205,226,246,.16),transparent 65%),
+radial-gradient(560px 460px at 6% 88%,rgba(216,230,246,.16),transparent 65%)}
+html[data-theme="white"] .top{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42) 55%,rgba(232,243,255,.58));
+border-bottom:1px solid rgba(255,255,255,.85);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 12px 32px rgba(31,68,120,.12)}
+html[data-theme="white"] .lang-pill,html[data-theme="white"] .share-btn,html[data-theme="white"] .theme-switch{
+background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.48) 55%,rgba(232,243,255,.66));
+border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(110,155,205,.20),0 0 0 1px rgba(150,180,215,.25),0 10px 24px rgba(31,68,120,.16)}
+html[data-theme="white"] .theme-switch button[aria-pressed="true"]{
+background:linear-gradient(135deg,#21497c,#122c50);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.18),0 8px 18px rgba(18,44,80,.35)}
+html[data-theme="white"] .lang-menu{border-radius:20px;
+background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.62) 55%,rgba(232,243,255,.74)),rgba(255,255,255,.55);
+border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(24px) saturate(195%);-webkit-backdrop-filter:blur(24px) saturate(195%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 0 0 1px rgba(150,180,215,.25),0 24px 50px rgba(31,68,120,.22)}
+html[data-theme="white"] body .switcher{background:linear-gradient(180deg,rgba(255,255,255,.74) 72%,rgba(255,255,255,0));
+backdrop-filter:blur(16px) saturate(185%);-webkit-backdrop-filter:blur(16px) saturate(185%)}
+html[data-theme="white"] .switch-track{
+background:linear-gradient(135deg,rgba(214,230,248,.62),rgba(255,255,255,.38) 48%,rgba(200,222,247,.55));
+border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(195%);-webkit-backdrop-filter:blur(22px) saturate(195%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(110,155,205,.22),0 0 0 1px rgba(150,180,215,.28),0 16px 36px rgba(31,68,120,.18)}
+html[data-theme="white"] .switch-track::before{
+background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,1),rgba(255,255,255,0) 50%),linear-gradient(150deg,rgba(255,255,255,.97),rgba(240,247,255,.78) 52%,rgba(255,255,255,.90));
+border:1px solid rgba(255,255,255,1);
+box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(140,180,225,.20),inset 2px 0 6px rgba(255,255,255,.85),0 10px 24px rgba(31,68,120,.24)}
+html[data-theme="white"] .card,html[data-theme="white"] .cal-card,html[data-theme="white"] .faq-item,
+html[data-theme="white"] .follow a,html[data-theme="white"] body section.foldable>h2,
+html[data-theme="white"] body .addr-group .hero-shop,html[data-theme="white"] .hero-shop,
+html[data-theme="white"] .mini,html[data-theme="white"] .personal-cal{
+background:linear-gradient(135deg,rgba(255,255,255,.80),rgba(255,255,255,.44) 46%,rgba(230,242,255,.56) 82%,rgba(255,255,255,.64));
+border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(195%);-webkit-backdrop-filter:blur(22px) saturate(195%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(110,155,205,.20),inset 1px 0 0 rgba(255,255,255,.70),inset -1px 0 0 rgba(110,155,205,.14),0 0 0 1px rgba(150,180,215,.26),0 22px 44px rgba(31,68,120,.16),0 6px 16px rgba(31,68,120,.10)}
+html[data-theme="white"] body section.foldable>h2{border-radius:20px}
+html[data-theme="white"] .hero-shop{border-radius:24px}
+html[data-theme="white"] .mini{border-radius:26px}
+html[data-theme="white"] .personal-cal{border-radius:24px}
+html[data-theme="white"] .pill,html[data-theme="white"] .mini-tag,html[data-theme="white"] .months button,
+html[data-theme="white"] body .cta a,html[data-theme="white"] body .addr-group .p,
+html[data-theme="white"] .btn-g,html[data-theme="white"] .seg,html[data-theme="white"] .staff-pick,
+html[data-theme="white"] .save-img-btn,html[data-theme="white"] .personal-stat,html[data-theme="white"] .personal-close{
+background:linear-gradient(135deg,rgba(255,255,255,.84),rgba(255,255,255,.48) 55%,rgba(232,243,255,.64));
+border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(110,155,205,.18),0 0 0 1px rgba(150,180,215,.26),0 12px 26px rgba(31,68,120,.14)}
+html[data-theme="white"] .months button{border-radius:16px;color:var(--muted)}
+html[data-theme="white"] .months button.on{
+background:linear-gradient(135deg,#21497c,#122c50);border:1px solid rgba(255,255,255,.55);color:#fff;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 14px rgba(0,0,0,.18),0 14px 30px rgba(18,44,80,.32)}
+html[data-theme="white"] .staff-pick.on{
+background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(190,220,255,.82),rgba(255,255,255,.62) 55%,rgba(205,228,255,.78));
+border:1px solid rgba(255,255,255,1);
+box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -6px 12px rgba(110,160,220,.22),0 0 0 1px rgba(120,170,225,.40),0 12px 26px rgba(31,68,120,.20)}
+html[data-theme="white"] .day:not(.blank),html[data-theme="white"] .pday:not(.blank){
+background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.40) 55%,rgba(232,243,255,.54));
+border:1px solid rgba(255,255,255,.92);border-radius:14px;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(150,180,215,.20),0 8px 18px rgba(31,68,120,.09)}
+html[data-theme="white"] .pday{border-radius:13px}
+html[data-theme="white"] .day.today,html[data-theme="white"] .pday.today{
+border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc),inset 0 1px 0 rgba(255,255,255,.95),0 12px 26px rgba(194,97,10,.20)}
+html[data-theme="white"] .status{backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(150,180,215,.22),0 12px 26px rgba(31,68,120,.14)}
+html[data-theme="white"] .status.open{background:linear-gradient(135deg,rgba(210,245,226,.85),rgba(255,255,255,.50));border-color:rgba(255,255,255,.95)}
+html[data-theme="white"] .status.closed{background:linear-gradient(135deg,rgba(253,224,224,.88),rgba(255,255,255,.52));border-color:rgba(255,255,255,.95)}
+html[data-theme="white"] .feat .ic{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(232,243,255,.55));
+border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 8px 18px rgba(31,68,120,.12)}
+html[data-theme="white"] body .follow a,html[data-theme="white"] body .btn{
+background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.46) 48%,rgba(230,242,255,.58) 82%,rgba(255,255,255,.66));
+border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(20px) saturate(195%);-webkit-backdrop-filter:blur(20px) saturate(195%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(110,155,205,.20),0 0 0 1px rgba(150,180,215,.26),0 18px 38px rgba(31,68,120,.15),0 5px 14px rgba(31,68,120,.09)}
+html[data-theme="white"] body .follow a:hover{transform:translateY(-2px);border-color:rgba(255,255,255,1);
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 0 0 1px rgba(150,180,215,.32),0 24px 46px rgba(31,68,120,.20),0 8px 18px rgba(31,68,120,.11)}
+html[data-theme="white"] .shop-chooser{background:linear-gradient(180deg,rgba(238,246,255,.52),rgba(255,255,255,.70) 620px);
+backdrop-filter:blur(5px) saturate(155%);-webkit-backdrop-filter:blur(5px) saturate(155%)}
+html[data-theme="white"] .chooser-card{border-radius:24px;min-height:88px;
+background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(255,255,255,.46) 46%,rgba(230,242,255,.60) 82%,rgba(255,255,255,.68));
+border:1px solid rgba(255,255,255,.97);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);
+box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -12px 24px rgba(140,180,225,.16),inset 2px 0 8px rgba(255,255,255,.75),0 0 0 1px rgba(150,180,215,.28),0 26px 52px rgba(31,68,120,.20),0 8px 20px rgba(31,68,120,.11)}
+html[data-theme="white"] .chooser-card::before{background:radial-gradient(ellipse at center,rgba(255,255,255,.90),rgba(255,255,255,0) 70%)}
+html[data-theme="white"] .chooser-card:hover{transform:translateY(-2px)}
+html[data-theme="white"] .chooser-card.nb:hover{border-color:rgba(232,145,45,.85);box-shadow:inset 0 1px 1px rgba(255,255,255,1),0 0 0 1px rgba(232,145,45,.35),0 28px 54px rgba(194,97,10,.24),0 8px 20px rgba(31,68,120,.11)}
+html[data-theme="white"] .chooser-card.hc:hover{border-color:rgba(201,168,60,.85);box-shadow:inset 0 1px 1px rgba(255,255,255,1),0 0 0 1px rgba(201,168,60,.35),0 28px 54px rgba(138,109,0,.22),0 8px 20px rgba(31,68,120,.11)}
+html[data-theme="white"] .magnifier{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.92),rgba(255,255,255,.52) 44%,rgba(230,242,255,.42) 70%),rgba(255,255,255,.38);
+border:3px solid rgba(255,255,255,.97);backdrop-filter:blur(14px) saturate(195%);-webkit-backdrop-filter:blur(14px) saturate(195%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -18px 34px rgba(140,180,225,.20),0 26px 54px rgba(31,68,120,.26),0 0 0 1px rgba(150,180,215,.35)}
+html[data-theme="white"] .hero-mark .mark-logo,html[data-theme="white"] .addr-logo{box-shadow:0 10px 26px rgba(31,68,120,.22)}
+@media(max-width:560px){html[data-theme="white"] .day:not(.blank){border-radius:11px}html[data-theme="white"] .pday{border-radius:10px}}
+/* ===== 淺色簡化（按參考圖）：只用白、淺藍灰、深藍一種主色，去掉橙／金／青綠光暈，唔好太花；
+   同事名字統一深藍色一種（深色主題名字顏色維持不變） ===== */
+html[data-theme="white"] body{--bg:#fff;--bg2:#f4f7fb;--card:#fff;--ink:#16233a;--muted:#5b6b80;--line:#dfe7f1;--acc:#16335c;--acc2:#16335c;--acc-ink:#fff;--soft:#eef3f9;
+background:linear-gradient(180deg,#f4f7fb,#fff 560px) #fff}
+html[data-theme="white"] body[data-shop="HC"]{--acc:#16335c}
+html[data-theme="white"] body::before{background:radial-gradient(640px 460px at 50% -6%,rgba(22,51,92,.06),transparent 65%)}
+html[data-theme="white"] .card,html[data-theme="white"] .cal-card,html[data-theme="white"] .faq-item,
+html[data-theme="white"] .follow a,html[data-theme="white"] body section.foldable>h2,
+html[data-theme="white"] body .addr-group .hero-shop,html[data-theme="white"] .hero-shop,
+html[data-theme="white"] .mini,html[data-theme="white"] .personal-cal,
+html[data-theme="white"] body .follow a,html[data-theme="white"] body .btn,html[data-theme="white"] .chooser-card{
+background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.72) 55%,rgba(244,247,251,.88));
+border:1px solid #dfe7f1;
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 14px 34px rgba(22,51,92,.08),0 3px 10px rgba(22,51,92,.05)}
+html[data-theme="white"] .pill,html[data-theme="white"] .mini-tag,html[data-theme="white"] .months button,
+html[data-theme="white"] body .cta a,html[data-theme="white"] body .addr-group .p,
+html[data-theme="white"] .btn-g,html[data-theme="white"] .seg,html[data-theme="white"] .staff-pick,
+html[data-theme="white"] .save-img-btn,html[data-theme="white"] .personal-stat,html[data-theme="white"] .personal-close,
+html[data-theme="white"] .lang-pill,html[data-theme="white"] .share-btn,html[data-theme="white"] .theme-switch{
+background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(244,247,251,.82));
+border:1px solid #dfe7f1;
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 6px 18px rgba(22,51,92,.07)}
+html[data-theme="white"] .day:not(.blank),html[data-theme="white"] .pday:not(.blank){
+background:rgba(255,255,255,.78);border:1px solid #e3ebf4;
+box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 4px 12px rgba(22,51,92,.05)}
+html[data-theme="white"] .switch-track{background:#e9eff6;border:1px solid #d9e4f0;box-shadow:inset 0 1px 3px rgba(22,51,92,.07),0 8px 22px rgba(22,51,92,.08)}
+html[data-theme="white"] .switch-track::before{background:#fff;border:1px solid #d3e0ee;box-shadow:0 5px 14px rgba(22,51,92,.13)}
+html[data-theme="white"] .top{background:rgba(255,255,255,.88);border-bottom:1px solid #e3ebf4;box-shadow:0 6px 22px rgba(22,51,92,.05)}
+html[data-theme="white"] body .switcher{background:linear-gradient(180deg,rgba(244,247,251,.94) 72%,rgba(244,247,251,0))}
+html[data-theme="white"] .shop-chooser{background:linear-gradient(180deg,#f4f7fb,#fff 560px) #fff}
+html[data-theme="white"] .chooser-card::before{background:radial-gradient(ellipse at center,rgba(255,255,255,.9),rgba(255,255,255,0) 70%)}
+html[data-theme="white"] .chooser-card.nb .c-name,html[data-theme="white"] .chooser-card.hc .c-name,
+html[data-theme="white"] .hero-shop .hs-name .o,html[data-theme="white"] .hero-shop .hs-name .g,
+html[data-theme="white"] .mark-price strong{color:#16335c}
+html[data-theme="white"] .chooser-card.nb:hover,html[data-theme="white"] .chooser-card.hc:hover{
+border-color:#b9cde4;box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 16px 36px rgba(22,51,92,.12)}
+html[data-theme="white"] .hero-mark .mark-logo,html[data-theme="white"] .addr-logo{border-color:#d3e0ee;box-shadow:0 6px 18px rgba(22,51,92,.12)}
+html[data-theme="white"] .lang-option[aria-checked="true"]{background:#eef3f9}
+html[data-theme="white"] .staff-pick.on{background:#e7eef7;border:1px solid #b9cde4;box-shadow:0 6px 16px rgba(22,51,92,.10)}
+html[data-theme="white"] .months button.on,html[data-theme="white"] .theme-switch button[aria-pressed="true"]{
+background:#16335c;border-color:#16335c;color:#fff;box-shadow:0 8px 20px rgba(22,51,92,.22)}
+/* 同事名字：淺色統一深藍一種（日曆、今日、本月選擇、個人月曆標題、放大鏡） */
+html[data-theme="white"] .day .name,html[data-theme="white"] .today-line .nm,
+html[data-theme="white"] .staff-pick,html[data-theme="white"] .staff-pick.month-pick,
+html[data-theme="white"] .personal-title,html[data-theme="white"] .mag-name{color:#16233a}
+/* 個人月曆狀態：上班／其他店統一深藍，只休息保留紅色 */
+html[data-theme="white"] .personal-stat.work,html[data-theme="white"] .personal-stat.other,
+html[data-theme="white"] .personal-stat.tko,html[data-theme="white"] .personal-stat.csw,
+html[data-theme="white"] .pday.work .pstatus,html[data-theme="white"] .pday.other .pstatus,
+html[data-theme="white"] .pday.tko .pstatus,html[data-theme="white"] .pday.csw .pstatus{color:#16335c}
+html[data-theme="white"] .personal-stat.rest,html[data-theme="white"] .pday.rest .pstatus{color:#c64545}
+html[data-theme="white"] .cal .wd.we,html[data-theme="white"] .day.we .d,
+html[data-theme="white"] .personal-grid .wd.we,html[data-theme="white"] .pday.we .pd{color:#c64545}
+html[data-theme="white"] body .follow a.wa{border-color:#dfe7f1}
+html[data-theme="white"] body .follow a.wa .t{color:var(--ink)}
+html[data-theme="white"] body .follow a.wa .go,html[data-theme="white"] body .follow a .go{color:#16335c}
+html[data-theme="white"] .magnifier{background:rgba(255,255,255,.95);border:3px solid #d3e0ee;box-shadow:0 20px 44px rgba(22,51,92,.18)}
+html[data-theme="white"] .day.today,html[data-theme="white"] .pday.today{
+border-color:#16335c;box-shadow:inset 0 0 0 1.5px #16335c,0 8px 20px rgba(22,51,92,.12)}
+html[data-theme="white"] .status.open{background:#eef3f9;color:#16335c;border-color:#d9e4f0}
+html[data-theme="white"] .status.closed{background:#f7ecec;color:#b03a3a;border-color:#ecd7d7}
+html[data-theme="white"] .feat .ic{background:#eef3f9;border:1px solid #dfe7f1;color:#16335c;box-shadow:none}
+
+/* ===== 淺色主題最終版：整個畫面淺色、無深藍底，玻璃立體加強（浮起＋陰影＋高光＋邊框層次）；
+   背景只用淺藍為主、白色襯底，簡單乾淨，無淺黃／橙／青綠光暈；深色模式背景不改；
+   包括時間表月份按鍵（2026年12月選中）與日曆格，選中只用淺色浮起玻璃。
+   深色主題維持原本深藍，預設深色，可切換。 ===== */
+html[data-theme="white"] body{--bg:#f7fbff;--bg2:#eef5fd;--card:rgba(255,255,255,.62);--ink:#1b2a3d;--muted:#5a6d82;--line:rgba(148,178,214,.45);--acc:#1a6fb5;--acc2:#1a6fb5;--acc-ink:#fff;--soft:rgba(255,255,255,.55);--radius:26px;--btn-r:18px;
+background:radial-gradient(720px 500px at 92% -4%,rgba(147,197,253,.22),transparent 65%),
+radial-gradient(640px 460px at 2% 12%,rgba(203,224,247,.24),transparent 65%),
+linear-gradient(180deg,#f2f7fc,#fff 640px) #fff}
+html[data-theme="white"] body[data-shop="HC"]{--acc:#1a6fb5}
+html[data-theme="white"] body::before{background:
+radial-gradient(600px 460px at 90% 16%,rgba(191,219,254,.18),transparent 65%),
+radial-gradient(540px 450px at 6% 88%,rgba(219,234,254,.16),transparent 65%)}
+/* 大卡：半透明玻璃＋模糊＋雙層邊框（外細藍灰、內白高光）＋浮起陰影 */
+html[data-theme="white"] .card,html[data-theme="white"] .cal-card,html[data-theme="white"] .faq-item,
+html[data-theme="white"] .follow a,html[data-theme="white"] body section.foldable>h2,
+html[data-theme="white"] body .addr-group .hero-shop,html[data-theme="white"] .hero-shop,
+html[data-theme="white"] .mini,html[data-theme="white"] .personal-cal,
+html[data-theme="white"] body .follow a,html[data-theme="white"] body .btn,html[data-theme="white"] .chooser-card{
+background:radial-gradient(120% 80% at 18% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.42) 48%,rgba(226,240,255,.55) 82%,rgba(255,255,255,.60));
+border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);
+box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -14px 26px rgba(140,180,225,.16),inset 2px 0 8px rgba(255,255,255,.75),inset -2px 0 8px rgba(140,180,225,.12),0 0 0 1px rgba(148,178,214,.32),0 26px 52px rgba(70,115,170,.20),0 8px 20px rgba(70,115,170,.12)}
+/* 小件／按鈕：同樣浮起玻璃 */
+html[data-theme="white"] .pill,html[data-theme="white"] .mini-tag,html[data-theme="white"] .months button,
+html[data-theme="white"] body .cta a,html[data-theme="white"] body .addr-group .p,
+html[data-theme="white"] .btn-g,html[data-theme="white"] .seg,html[data-theme="white"] .staff-pick,
+html[data-theme="white"] .save-img-btn,html[data-theme="white"] .personal-stat,html[data-theme="white"] .personal-close,
+html[data-theme="white"] .lang-pill,html[data-theme="white"] .share-btn,html[data-theme="white"] .theme-switch,
+html[data-theme="white"] .status,html[data-theme="white"] .feat .ic{
+background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.98),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.48) 55%,rgba(228,241,255,.66));
+border:1px solid rgba(255,255,255,.97);backdrop-filter:blur(20px) saturate(195%);-webkit-backdrop-filter:blur(20px) saturate(195%);
+box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(140,180,225,.18),inset 2px 0 6px rgba(255,255,255,.80),0 0 0 1px rgba(148,178,214,.30),0 14px 30px rgba(70,115,170,.17),0 4px 12px rgba(70,115,170,.10)}
+/* 頂部與切換列 */
+html[data-theme="white"] .top{background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(255,255,255,.44) 55%,rgba(232,243,255,.60));border-bottom:1px solid rgba(255,255,255,.90);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 14px 34px rgba(70,115,170,.14)}
+html[data-theme="white"] body .switcher{background:linear-gradient(180deg,rgba(244,249,255,.82) 72%,rgba(244,249,255,0));backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%)}
+html[data-theme="white"] .switch-track{background:linear-gradient(135deg,rgba(205,226,250,.66),rgba(255,255,255,.42) 48%,rgba(196,220,248,.58));border:1px solid rgba(255,255,255,.97);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -2px 6px rgba(110,155,205,.22),0 0 0 1px rgba(148,178,214,.34),0 18px 40px rgba(70,115,170,.20)}
+html[data-theme="white"] .switch-track::before{background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,1),rgba(255,255,255,0) 50%),linear-gradient(150deg,rgba(255,255,255,.99),rgba(238,246,255,.84) 52%,rgba(255,255,255,.94));border:1px solid rgba(255,255,255,1);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(140,180,225,.22),inset 2px 0 6px rgba(255,255,255,.90),0 0 0 1px rgba(148,178,214,.28),0 12px 28px rgba(70,115,170,.26)}
+html[data-theme="white"] .switch-track button{color:#5a6d82;text-shadow:none}
+html[data-theme="white"] .switch-track button[aria-pressed="true"]{color:#14324f;text-shadow:none}
+html[data-theme="white"] .lang-menu{background:linear-gradient(135deg,rgba(255,255,255,.90),rgba(255,255,255,.62) 55%,rgba(232,243,255,.76)),rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.97);backdrop-filter:blur(26px) saturate(200%);-webkit-backdrop-filter:blur(26px) saturate(200%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 0 0 1px rgba(148,178,214,.30),0 26px 54px rgba(70,115,170,.24)}
+html[data-theme="white"] .lang-option[aria-checked="true"]{background:rgba(219,237,255,.75)}
+/* 選中狀態一律淺色浮起玻璃（月份／主題／同事／分段），不用深藍底 */
+html[data-theme="white"] .months button.on,html[data-theme="white"] .staff-pick.on,
+html[data-theme="white"] .seg button.on,html[data-theme="white"] .seg button.on.hc{
+background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,1),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(214,235,255,.95),rgba(255,255,255,.78) 55%,rgba(198,226,255,.92));
+border:1px solid rgba(255,255,255,1);color:#14324f;text-shadow:none;
+box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(110,165,225,.26),inset 2px 0 6px rgba(255,255,255,.90),0 0 0 1.5px rgba(96,160,220,.55),0 16px 34px rgba(70,115,170,.26),0 5px 14px rgba(70,115,170,.14)}
+html[data-theme="white"] .months button{color:#5a6d82}
+html[data-theme="white"] .staff-pick{color:#1b2a3d;text-shadow:none}
+html[data-theme="white"] .staff-pick.on{text-decoration-color:#1a6fb5}
+/* 日曆格：淺色玻璃小格，逐格浮起 */
+html[data-theme="white"] .day:not(.blank),html[data-theme="white"] .pday:not(.blank){
+background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.96),rgba(255,255,255,0) 54%),linear-gradient(155deg,rgba(255,255,255,.80),rgba(255,255,255,.44) 56%,rgba(230,242,255,.60));
+border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(14px) saturate(190%);-webkit-backdrop-filter:blur(14px) saturate(190%);
+box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(140,180,225,.14),0 0 0 1px rgba(148,178,214,.26),0 10px 22px rgba(70,115,170,.13),0 3px 8px rgba(70,115,170,.08)}
+html[data-theme="white"] .day.today,html[data-theme="white"] .pday.today{border-color:rgba(255,255,255,1);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(140,180,225,.16),0 0 0 2px rgba(26,111,181,.65),0 14px 30px rgba(70,115,170,.22)}
+html[data-theme="white"] .day.selected,html[data-theme="white"] .pday.selected{box-shadow:inset 0 1px 1px rgba(255,255,255,1),0 0 0 2px rgba(26,111,181,.70),0 14px 30px rgba(70,115,170,.24)}
+html[data-theme="white"] .day .today-tag{background:rgba(219,237,255,.95);color:#14507f;border:1px solid rgba(148,190,235,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 4px 10px rgba(70,115,170,.16)}
+html[data-theme="white"] .cal-notice{background:rgba(255,255,255,.55);border:1px dashed rgba(148,178,214,.55)}
+/* 數字圈、狀態、圖標 */
+html[data-theme="white"] .mini-step .n,html[data-theme="white"] .fsteps .n{background:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,1),rgba(255,255,255,0) 55%),linear-gradient(150deg,rgba(214,235,255,.97),rgba(255,255,255,.80));color:#14507f;border:1px solid rgba(255,255,255,1);box-shadow:inset 0 1px 1px rgba(255,255,255,1),0 0 0 1px rgba(148,178,214,.35),0 8px 18px rgba(70,115,170,.20)}
+html[data-theme="white"] .status.open{background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.98),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(204,246,224,.88),rgba(255,255,255,.55));color:#0e7a4d;border-color:rgba(255,255,255,.97)}
+html[data-theme="white"] .status.closed{background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.98),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(254,224,224,.90),rgba(255,255,255,.55));color:#b03a3a;border-color:rgba(255,255,255,.97)}
+html[data-theme="white"] .feat .ic{color:#1a6fb5}
+/* 文字強調色改明亮藍，不用深藍 */
+html[data-theme="white"] .chooser-card.nb .c-name,html[data-theme="white"] .chooser-card.hc .c-name,
+html[data-theme="white"] .hero-shop .hs-name .o,html[data-theme="white"] .hero-shop .hs-name .g,
+html[data-theme="white"] .mark-price strong{color:#1668b4}
+html[data-theme="white"] body .follow a .go,html[data-theme="white"] body .follow a.wa .go{color:#1668b4}
+html[data-theme="white"] body .follow a.wa .t{color:var(--ink)}
+html[data-theme="white"] .personal-stat.work,html[data-theme="white"] .personal-stat.other,
+html[data-theme="white"] .personal-stat.tko,html[data-theme="white"] .personal-stat.csw,
+html[data-theme="white"] .pday.work .pstatus,html[data-theme="white"] .pday.other .pstatus,
+html[data-theme="white"] .pday.tko .pstatus,html[data-theme="white"] .pday.csw .pstatus{color:#1668b4}
+html[data-theme="white"] .hero-mark .mark-logo,html[data-theme="white"] .addr-logo{border-color:rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(148,178,214,.35),0 12px 28px rgba(70,115,170,.24)}
+/* 選店頁與放大鏡、提示 */
+html[data-theme="white"] .shop-chooser{background:linear-gradient(180deg,rgba(238,246,255,.55),rgba(255,255,255,.68) 620px);backdrop-filter:blur(6px) saturate(160%);-webkit-backdrop-filter:blur(6px) saturate(160%)}
+html[data-theme="white"] .chooser-card::before{background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
+html[data-theme="white"] .chooser-card.nb:hover,html[data-theme="white"] .chooser-card.hc:hover{transform:translateY(-2px);border-color:rgba(255,255,255,1);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -14px 26px rgba(140,180,225,.16),0 0 0 1.5px rgba(96,160,220,.50),0 32px 60px rgba(70,115,170,.26),0 10px 24px rgba(70,115,170,.14)}
+html[data-theme="white"] .magnifier{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,.55) 44%,rgba(230,242,255,.45) 70%),rgba(255,255,255,.40);border:3px solid rgba(255,255,255,.98);backdrop-filter:blur(16px) saturate(200%);-webkit-backdrop-filter:blur(16px) saturate(200%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -18px 34px rgba(140,180,225,.20),0 0 0 1px rgba(148,178,214,.38),0 28px 58px rgba(70,115,170,.28)}
+html[data-theme="white"] .share-toast{background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(230,242,255,.82));color:#14324f;border:1px solid rgba(255,255,255,.97);backdrop-filter:blur(18px) saturate(195%);-webkit-backdrop-filter:blur(18px) saturate(195%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 0 0 1px rgba(148,178,214,.32),0 18px 40px rgba(70,115,170,.24)}
+@media(hover:hover){html[data-theme="white"] .months button:hover,html[data-theme="white"] .staff-pick:hover,html[data-theme="white"] body .cta a:hover,html[data-theme="white"] body .addr-group .p:hover{transform:translateY(-1px)}}
+/* 個人月曆地點／跨店上班字色換回之前：將軍澳（NB上班）淺藍、長沙灣（HC上班）淺黃；
+   深色用原本淺色字，淺色用對應深一點可讀版本；只改字顏色，狀態字無底色、無邊框 */
+html[data-theme="white"] .personal-stat.tko,html[data-theme="white"] .pday.tko .pstatus{color:#0b6fa4}
+html[data-theme="white"] .personal-stat.csw,html[data-theme="white"] .pday.csw .pstatus{color:#8a6d00}
+html[data-theme="white"] .pday.tko .pstatus,html[data-theme="white"] .pday.csw .pstatus{background:transparent;border-color:transparent}
+/* ===== 主題切換掣：無圓點，左右滑動切換（滑塊跟手），點按亦可；兩主題共用 ===== */
+.theme-switch{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.theme-switch.dragging{cursor:grabbing}
+.theme-switch::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;transform:translateX(var(--theme-thumb,0%));will-change:transform;
+background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,.42),rgba(255,255,255,0) 48%),linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.13) 52%,rgba(255,255,255,.22));
+border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);
+box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -6px 12px rgba(255,255,255,.08),0 6px 16px rgba(0,0,0,.30);
+transition:transform .42s cubic-bezier(.34,1.45,.5,1)}
+/* 深色排前面（左）、淺色後面（右） */
+html[data-theme="blue"] .theme-switch{--theme-thumb:0%}
+html[data-theme="white"] .theme-switch{--theme-thumb:100%}
+.theme-switch.dragging::before{transition:none}
+.theme-switch button{position:relative;z-index:1;flex:1 1 0;justify-content:center}
+.theme-switch button[aria-pressed="true"]{background:transparent;box-shadow:none}
+html[data-theme="blue"] .theme-switch button[aria-pressed="true"]{color:#fff}
+html[data-theme="white"] .theme-switch::before{background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,1),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(214,235,255,.97),rgba(255,255,255,.82) 55%,rgba(198,226,255,.94));border:1px solid rgba(255,255,255,1);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -6px 12px rgba(110,165,225,.24),0 0 0 1px rgba(96,160,220,.45),0 10px 22px rgba(70,115,170,.24)}
+html[data-theme="white"] .theme-switch button{color:#5a6d82}
+html[data-theme="white"] .theme-switch button[aria-pressed="true"]{background:transparent;color:#14324f;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.theme-switch::before{transition:none}}
+/* 店名黑色漸變由深黑到淺灰只限淺色主題：NB／HC 開頭最深凸顯，後面 CUT／HAIR CUT 慢慢變淺；
+   開站選店卡、入內切換鍵及入內所有店名標題（地址卡、時間表標題、流程標籤、追蹤卡標題、
+   頁尾店名、放大鏡與個人月曆副題，.shop-grad）統一（地區小字不套用）；只漸變字色，無底色。
+   深色主題不套用漸變，還原加淺色主題之前的原本深藍模式店名顏色（見下） */
+html[data-theme="white"] .shop-grad,
+html[data-theme="white"] .chooser-card.nb .c-name.grad-nb,
+html[data-theme="white"] .chooser-card.hc .c-name.grad-hc,
+html[data-theme="white"] .switch-track button .switch-name,
+html[data-theme="white"] .hero-shop .hs-name .o,html[data-theme="white"] .hero-shop .hs-name .g,
+html[data-theme="white"] .cal-head .t .o,html[data-theme="white"] .cal-head .t .g{display:inline-block;font-weight:900;text-shadow:none;
+-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+background-image:linear-gradient(90deg,#000000 0%,#101114 30%,#43484f 64%,#868d97 100%)}
+/* 淺色切換鍵未選中一邊店名漸變較淡，選中一邊全色凸顯 */
+html[data-theme="white"] .switch-track button .switch-name{transition:opacity .25s}
+html[data-theme="white"] .switch-track button[aria-pressed="false"] .switch-name{opacity:.55}
+html[data-theme="white"] .switch-track button[aria-pressed="true"] .switch-name{opacity:1}
+/* 深色主題還原原本深藍模式：店名不用漸變、不用黑／白漸變字色，回到加淺色主題之前的顏色與字重；
+   淺色改動只影響淺色。預設深色、主題掣深色排前面（左）保留不變 */
+html[data-theme="blue"] .shop-grad{color:inherit;-webkit-text-fill-color:currentColor;background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:inherit;text-shadow:inherit}
+html[data-theme="blue"] .chooser-card.nb .c-name,html[data-theme="blue"] .chooser-card.hc .c-name{color:#e3bc5e;-webkit-text-fill-color:#e3bc5e;background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:800}
+html[data-theme="blue"] .switch-track button .switch-name{color:inherit;-webkit-text-fill-color:currentColor;background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:inherit;opacity:1}
+html[data-theme="blue"] .hero-shop .hs-name .o,html[data-theme="blue"] .hero-shop .hs-name .g{color:#f09a3e;-webkit-text-fill-color:#f09a3e;background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:800}
+html[data-theme="blue"] .cal-head .t .o{color:var(--acc);-webkit-text-fill-color:var(--acc);background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:800}
+html[data-theme="blue"] .cal-head .t .g{color:var(--acc2);-webkit-text-fill-color:var(--acc2);background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:800}
+
 </style></head>
 <body data-shop="NB" class="chooser-open">
 <noscript><style>.shop-chooser{display:none}body.chooser-open{overflow:auto}</style></noscript>
 <div class="shop-chooser" id="shopChooser" role="dialog" aria-modal="true" aria-labelledby="chooserTitle">
-<div class="lang-wrap chooser-lang"><button type="button" class="lang-pill" aria-haspopup="menu" aria-expanded="false" aria-label="Language">Language<svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button><div class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" class="lang-option" role="menuitemradio" aria-checked="true" data-lang-option="zh"><span>繁體中文</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="en"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="zhs"><span>簡體中文</span><span class="lang-check" aria-hidden="true">✓</span></button></div></div>
+<div class="chooser-top"><div class="theme-switch" role="group" aria-label="主題 Theme"><button type="button" data-theme-option="blue" aria-pressed="true"><span data-zh="深色" data-en="Dark">深色</span></button><button type="button" data-theme-option="white" aria-pressed="false"><span data-zh="淺色" data-en="Light">淺色</span></button></div>
+<div class="lang-wrap chooser-lang"><button type="button" class="lang-pill" aria-haspopup="menu" aria-expanded="false" aria-label="Language">Language<svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button><div class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" class="lang-option" role="menuitemradio" aria-checked="true" data-lang-option="zh"><span>繁體中文</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="en"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="zhs"><span>簡體中文</span><span class="lang-check" aria-hidden="true">✓</span></button></div></div></div>
 <div class="chooser-inner">
 <h1 class="chooser-title" id="chooserTitle" data-zh="選擇分店" data-en="Choose a shop">選擇分店</h1>
 <p class="chooser-sub" data-zh="只做單剪，專注剪髮 · 每日 10:00–20:00" data-en="Haircuts only · Open daily 10:00–20:00">只做單剪，專注剪髮 · 每日 10:00–20:00</p>
 <div class="chooser-grid">
 <button type="button" class="chooser-card nb" id="chooseNB">
-<span><span class="c-name">NB CUT</span><span class="c-area" data-zh="將軍澳" data-en="Tseung Kwan O">將軍澳</span></span>
+<span><span class="c-name grad-nb">NB CUT</span><span class="c-area" data-zh="將軍澳" data-en="Tseung Kwan O">將軍澳</span></span>
 </button>
 <button type="button" class="chooser-card hc" id="chooseHC">
-<span><span class="c-name">HC HAIR CUT</span><span class="c-area" data-zh="長沙灣" data-en="Cheung Sha Wan">長沙灣</span></span>
+<span><span class="c-name grad-hc">HC HAIR CUT</span><span class="c-area" data-zh="長沙灣" data-en="Cheung Sha Wan">長沙灣</span></span>
 </button>
 </div>
 <p class="chooser-note" data-zh="進入後仍可左右滑動或點按上方按鈕切換分店" data-en="You can still swipe or tap the buttons at the top to switch shops">進入後仍可左右滑動或點按上方按鈕切換分店</p>
@@ -524,15 +928,16 @@ body .follow a.wa .wa-ic{filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}
 </div>
 <header class="top">
 <div class="wrap">
-<div class="share-row"><button type="button" class="share-btn" id="shareBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg><span data-zh="分享網站" data-en="Share this page">分享網站</span></button></div>
+<div class="share-row"><button type="button" class="share-btn" id="shareBtn" aria-label="分享網站 Share this page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg><span data-zh="分享網站" data-en="Share this page">分享網站</span></button></div>
+<div class="theme-switch" role="group" aria-label="主題 Theme"><button type="button" data-theme-option="blue" aria-pressed="true"><span data-zh="深色" data-en="Dark">深色</span></button><button type="button" data-theme-option="white" aria-pressed="false"><span data-zh="淺色" data-en="Light">淺色</span></button></div>
 <div class="lang-wrap"><button type="button" class="lang-pill" aria-haspopup="menu" aria-expanded="false" aria-label="Language">Language<svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button><div class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" class="lang-option" role="menuitemradio" aria-checked="true" data-lang-option="zh"><span>繁體中文</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="en"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="zhs"><span>簡體中文</span><span class="lang-check" aria-hidden="true">✓</span></button></div></div></div>
 </header>
 
 <main class="wrap" id="main">
 <div class="switcher">
 <div class="switch-track" id="switchTrack" role="group" aria-label="選擇分店 / Choose a shop">
-<button type="button" id="switchNB" aria-pressed="true">NB CUT<small data-zh="將軍澳" data-en="Tseung Kwan O">將軍澳</small></button>
-<button type="button" id="switchHC" aria-pressed="false">HC HAIR CUT<small data-zh="長沙灣" data-en="Cheung Sha Wan">長沙灣</small></button>
+<button type="button" id="switchNB" aria-pressed="true"><span class="switch-name grad-nb">NB CUT</span><small data-zh="將軍澳" data-en="Tseung Kwan O">將軍澳</small></button>
+<button type="button" id="switchHC" aria-pressed="false"><span class="switch-name grad-hc">HC HAIR CUT</span><small data-zh="長沙灣" data-en="Cheung Sha Wan">長沙灣</small></button>
 </div>
 <p class="switch-hint" data-zh="← 左右拉動或點按，切換分店 →" data-en="← Drag or tap to switch shop →">← 左右拉動或點按，切換分店 →</p>
 </div>
@@ -611,7 +1016,7 @@ body .follow a.wa .wa-ic{filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}
 
 <section id="how" class="foldable"><h2 id="howTitle" data-zh="剪髮流程" data-en="How it works">剪髮流程</h2>
 <div class="grid shop-grid">
-<div class="card flow-card" data-shop="NB"><span class="tag">NB CUT · <span data-zh="將軍澳" data-en="Tseung Kwan O">將軍澳</span> · HK$70</span>
+<div class="card flow-card" data-shop="NB"><span class="tag"><span class="shop-grad">NB CUT</span> · <span data-zh="將軍澳" data-en="Tseung Kwan O">將軍澳</span> · HK$70</span>
 <h3 data-zh="先剪髮，後付款" data-en="Cut first, pay after">先剪髮，後付款</h3>
 <p class="order" data-zh="取籌排隊 → 等候叫號 → 剪髮完成後付款" data-en="Take a number → Wait to be called → Pay after your cut">取籌排隊 → 等候叫號 → 剪髮完成後付款</p>
 <ol class="fsteps">
@@ -622,7 +1027,7 @@ body .follow a.wa .wa-ic{filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}
 <li><span class="n">3</span><div><h4 data-zh="剪髮完成後付款" data-en="Complete and make payment">剪髮完成後付款</h4>
 <p data-zh="服務完成後付款，接受現金及八達通。" data-en="Pay after the service is complete. Cash and Octopus accepted.">服務完成後付款，接受現金及八達通。</p></div></li>
 </ol></div>
-<div class="card flow-card hc" data-shop="HC"><span class="tag tag-hc">HC HAIR CUT · <span data-zh="長沙灣" data-en="Cheung Sha Wan">長沙灣</span> · HK$80</span>
+<div class="card flow-card hc" data-shop="HC"><span class="tag tag-hc"><span class="shop-grad">HC HAIR CUT</span> · <span data-zh="長沙灣" data-en="Cheung Sha Wan">長沙灣</span> · HK$80</span>
 <h3 data-zh="先付款，後剪髮" data-en="Pay first, then cut">先付款，後剪髮</h3>
 <p class="order" data-zh="購票付款及取籌 → 等候叫號 → 剪髮" data-en="Purchase ticket &amp; take a number → Wait to be called → Haircut">購票付款及取籌 → 等候叫號 → 剪髮</p>
 <ol class="fsteps">
@@ -648,8 +1053,8 @@ body .follow a.wa .wa-ic{filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}
 <section id="follow" class="foldable"><h2 data-zh="追蹤及聯絡我們" data-en="Follow &amp; contact us">追蹤及聯絡我們</h2>
 <div class="follow">
 <a href="https://www.instagram.com/nbcut.hchaircut/" target="_blank" rel="noopener"><div class="t">📸 Instagram</div><div class="d">@nbcut.hchaircut</div><div class="go" data-zh="兩店共用帳戶 →" data-en="Shared account for both shops →">兩店共用帳戶 →</div></a>
-<a data-shop="NB" href="https://www.facebook.com/profile.php?id=61595736540488" target="_blank" rel="noopener"><div class="t">Facebook · NB CUT</div><div class="d" data-zh="將軍澳店專頁" data-en="Tseung Kwan O page">將軍澳店專頁</div><div class="go" data-zh="前往專頁 →" data-en="Open page →">前往專頁 →</div></a>
-<a data-shop="HC" href="https://www.facebook.com/profile.php?id=100078908045354&amp;mibextid=9R9pXO" target="_blank" rel="noopener"><div class="t">Facebook · HC HAIR CUT</div><div class="d" data-zh="長沙灣店專頁" data-en="Cheung Sha Wan page">長沙灣店專頁</div><div class="go" data-zh="前往專頁 →" data-en="Open page →">前往專頁 →</div></a>
+<a data-shop="NB" href="https://www.facebook.com/profile.php?id=61595736540488" target="_blank" rel="noopener"><div class="t">Facebook · <span class="shop-grad">NB CUT</span></div><div class="d" data-zh="將軍澳店專頁" data-en="Tseung Kwan O page">將軍澳店專頁</div><div class="go" data-zh="前往專頁 →" data-en="Open page →">前往專頁 →</div></a>
+<a data-shop="HC" href="https://www.facebook.com/profile.php?id=100078908045354&amp;mibextid=9R9pXO" target="_blank" rel="noopener"><div class="t">Facebook · <span class="shop-grad">HC HAIR CUT</span></div><div class="d" data-zh="長沙灣店專頁" data-en="Cheung Sha Wan page">長沙灣店專頁</div><div class="go" data-zh="前往專頁 →" data-en="Open page →">前往專頁 →</div></a>
 <a class="wa" href="https://wa.me/message/WL2PQCN74DPTL1" target="_blank" rel="noopener"><div class="t"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-zh="WhatsApp 聯絡" data-en="WhatsApp contact">WhatsApp 聯絡</span></div><div class="d" data-zh="直接聯絡我們查詢" data-en="Message us directly">直接聯絡我們查詢</div><div class="go" data-zh="聯絡我們 →" data-en="Message us →">聯絡我們 →</div></a>
 <a class="wa" href="https://whatsapp.com/channel/0029Va6r0hDKrWQuvrLhTI1N" target="_blank" rel="noopener"><div class="t" data-zh="📢 WhatsApp 頻道" data-en="📢 WhatsApp channel">📢 WhatsApp 頻道</div><div class="d" data-zh="官方頻道，接收最新消息" data-en="Official channel for updates">官方頻道，接收最新消息</div><div class="go" data-zh="加入頻道 →" data-en="Join channel →">加入頻道 →</div></a>
 </div>
@@ -657,26 +1062,60 @@ body .follow a.wa .wa-ic{filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}
 </section>
 </main>
 
-<footer><div class="wrap"><div class="b">NB CUT · HC HAIR CUT</div>
+<footer><div class="wrap"><div class="b"><span class="shop-grad">NB CUT</span> · <span class="shop-grad">HC HAIR CUT</span></div>
 <div id="footerAddr"></div>
 </div></footer>
 
 <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
 <script>
 var lang='zh'; /* zh=繁體中文（默認） en=English zhs=簡體中文 */
+/* 主題：blue=深色（首次開啟預設深色，不要預設淺色） white=淺色；選擇記在裝置，下次開啟跟上次 */
+var theme=document.documentElement.dataset.theme==='white'?'white':'blue';
+/* 同事名字顏色：深色維持各自固定顏色；淺色統一深藍一種 */
+function staffColor(s){return theme==='white'?'#16233a':s.color}
+function statColor(key){
+if(theme==='white')return{tko:'#0b6fa4',csw:'#8a6d00',work:'#16335c',rest:'#c64545',other:'#16335c',magOther:'#16335c'}[key];
+return{tko:'#8ed1f5',csw:'#fff6a3',work:'#5fce96',rest:'#ff8787',other:'#8fd3ff',magOther:'#74c0fc'}[key]}
+function applyTheme(t,save){theme=t;document.documentElement.dataset.theme=t;
+document.querySelectorAll('[data-theme-option]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-theme-option')===t?'true':'false')});
+var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='white'?'#ffffff':'#0b1222');
+if(save){try{localStorage.setItem('nbhc-theme-v3',t)}catch(e){}}}
+var themeDragged=false;
+document.querySelectorAll('[data-theme-option]').forEach(function(b){
+b.addEventListener('click',function(){if(themeDragged){themeDragged=false;return}applyTheme(b.getAttribute('data-theme-option'),true);renderCal()})});
+/* 主題切換掣左右滑動：滑塊跟手，放手按位置切換淺色／深色；點按照常 */
+document.querySelectorAll('.theme-switch').forEach(function(sw){
+var startX=null,startThumb=0,moved=false;
+function thumbMax(){return sw.clientWidth/2-2}
+sw.addEventListener('pointerdown',function(e){startX=e.clientX;moved=false;
+startThumb=(theme==='white'?thumbMax():0);sw.classList.add('dragging');
+try{sw.setPointerCapture(e.pointerId)}catch(err){}});
+sw.addEventListener('pointermove',function(e){if(startX===null)return;
+var dx=e.clientX-startX;if(Math.abs(dx)>4)moved=true;if(!moved)return;
+var x=Math.max(0,Math.min(thumbMax(),startThumb+dx));
+sw.style.setProperty('--theme-thumb',x+'px')});
+function endDrag(e){if(startX===null)return;var wasMoved=moved;startX=null;moved=false;
+sw.classList.remove('dragging');sw.style.removeProperty('--theme-thumb');
+themeDragged=true;setTimeout(function(){themeDragged=false},350);
+var r=sw.getBoundingClientRect();var px=(e.clientX-r.left)/r.width;var t=px<0.5?'blue':'white';
+if(t!==theme){applyTheme(t,true);renderCal()}}
+sw.addEventListener('pointerup',endDrag);
+sw.addEventListener('pointercancel',function(){startX=null;moved=false;sw.classList.remove('dragging');sw.style.removeProperty('--theme-thumb')});
+});
+applyTheme(theme,false);
 /* 繁體轉簡體字表（全站簡體版由繁體內容逐字轉換） */
-var ZHS_MAP={'閉':'闭','冊':'册','總':'总','員':'员','併':'并','較':'较','與':'与','麼':'么','還':'还','這':'这','個':'个','來':'来','過':'过','進':'进','遠':'远','運':'运','邊':'边','並':'并','們':'们','價':'价','內':'内','兩':'两','單':'单','圍':'围','園':'园','場':'场','實':'实','寶':'宝','將':'将','專':'专','導':'导','師':'师','帳':'帐','後':'后','戶':'户','擇':'择','於':'于','時':'时','曆':'历','會':'会','業':'业','樓':'楼','樣':'样','歡':'欢','營':'营','現':'现','當':'当','碼':'码','節':'节','籌':'筹','約':'约','經':'经','網':'网','衛':'卫','認':'认','說':'说','請':'请','費':'费','資':'资','質':'质','購':'购','蹤':'踪','軍':'军','達':'达','適':'适','選':'选','銷':'销','鋪':'铺','長':'长','開':'开','間':'间','閣':'阁','閱':'阅','隊':'队','隱':'隐','離':'离','頁':'页','項':'项','順':'顺','須':'须','預':'预','頭':'头','頻':'频','題':'题','顧':'顾','顯':'显','髮':'发','麗':'丽','點':'点','問':'问','嗎':'吗','別':'别','務':'务','參':'参','灣':'湾','為':'为','無':'无','燙':'烫','確':'确','號':'号','見':'见','訪':'访','設':'设','準':'准','潔':'洁','舖':'铺','聯':'联','絡':'络','體':'体','簡':'简','訊':'讯','詢':'询','電':'电','話':'话','諮':'咨','詳':'详','謝':'谢','這':'这','個':'个','來':'来','東':'东','區':'区','車':'车','門':'门','關':'关','還':'还','進':'进','過':'过','邊':'边','麼':'么','國':'国','圖':'图','應':'应','該':'该','讓':'让','變':'变','識':'识','護':'护','買':'买','賣':'卖','連':'连','週':'周','遊':'游','鄰':'邻','郵':'邮','鄉':'乡','鐵':'铁','陽':'阳','陰':'阴','陳':'陈','陸':'陆','隨':'随','險':'险','雙':'双','雜':'杂','難':'难','雲':'云','靜':'静','頂':'顶','領':'领','顏':'颜','願':'愿','類':'类','風':'风','飛':'飞','飯':'饭','飲':'饮','館':'馆','馬':'马','驗':'验','鬆':'松','魚':'鱼','鳥':'鸟','鹽':'盐','麥':'麦','齊':'齐','龍':'龙','龜':'龟','醫':'医','係':'系','裏':'里','遠':'远','運':'运','豐':'丰','貝':'贝','貨':'货','責':'责','貴':'贵','賓':'宾','賞':'赏','賢':'贤','贊':'赞','贈':'赠','覽':'览','觀':'观','親':'亲','覺':'觉','訂':'订','計':'计','討':'讨','訓':'训','託':'托','記':'记','詞':'词','詩':'诗','語':'语','誠':'诚','誤':'误','誰':'谁','課':'课','調':'调','談':'谈','論':'论','諸':'诸','諾':'诺','謀':'谋','謂':'谓','謙':'谦','講':'讲','謹':'谨','證':'证','譜':'谱','譽':'誉','讀':'读','讚':'赞','豬':'猪','貓':'猫','負':'负','財':'财','貢':'贡','貧':'贫','販':'贩','貪':'贪','貫':'贯','貯':'贮','貳':'贰','貶':'贬','貸':'贷','貼':'贴','貿':'贸','賀':'贺','賂':'赂','賃':'赁','賄':'贿','賊':'贼','賑':'赈','賒':'赊','賜':'赐','賠':'赔','賤':'贱','賦':'赋','賬':'账','賭':'赌','賴':'赖','賺':'赚','賽':'赛','贅':'赘','贏':'赢','贖':'赎','趕':'赶','趙':'赵','趨':'趋','跡':'迹','踐':'践','躍':'跃','軟':'软','軸':'轴','較':'较','載':'载','輔':'辅','輕':'轻','輛':'辆','輝':'辉','輩':'辈','輪':'轮','輯':'辑','輸':'输','轉':'转','轍':'辙','轎':'轿','轟':'轰','辦':'办','辭':'辞','辮':'辫','辯':'辩','農':'农','遙':'遥','遜':'逊','遞':'递','遼':'辽','遷':'迁','遺':'遗','邁':'迈','鄧':'邓','鄭':'郑','醬':'酱','釀':'酿','釋':'释','鑑':'鉴','鑒':'鉴','鑰':'钥','鑲':'镶','鑼':'锣','鑽':'钻','鑾':'銮','鑿':'凿','針':'针','釣':'钓','鈉':'钠','鈍':'钝','鈎':'钩','鈔':'钞','鈕':'钮','鈞':'钧','鈣':'钙','鈦':'钛','鈴':'铃','鈷':'钴','鈸':'钹','鈺':'钰','鈾':'铀','鈿':'钿','鉀':'钾','鉑':'铂','鉗':'钳','鉚':'铆','鉛':'铅','鉞':'钺','鉢':'钵','鉤':'钩','鉬':'钼','鉭':'钽','銀':'银','銃':'铳','銅':'铜','銑':'铣','銓':'铨','銖':'铢','銘':'铭','銚':'铫','銜':'衔','銠':'铑','銣':'铷','銥':'铱','銦':'铟','銨':'铵','銪':'铕','銫':'铯','銬':'铐','銭':'钱','銮':'銮','銲':'焊','銳':'锐','銻':'锑','銼':'锉','鋁':'铝','鋂':'锫','鋅':'锌','鋇':'钡','鋒':'锋','鋤':'锄','鋥':'锃','鋦':'锔','鋨':'锇','鋯':'锆','鋰':'锂','鋱':'铽','鋳':'铸','鋸':'锯','鋼':'钢','錁':'锞','錄':'录','錐':'锥','錒':'锕','錘':'锤','錙':'锱','錚':'铮','錠':'锭','錡':'锜','錢':'钱','錦':'锦','錨':'锚','錫':'锡','錬':'炼','錮':'锢','錯':'错','錳':'锰','錶':'表','錸':'铼','鍀':'锝','鍁':'锨','鍆':'锔','鍇':'锴','鍊':'炼','鍋':'锅','鍍':'镀','鍔':'锷','鍘':'铡','鍛':'锻','鍠':'锽','鍥':'锲','鍩':'锘','鍪':'鍪','鍬':'锹','鍰':'锾','鍵':'键','鍶':'锶','鍺':'锗','鍼':'针','鍾':'钟','鎂':'镁','鎊':'镑','鎌':'镰','鎔':'熔','鎖':'锁','鎗':'枪','鎘':'镉','鎚':'锤','鎢':'钨','鎧':'铠','鎩':'铩','鎬':'镐','鎮':'镇','鎰':'镒','鎳':'镍','鎵':'镓','鏈':'链','鏑':'镝','鏗':'铿','鏘':'锵','鏜':'镗','鏝':'镘','鏞':'镛','鏟':'铲','鏡':'镜','鏢':'镖','鏤':'镂','鏽':'锈','鐃':'铙','鐐':'镣','鐓':'镦','鐔':'镡','鐘':'钟','鐙':'镫','鐠':'镨','鐡':'铁','鐦':'锎','鐮':'镰','鐲':'镯','鐳':'镭','鐸':'铎','鐺':'铛','鑄':'铸','鑊':'镬','鑌':'镔','鑍':'镔'};
+var ZHS_MAP={'淺':'浅','藍':'蓝','閉':'闭','冊':'册','總':'总','員':'员','併':'并','較':'较','與':'与','麼':'么','還':'还','這':'这','個':'个','來':'来','過':'过','進':'进','遠':'远','運':'运','邊':'边','並':'并','們':'们','價':'价','內':'内','兩':'两','單':'单','圍':'围','園':'园','場':'场','實':'实','寶':'宝','將':'将','專':'专','導':'导','師':'师','帳':'帐','後':'后','戶':'户','擇':'择','於':'于','時':'时','曆':'历','會':'会','業':'业','樓':'楼','樣':'样','歡':'欢','營':'营','現':'现','當':'当','碼':'码','節':'节','籌':'筹','約':'约','經':'经','網':'网','衛':'卫','認':'认','說':'说','請':'请','費':'费','資':'资','質':'质','購':'购','蹤':'踪','軍':'军','達':'达','適':'适','選':'选','銷':'销','鋪':'铺','長':'长','開':'开','間':'间','閣':'阁','閱':'阅','隊':'队','隱':'隐','離':'离','頁':'页','項':'项','順':'顺','須':'须','預':'预','頭':'头','頻':'频','題':'题','顧':'顾','顯':'显','髮':'发','麗':'丽','點':'点','問':'问','嗎':'吗','別':'别','務':'务','參':'参','灣':'湾','為':'为','無':'无','燙':'烫','確':'确','號':'号','見':'见','訪':'访','設':'设','準':'准','潔':'洁','舖':'铺','聯':'联','絡':'络','體':'体','簡':'简','訊':'讯','詢':'询','電':'电','話':'话','諮':'咨','詳':'详','謝':'谢','這':'这','個':'个','來':'来','東':'东','區':'区','車':'车','門':'门','關':'关','還':'还','進':'进','過':'过','邊':'边','麼':'么','國':'国','圖':'图','應':'应','該':'该','讓':'让','變':'变','識':'识','護':'护','買':'买','賣':'卖','連':'连','週':'周','遊':'游','鄰':'邻','郵':'邮','鄉':'乡','鐵':'铁','陽':'阳','陰':'阴','陳':'陈','陸':'陆','隨':'随','險':'险','雙':'双','雜':'杂','難':'难','雲':'云','靜':'静','頂':'顶','領':'领','顏':'颜','願':'愿','類':'类','風':'风','飛':'飞','飯':'饭','飲':'饮','館':'馆','馬':'马','驗':'验','鬆':'松','魚':'鱼','鳥':'鸟','鹽':'盐','麥':'麦','齊':'齐','龍':'龙','龜':'龟','醫':'医','係':'系','裏':'里','遠':'远','運':'运','豐':'丰','貝':'贝','貨':'货','責':'责','貴':'贵','賓':'宾','賞':'赏','賢':'贤','贊':'赞','贈':'赠','覽':'览','觀':'观','親':'亲','覺':'觉','訂':'订','計':'计','討':'讨','訓':'训','託':'托','記':'记','詞':'词','詩':'诗','語':'语','誠':'诚','誤':'误','誰':'谁','課':'课','調':'调','談':'谈','論':'论','諸':'诸','諾':'诺','謀':'谋','謂':'谓','謙':'谦','講':'讲','謹':'谨','證':'证','譜':'谱','譽':'誉','讀':'读','讚':'赞','豬':'猪','貓':'猫','負':'负','財':'财','貢':'贡','貧':'贫','販':'贩','貪':'贪','貫':'贯','貯':'贮','貳':'贰','貶':'贬','貸':'贷','貼':'贴','貿':'贸','賀':'贺','賂':'赂','賃':'赁','賄':'贿','賊':'贼','賑':'赈','賒':'赊','賜':'赐','賠':'赔','賤':'贱','賦':'赋','賬':'账','賭':'赌','賴':'赖','賺':'赚','賽':'赛','贅':'赘','贏':'赢','贖':'赎','趕':'赶','趙':'赵','趨':'趋','跡':'迹','踐':'践','躍':'跃','軟':'软','軸':'轴','較':'较','載':'载','輔':'辅','輕':'轻','輛':'辆','輝':'辉','輩':'辈','輪':'轮','輯':'辑','輸':'输','轉':'转','轍':'辙','轎':'轿','轟':'轰','辦':'办','辭':'辞','辮':'辫','辯':'辩','農':'农','遙':'遥','遜':'逊','遞':'递','遼':'辽','遷':'迁','遺':'遗','邁':'迈','鄧':'邓','鄭':'郑','醬':'酱','釀':'酿','釋':'释','鑑':'鉴','鑒':'鉴','鑰':'钥','鑲':'镶','鑼':'锣','鑽':'钻','鑾':'銮','鑿':'凿','針':'针','釣':'钓','鈉':'钠','鈍':'钝','鈎':'钩','鈔':'钞','鈕':'钮','鈞':'钧','鈣':'钙','鈦':'钛','鈴':'铃','鈷':'钴','鈸':'钹','鈺':'钰','鈾':'铀','鈿':'钿','鉀':'钾','鉑':'铂','鉗':'钳','鉚':'铆','鉛':'铅','鉞':'钺','鉢':'钵','鉤':'钩','鉬':'钼','鉭':'钽','銀':'银','銃':'铳','銅':'铜','銑':'铣','銓':'铨','銖':'铢','銘':'铭','銚':'铫','銜':'衔','銠':'铑','銣':'铷','銥':'铱','銦':'铟','銨':'铵','銪':'铕','銫':'铯','銬':'铐','銭':'钱','銮':'銮','銲':'焊','銳':'锐','銻':'锑','銼':'锉','鋁':'铝','鋂':'锫','鋅':'锌','鋇':'钡','鋒':'锋','鋤':'锄','鋥':'锃','鋦':'锔','鋨':'锇','鋯':'锆','鋰':'锂','鋱':'铽','鋳':'铸','鋸':'锯','鋼':'钢','錁':'锞','錄':'录','錐':'锥','錒':'锕','錘':'锤','錙':'锱','錚':'铮','錠':'锭','錡':'锜','錢':'钱','錦':'锦','錨':'锚','錫':'锡','錬':'炼','錮':'锢','錯':'错','錳':'锰','錶':'表','錸':'铼','鍀':'锝','鍁':'锨','鍆':'锔','鍇':'锴','鍊':'炼','鍋':'锅','鍍':'镀','鍔':'锷','鍘':'铡','鍛':'锻','鍠':'锽','鍥':'锲','鍩':'锘','鍪':'鍪','鍬':'锹','鍰':'锾','鍵':'键','鍶':'锶','鍺':'锗','鍼':'针','鍾':'钟','鎂':'镁','鎊':'镑','鎌':'镰','鎔':'熔','鎖':'锁','鎗':'枪','鎘':'镉','鎚':'锤','鎢':'钨','鎧':'铠','鎩':'铩','鎬':'镐','鎮':'镇','鎰':'镒','鎳':'镍','鎵':'镓','鏈':'链','鏑':'镝','鏗':'铿','鏘':'锵','鏜':'镗','鏝':'镘','鏞':'镛','鏟':'铲','鏡':'镜','鏢':'镖','鏤':'镂','鏽':'锈','鐃':'铙','鐐':'镣','鐓':'镦','鐔':'镡','鐘':'钟','鐙':'镫','鐠':'镨','鐡':'铁','鐦':'锎','鐮':'镰','鐲':'镯','鐳':'镭','鐸':'铎','鐺':'铛','鑄':'铸','鑊':'镬','鑌':'镔','鑍':'镔'};
 function toZhs(s){return String(s).replace(/[\u4e00-\u9fff]/g,function(c){return ZHS_MAP[c]||c})}
 function T(zh,en){return lang==='en'?en:(lang==='zhs'?toZhs(zh):zh)}
 /* 同事固定顏色（跨店、跨月固定；Jacky 不變，Ail／Heidy 同一粉紅色，其餘用較深色） */
 var STAFF=[
-{id:'ivan',name:'Ivan',full:'Ivan Kwok',color:'#ff8a00',shops:['NB','HC']},
-{id:'heidykenny',name:'Heidy',full:'Heidy Yu',color:'#ff4d94',shops:['HC']},
-{id:'jacky',name:'Jacky',full:'Jacky Luo',color:'#4dabf7',shops:['HC']},
-{id:'ken',name:'Ken',full:'Ken Chan',color:'#1faa59',shops:['HC']},
-{id:'joe',name:'Joe',full:'Joe Tang',color:'#f03e3e',shops:['HC']},
-{id:'ail',name:'Ail',full:'Ail Li',color:'#ff4d94',shops:['NB']},
-{id:'hinson',name:'Hinson',full:'Hinson Tam',color:'#9b5de5',shops:['NB']}
+{id:'ivan',name:'Ivan',full:'Ivan Kwok',color:'#ff8a00',colorW:'#cc6200',shops:['NB','HC']},
+{id:'heidykenny',name:'Heidy',full:'Heidy Yu',color:'#ff4d94',colorW:'#d81b6a',shops:['HC']},
+{id:'jacky',name:'Jacky',full:'Jacky Luo',color:'#4dabf7',colorW:'#1971c2',shops:['HC']},
+{id:'ken',name:'Ken',full:'Ken Chan',color:'#1faa59',colorW:'#0e7a3d',shops:['HC']},
+{id:'joe',name:'Joe',full:'Joe Tang',color:'#f03e3e',colorW:'#d92b2b',shops:['HC']},
+{id:'ail',name:'Ail',full:'Ail Li',color:'#ff4d94',colorW:'#d81b6a',shops:['NB']},
+{id:'hinson',name:'Hinson',full:'Hinson Tam',color:'#9b5de5',colorW:'#7b2fbf',shops:['NB']}
 ];
 var STAFF_BY_ID={};STAFF.forEach(function(s){STAFF_BY_ID[s.id]=s});
 /* 2026年12月及2027年1月時間表（店鋪管理同步，1–31日代碼：NB=NB上班、LK=HC上班、LT不計HC上班、O休息） */
@@ -735,7 +1174,7 @@ function calMonths(){var p=hkParts(),base=new Date(p.year,p.month-1,1),off=p.day
 return off.map(function(o){var d=new Date(base.getFullYear(),base.getMonth()+o,1);return{y:d.getFullYear(),m:d.getMonth()}})}
 function monthLabel(y,m){if(lang!=='en')return y+T('年','')+(m+1)+T('月','');
 return['January','February','March','April','May','June','July','August','September','October','November','December'][m]+' '+y}
-function nameChip(id,cls){var s=STAFF_BY_ID[id];return '<span class="'+cls+'" style="--c:'+s.color+'" title="'+esc(s.full)+'">'+esc(s.name).replace(/\//g,'/<wbr>')+'</span>'}
+function nameChip(id,cls){var s=STAFF_BY_ID[id];return '<span class="'+cls+'" style="--c:'+staffColor(s)+'" title="'+esc(s.full)+'">'+esc(s.name).replace(/\//g,'/<wbr>')+'</span>'}
 function renderCal(){var p=hkParts(),months=calMonths();
 if(calMonthIdx===null)calMonthIdx=p.day>=16?0:1;
 months.forEach(function(mm,i){var b=document.getElementById('month'+i);b.textContent=monthLabel(mm.y,mm.m);
@@ -789,8 +1228,7 @@ function personalStatus(id,shop,y,m,d){
 var codes=staffCodes(id,y,m),code=codes?codes[d-1]:'O';
 var shopCode=shop==='NB'?'NB':'LK';
 /* Ivan 兩店都上班：個人月曆直接寫將軍澳／長沙灣（英文界面 Tseung Kwan O／Cheung Sha Wan，簡體界面將軍澳／長沙灣轉簡體），不寫「上班」或代碼；
-   Heidy：長沙灣上班日直接寫「長沙灣」，只有星期二顯示「休息」，其他日子（藍田店）顯示「LT」；
-   頂部統計休息日數因此只計星期二，LT 日另計 */
+   Heidy：長沙灣上班日直接寫「長沙灣」，只有星期二顯示「休息」，其他日子（藍田店）顯示「LT」 */
 if(id==='ivan'&&(code==='NB'||code==='LK'))return{kind:code===shopCode?'work':'other',place:code==='NB'?'tko':'csw',label:code==='NB'?T('將軍澳','Tseung Kwan O'):T('長沙灣','Cheung Sha Wan')};
 if(id==='heidykenny'){
 if(code==='LK')return{kind:'work',place:'csw',label:T('長沙灣','Cheung Sha Wan')};
@@ -798,13 +1236,8 @@ if(new Date(y,m,d).getDay()===2)return{kind:'rest',label:T('休息','Off')};
 return{kind:'other',label:'LT'};
 }
 if(code===shopCode)return{kind:'work',label:T('上班','On duty')};
-if(code==='NB'||code==='LK')return{kind:'other',label:code==='NB'?T('NB上班','At NB CUT'):T('HC上班','At HC')};
+if(code==='NB'||code==='LK')return{kind:'other',place:code==='NB'?'tko':'csw',label:code==='NB'?T('NB上班','At NB CUT'):T('HC上班','At HC')};
 return{kind:'rest',label:T('休息','Off')};
-}
-function personalStatLabels(id){
-if(id==='ivan')return{work:calShop==='NB'?T('將軍澳','Tseung Kwan O'):T('長沙灣','Cheung Sha Wan'),other:calShop==='NB'?T('長沙灣','Cheung Sha Wan'):T('將軍澳','Tseung Kwan O')};
-if(id==='heidykenny')return{work:T('長沙灣','Cheung Sha Wan'),other:'LT'};
-return{work:T('上班','On duty'),other:T(calShop==='NB'?'HC上班':'NB上班',calShop==='NB'?'At HC':'At NB CUT')};
 }
 function monthStaffIds(data){
 var seen={};
@@ -823,7 +1256,7 @@ document.getElementById('staffPickerNames').innerHTML=
 '<button type="button" class="staff-pick month-pick'+(!selectedStaffId?' on':'')+'" data-staff="" style="--c:#8fd3ff" aria-pressed="'+(!selectedStaffId)+'">'+esc(T('本月','This month'))+'</button>'
 +ids.map(function(id){
 var s=STAFF_BY_ID[id],on=id===selectedStaffId;
-return '<button type="button" class="staff-pick'+(on?' on':'')+'" data-staff="'+id+'" style="--c:'+s.color+'" aria-pressed="'+on+'" aria-label="'+esc(s.full)+'" title="'+esc(s.full)+'">'+esc(s.name)+'</button>';
+return '<button type="button" class="staff-pick'+(on?' on':'')+'" data-staff="'+id+'" style="--c:'+staffColor(s)+'" aria-pressed="'+on+'" aria-label="'+esc(s.full)+'" title="'+esc(s.full)+'">'+esc(s.name)+'</button>';
 }).join('');
 if(!selectedStaffId){panel.hidden=true;panel.innerHTML='';grid.hidden=false;saveBtn.hidden=false;return}
 /* 點名後只顯示該同事個人月曆，整店日曆收起（點「本月」／再點名字／點其他地方返回）；
@@ -831,11 +1264,10 @@ if(!selectedStaffId){panel.hidden=true;panel.innerHTML='';grid.hidden=false;save
 grid.hidden=true;saveBtn.hidden=false;
 var staff=STAFF_BY_ID[selectedStaffId],p=hkParts();
 var days=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay();
-var counts={work:0,rest:0,other:0},cells='';
+var cells='';
 for(var i=0;i<first;i++)cells+='<div class="pday blank"></div>';
 for(var d=1;d<=days;d++){
 var dow=new Date(y,m,d).getDay(),st=personalStatus(selectedStaffId,calShop,y,m,d);
-counts[st.kind]++;
 var isToday=p.year===y&&p.month===m+1&&p.day===d;
 var aria=(lang==='en'?d+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m]:(m+1)+T('月','')+d+T('日',''))+': '+st.label;
 cells+='<div class="pday '+st.kind+(st.place?' '+st.place:'')+(dow===0||dow===6?' we':'')+(isToday?' today':'')+'" data-pday="'+d+'" role="button" tabindex="0" aria-label="'+esc(aria)+'"><span class="pd">'+d+'</span><br><span class="pstatus">'+esc(st.label)+'</span></div>';
@@ -843,16 +1275,10 @@ cells+='<div class="pday '+st.kind+(st.place?' '+st.place:'')+(dow===0||dow===6?
 var wd=lang==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','一','二','三','四','五','六'];
 var shopName=calShop==='NB'?'NB CUT':'HC HAIR CUT';
 var area=T(calShop==='NB'?'將軍澳店':'長沙灣店',calShop==='NB'?'Tseung Kwan O':'Cheung Sha Wan');
-panel.style.setProperty('--c',staff.color);
-var statLabels=personalStatLabels(selectedStaffId);
-var workPlace=selectedStaffId==='ivan'?(calShop==='NB'?' tko':' csw'):(selectedStaffId==='heidykenny'?' csw':''),otherPlace=selectedStaffId==='ivan'?(calShop==='NB'?' csw':' tko'):'';
+panel.style.setProperty('--c',staffColor(staff));
 panel.innerHTML='<div class="personal-head"><span class="personal-title" title="'+esc(staff.full)+'">'+esc(staff.name)+'</span>'
-+'<span class="personal-sub">'+esc((selectedStaffId==='ivan'?T('將軍澳 · 長沙灣','Tseung Kwan O · Cheung Sha Wan'):shopName+' · '+area)+' · '+monthLabel(y,m))+'</span>'
++'<span class="personal-sub">'+(selectedStaffId==='ivan'?esc(T('將軍澳 · 長沙灣','Tseung Kwan O · Cheung Sha Wan')):'<span class="shop-grad">'+shopName+'</span> · '+esc(area))+' · '+esc(monthLabel(y,m))+'</span>'
 +'<button type="button" class="personal-close" id="personalClose" aria-label="'+esc(T('返回整店日曆','Back to shop calendar'))+'">✕</button></div>'
-+'<div class="personal-stats">'
-+'<span class="personal-stat work'+workPlace+'">'+esc(statLabels.work)+' '+counts.work+' '+esc(T('日','days'))+'</span>'
-+(counts.other?'<span class="personal-stat other'+otherPlace+'">'+esc(statLabels.other)+' '+counts.other+' '+esc(T('日','days'))+'</span>':'')
-+'<span class="personal-stat rest">'+esc(T('休息','Off'))+' '+counts.rest+' '+esc(T('日','days'))+'</span></div>'
 +'<div class="personal-grid">'+wd.map(function(w,i){return '<div class="wd'+(i===0||i===6?' we':'')+'">'+w+'</div>'}).join('')+cells+'</div>';
 panel.hidden=false;
 }
@@ -880,7 +1306,7 @@ document.addEventListener('click',function(e){
 if(!selectedStaffId||Date.now()<suppressPersonalExitUntil)return;
 var t=e.target;
 /* [data-staff]：點名字後 renderCal 會重建名字按鈕、原按鈕脫離 DOM，closest('#staffPicker') 會失效，要靠按鈕本身辨認 */
-if(t.closest&&t.closest('#personalCal,#staffPicker,[data-staff],#personalClose,.months,.lang-wrap,#shareBtn,#shopChooser,#saveCalBtn'))return;
+if(t.closest&&t.closest('#personalCal,#staffPicker,[data-staff],#personalClose,.months,.lang-wrap,.theme-switch,#shareBtn,#shopChooser,#saveCalBtn'))return;
 selectedStaffId=null;renderCal();
 });
 
@@ -899,17 +1325,25 @@ ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
 ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
 ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
 }
+function imgPal(){return theme==='white'
+?{bg0:'#ffffff',bg1:'#f4f7fb',ink:'#16233a',muted:'#5b6b80',we:'#c64545',cell:'rgba(22,51,92,.04)',cellLine:'rgba(22,51,92,.14)',pill:'rgba(22,51,92,.05)',pillLine:'rgba(22,51,92,.16)',todayInk:'#ffffff',accentNB:'#16335c',accentHC:'#16335c',glow2:'rgba(22,51,92,.05)'}
+:{bg0:'#0e1830',bg1:'#0b1222',ink:'#f4f1ea',muted:'#a9b8cf',we:'#ff9d97',cell:'rgba(255,255,255,.07)',cellLine:'rgba(255,255,255,.18)',pill:'rgba(255,255,255,.09)',pillLine:'rgba(255,255,255,.28)',todayInk:'#1a1206',accentNB:'#f09a3e',accentHC:'#e3bc5e',glow2:'rgba(64,145,255,.10)'}}
+/* 保存圖片店名標題跟頁面統一：淺色深黑到淺灰漸變；深色還原原本店色（NB 橙／HC 金），不套用漸變 */
+function shopNameGrad(ctx,x,w){if(theme!=='white')return calShop==='NB'?'#f09a3e':'#e3bc5e';
+var g=ctx.createLinearGradient(x,0,x+w,0);
+var stops=['#000000','#101114','#43484f','#868d97'];
+g.addColorStop(0,stops[0]);g.addColorStop(.3,stops[1]);g.addColorStop(.64,stops[2]);g.addColorStop(1,stops[3]);return g}
 function imgCanvas(W,H,accent){
 var cv=document.createElement('canvas');cv.width=W;cv.height=H;
-var ctx=cv.getContext('2d');
+var ctx=cv.getContext('2d'),pal=imgPal();
 var g=ctx.createLinearGradient(0,0,0,H);
-g.addColorStop(0,'#0e1830');g.addColorStop(1,'#0b1222');
+g.addColorStop(0,pal.bg0);g.addColorStop(1,pal.bg1);
 ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
 var glow=ctx.createRadialGradient(90,40,0,90,40,520);
 glow.addColorStop(0,hexRgba(accent,.12));glow.addColorStop(1,hexRgba(accent,0));
 ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
 var glow2=ctx.createRadialGradient(W-70,190,0,W-70,190,520);
-glow2.addColorStop(0,'rgba(64,145,255,.10)');glow2.addColorStop(1,'rgba(64,145,255,0)');
+glow2.addColorStop(0,pal.glow2);glow2.addColorStop(1,'rgba(64,145,255,0)');
 ctx.fillStyle=glow2;ctx.fillRect(0,0,W,H);
 ctx.textBaseline='alphabetic';
 return{cv:cv,ctx:ctx};
@@ -918,16 +1352,16 @@ function imgWeekdays(ctx,pad,colW,gap,y){
 var wd=lang==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','一','二','三','四','五','六'];
 ctx.font='800 30px '+IMG_FONT;ctx.textAlign='center';
 wd.forEach(function(w,i){
-ctx.fillStyle=(i===0||i===6)?'#ff9d97':'#a9b8cf';
+ctx.fillStyle=(i===0||i===6)?imgPal().we:imgPal().muted;
 ctx.fillText(w,pad+i*(colW+gap)+colW/2,y);
 });
 ctx.textAlign='left';
 }
 function imgFooter(ctx,W,y,info){
 ctx.textAlign='center';
-ctx.font='700 29px '+IMG_FONT;ctx.fillStyle='#a9b8cf';
+ctx.font='700 29px '+IMG_FONT;ctx.fillStyle=imgPal().muted;
 ctx.fillText(T(info.addrZh,info.addrEn)+' · '+T(info.mtrZh,info.mtrEn).replace('🚇 ',''),W/2,y);
-ctx.font='900 32px '+IMG_FONT;ctx.fillStyle='#f4f1ea';
+ctx.font='900 32px '+IMG_FONT;ctx.fillStyle=imgPal().ink;
 ctx.fillText('nbhouse.github.io',W/2,y+46);
 ctx.textAlign='left';
 }
@@ -938,7 +1372,7 @@ return months[calMonthIdx===null?0:calMonthIdx];
 function saveRosterImage(){
 var cur=currentCalYM(),y=cur.y,m=cur.m,data=rosterFor(calShop,y,m);
 if(!data)return;
-var info=SHOP_INFO[calShop],accent=calShop==='NB'?'#f09a3e':'#e3bc5e';
+var info=SHOP_INFO[calShop],pal=imgPal(),accent=calShop==='NB'?pal.accentNB:pal.accentHC;
 var W=1080,pad=54,gap=10,colW=(W-pad*2-gap*6)/7;
 var days=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay();
 var rows=Math.ceil((first+days)/7),maxNames=0;
@@ -958,11 +1392,11 @@ var headerH=196,wdH=52,gridH=rows*cellH+(rows-1)*gap;
 var legendH=legendRows.length*56+18,footerH=104;
 var H=pad+headerH+wdH+gridH+26+legendH+footerH+pad-20;
 var made=imgCanvas(W,H,accent),ctx=made.ctx,p=hkParts();
-ctx.font='900 66px '+IMG_FONT;ctx.fillStyle=accent;
+ctx.font='900 66px '+IMG_FONT;ctx.fillStyle=shopNameGrad(ctx,pad,ctx.measureText(info.name).width);
 ctx.fillText(info.name,pad,pad+64);
-ctx.font='800 38px '+IMG_FONT;ctx.fillStyle='#f4f1ea';
+ctx.font='800 38px '+IMG_FONT;ctx.fillStyle=pal.ink;
 ctx.fillText(T(info.areaZh,info.areaEn)+' · '+monthLabel(y,m)+' · '+T('同事上班時間表','Staff roster'),pad,pad+118);
-ctx.font='700 30px '+IMG_FONT;ctx.fillStyle='#a9b8cf';
+ctx.font='700 30px '+IMG_FONT;ctx.fillStyle=pal.muted;
 ctx.fillText(T('只做單剪','Haircuts only')+' '+info.price+' · '+T('每日 10:00–20:00 · 可指定髮型師','Daily 10:00–20:00 · Hairstylist can be specified'),pad,pad+164);
 var gy=pad+headerH;
 imgWeekdays(ctx,pad,colW,gap,gy+34);
@@ -972,25 +1406,25 @@ var idx=first+d-1,col=idx%7,row=Math.floor(idx/7);
 var x=pad+col*(colW+gap),cy=gy+row*(cellH+gap);
 var dow=new Date(y,m,d).getDay(),isToday=p.year===y&&p.month===m+1&&p.day===d;
 rrPath(ctx,x,cy,colW,cellH,16);
-ctx.fillStyle='rgba(255,255,255,.07)';ctx.fill();
+ctx.fillStyle=pal.cell;ctx.fill();
 ctx.lineWidth=isToday?4:1.5;
-ctx.strokeStyle=isToday?accent:'rgba(255,255,255,.18)';ctx.stroke();
+ctx.strokeStyle=isToday?accent:pal.cellLine;ctx.stroke();
 ctx.font='900 30px '+IMG_FONT;
-ctx.fillStyle=(dow===0||dow===6)?'#ff9d97':'#f4f1ea';
+ctx.fillStyle=(dow===0||dow===6)?pal.we:pal.ink;
 ctx.fillText(String(d),x+14,cy+40);
 if(isToday){
 ctx.font='900 21px '+IMG_FONT;
 var tw=ctx.measureText(T('今日','Today')).width+18;
 rrPath(ctx,x+colW-tw-8,cy+10,tw,30,15);
 ctx.fillStyle=accent;ctx.fill();
-ctx.fillStyle='#1a1206';ctx.textAlign='center';
+ctx.fillStyle=pal.todayInk;ctx.textAlign='center';
 ctx.fillText(T('今日','Today'),x+colW-tw/2-8,cy+32);ctx.textAlign='left';
 }
 var dayIds=data[String(d)]||[];
 dayIds.forEach(function(id,i){
 var s=STAFF_BY_ID[id],ny=cy+54+i*44;
 /* 保存圖名字同網站一致：只留彩色字，無邊框、無底色 */
-ctx.font='900 27px '+IMG_FONT;ctx.fillStyle=s.color;ctx.textAlign='center';
+ctx.font='900 27px '+IMG_FONT;ctx.fillStyle=staffColor(s);ctx.textAlign='center';
 ctx.fillText(s.name,x+colW/2,ny+28);ctx.textAlign='left';
 });
 }
@@ -1001,7 +1435,7 @@ var x=(W-total)/2;
 rowItems.forEach(function(it){
 var s=STAFF_BY_ID[it.id];
 /* 圖例全名只留彩色字：無邊框、無底色 */
-ctx.font='900 28px '+IMG_FONT;ctx.fillStyle=s.color;ctx.textAlign='center';
+ctx.font='900 28px '+IMG_FONT;ctx.fillStyle=staffColor(s);ctx.textAlign='center';
 ctx.fillText(s.full,x+it.w/2,ly+32);ctx.textAlign='left';
 x+=it.w+36;
 });
@@ -1015,39 +1449,20 @@ function savePersonalImage(){
 if(!selectedStaffId)return;
 var cur=currentCalYM(),y=cur.y,m=cur.m;
 if(!rosterFor(calShop,y,m))return;
-var info=SHOP_INFO[calShop],staff=STAFF_BY_ID[selectedStaffId];
-var accent=calShop==='NB'?'#f09a3e':'#e3bc5e';
+var info=SHOP_INFO[calShop],staff=STAFF_BY_ID[selectedStaffId],pal=imgPal();
+var accent=calShop==='NB'?pal.accentNB:pal.accentHC;
 var W=1080,pad=54,gap=10,colW=(W-pad*2-gap*6)/7,cellH=134;
 var days=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay();
 var rows=Math.ceil((first+days)/7);
-var counts={work:0,rest:0,other:0};
-for(var d0=1;d0<=days;d0++)counts[personalStatus(selectedStaffId,calShop,y,m,d0).kind]++;
-var headerH=252,wdH=52,gridH=rows*cellH+(rows-1)*gap,footerH=104;
+var headerH=168,wdH=52,gridH=rows*cellH+(rows-1)*gap,footerH=104;
 var H=pad+headerH+wdH+gridH+30+footerH+pad-20;
 var made=imgCanvas(W,H,accent),ctx=made.ctx,p=hkParts();
-ctx.font='900 68px '+IMG_FONT;ctx.fillStyle=staff.color;
+ctx.font='900 68px '+IMG_FONT;ctx.fillStyle=staffColor(staff);
 ctx.fillText(staff.full,pad,pad+66);
-ctx.font='800 38px '+IMG_FONT;ctx.fillStyle='#f4f1ea';
-ctx.fillText(info.name+' · '+T(info.areaZh,info.areaEn)+' · '+monthLabel(y,m),pad,pad+122);
-var statLabels=personalStatLabels(selectedStaffId);
-var isIvan=selectedStaffId==='ivan';
-var stats=[{t:statLabels.work+' '+counts.work+' '+T('日','days'),c:isIvan?(calShop==='NB'?'#8ed1f5':'#fff6a3'):(selectedStaffId==='heidykenny'?'#fff6a3':'#5fce96')}];
-if(counts.other)stats.push({t:statLabels.other+' '+counts.other+' '+T('日','days'),c:isIvan?(calShop==='NB'?'#fff6a3':'#8ed1f5'):'#8fd3ff'});
-stats.push({t:T('休息','Off')+' '+counts.rest+' '+T('日','days'),c:'#ff8787'});
-var sx=pad;
-/* 英文地名統計牌較長：先量度總闊，超出圖片闊度就等比例縮小字體，唔好溢出 */
-var statFs=30;ctx.font='900 '+statFs+'px '+IMG_FONT;
-var statTotal=stats.reduce(function(a,st){return a+ctx.measureText(st.t).width+44},0)+(stats.length-1)*14;
-if(statTotal>W-pad*2){statFs=Math.max(20,Math.floor(statFs*(W-pad*2)/statTotal));ctx.font='900 '+statFs+'px '+IMG_FONT}
-stats.forEach(function(st){
-var w=ctx.measureText(st.t).width+44;
-rrPath(ctx,sx,pad+148,w,52,26);
-ctx.fillStyle=st.bg||'rgba(255,255,255,.09)';ctx.fill();
-ctx.lineWidth=1.5;ctx.strokeStyle=st.bg||'rgba(255,255,255,.28)';ctx.stroke();
-ctx.fillStyle=st.c;ctx.textAlign='center';
-ctx.fillText(st.t,sx+w/2,pad+184);ctx.textAlign='left';
-sx+=w+14;
-});
+ctx.font='800 38px '+IMG_FONT;ctx.fillStyle=shopNameGrad(ctx,pad,ctx.measureText(info.name).width);
+ctx.fillText(info.name,pad,pad+122);
+ctx.fillStyle=pal.ink;
+ctx.fillText(' · '+T(info.areaZh,info.areaEn)+' · '+monthLabel(y,m),pad+ctx.measureText(info.name).width,pad+122);
 var gy=pad+headerH;
 imgWeekdays(ctx,pad,colW,gap,gy+34);
 gy+=wdH;
@@ -1057,19 +1472,15 @@ var x=pad+col*(colW+gap),cy=gy+row*(cellH+gap);
 var dow=new Date(y,m,d).getDay(),isToday=p.year===y&&p.month===m+1&&p.day===d;
 var st=personalStatus(selectedStaffId,calShop,y,m,d);
 rrPath(ctx,x,cy,colW,cellH,16);
-ctx.fillStyle='rgba(255,255,255,.07)';ctx.fill();
+ctx.fillStyle=pal.cell;ctx.fill();
 ctx.lineWidth=isToday?4:1.5;
-ctx.strokeStyle=isToday?accent:'rgba(255,255,255,.18)';ctx.stroke();
+ctx.strokeStyle=isToday?accent:pal.cellLine;ctx.stroke();
 ctx.font='900 30px '+IMG_FONT;
-ctx.fillStyle=(dow===0||dow===6)?'#ff9d97':'#f4f1ea';
+ctx.fillStyle=(dow===0||dow===6)?pal.we:pal.ink;
 ctx.fillText(String(d),x+14,cy+40);
 var py=cy+62;
 /* 保存的個人月曆同畫面一致：上班／休息只留彩色字，無背景色、無邊框 */
-if(st.place==='tko'){ctx.fillStyle='#8ed1f5'}
-else if(st.place==='csw'){ctx.fillStyle='#fff6a3'}
-else if(st.kind==='work'){ctx.fillStyle='#5fce96'}
-else if(st.kind==='other'){ctx.fillStyle='#bfe6ff'}
-else{ctx.fillStyle='#ff8787'}
+ctx.fillStyle=statColor(st.place||st.kind);
 var labelFs=27;ctx.font='900 '+labelFs+'px '+IMG_FONT;
 while(ctx.measureText(st.label).width>colW-10&&labelFs>15){labelFs-=1;ctx.font='900 '+labelFs+'px '+IMG_FONT}
 ctx.textAlign='center';
@@ -1153,15 +1564,15 @@ document.getElementById('magDate').textContent=lang==='en'
 if(magState.mode==='personal'){
 var staff=STAFF_BY_ID[magState.staffId];
 var st=personalStatus(magState.staffId,calShop,y,m,magState.d);
-var stColor=st.place==='tko'?'#8ed1f5':st.place==='csw'?'#fff6a3':st.kind==='rest'?'#ff8787':st.kind==='other'?'#74c0fc':'#5fce96';
-document.getElementById('magShop').textContent=staff.name+' · '+(magState.staffId==='ivan'
-?T('將軍澳 · 長沙灣','Tseung Kwan O · Cheung Sha Wan')
-:(calShop==='NB'?'NB CUT':'HC HAIR CUT')+' · '+T(calShop==='NB'?'將軍澳店':'長沙灣店',calShop==='NB'?'Tseung Kwan O':'Cheung Sha Wan'));
+var stColor=statColor(st.place||(st.kind==='other'?'magOther':st.kind));
+document.getElementById('magShop').innerHTML=esc(staff.name)+' · '+(magState.staffId==='ivan'
+?esc(T('將軍澳 · 長沙灣','Tseung Kwan O · Cheung Sha Wan'))
+:'<span class="shop-grad">'+(calShop==='NB'?'NB CUT':'HC HAIR CUT')+'</span> · '+esc(T(calShop==='NB'?'將軍澳店':'長沙灣店',calShop==='NB'?'Tseung Kwan O':'Cheung Sha Wan')));
 document.getElementById('magNames').innerHTML='<span class="mag-name" style="--c:'+stColor+'">'+esc(st.label)+'</span>';
 }else{
 var data=rosterFor(calShop,y,m);
 var ids=data&&data[String(magState.d)]?data[String(magState.d)]:null;
-document.getElementById('magShop').textContent=(calShop==='NB'?'NB CUT':'HC HAIR CUT')+' · '+T(calShop==='NB'?'將軍澳店':'長沙灣店',calShop==='NB'?'Tseung Kwan O':'Cheung Sha Wan');
+document.getElementById('magShop').innerHTML='<span class="shop-grad">'+(calShop==='NB'?'NB CUT':'HC HAIR CUT')+'</span> · '+esc(T(calShop==='NB'?'將軍澳店':'長沙灣店',calShop==='NB'?'Tseung Kwan O':'Cheung Sha Wan'));
 document.getElementById('magNames').innerHTML=ids&&ids.length
 ?ids.map(function(id){return nameChip(id,'mag-name')}).join('')
 :'<span class="mag-empty">'+esc(data?T('當日無上班同事','No one on duty'):T('時間表即將公布','Roster coming soon'))+'</span>';
@@ -1271,7 +1682,7 @@ document.getElementById('chooseHC').addEventListener('click',function(){chooseSh
 /* 左右滑動切換分店（向左滑 → HC，向右滑 → NB） */
 var swipeX=null,swipeY=null,swipeT=0,suppressClickUntil=0;
 document.addEventListener('touchstart',function(e){
-if(e.touches.length!==1||e.target.closest('#shopChooser')||e.target.closest('.lang-wrap')||e.target.closest('#switchTrack')||e.target.closest('#calGrid')||e.target.closest('#magnifier')||e.target.closest('#staffPicker')||e.target.closest('#personalCal')||e.target.closest('#saveCalBtn')){swipeX=null;return}
+if(e.touches.length!==1||e.target.closest('#shopChooser')||e.target.closest('.lang-wrap')||e.target.closest('.theme-switch')||e.target.closest('#switchTrack')||e.target.closest('#calGrid')||e.target.closest('#magnifier')||e.target.closest('#staffPicker')||e.target.closest('#personalCal')||e.target.closest('#saveCalBtn')){swipeX=null;return}
 swipeX=e.touches[0].clientX;swipeY=e.touches[0].clientY;swipeT=Date.now();
 },{passive:true});
 document.addEventListener('touchend',function(e){
