@@ -1310,7 +1310,9 @@ if(t.closest&&t.closest('#personalCal,#staffPicker,[data-staff],#personalClose,.
 selectedStaffId=null;renderCal();
 });
 
-/* 保存月曆：以 Canvas 直接繪製深藍玻璃風格 PNG（不依賴外部套件），
+/* 保存月曆：以 Canvas 直接繪製 PNG（不依賴外部套件）。液態玻璃只用淺色模式：
+   淺色整張月曆一塊大玻璃卡浮起（柔和陰影＋左上高光＋大圓角），日曆格、星期膠囊、圖例條逐件玻璃浮起；
+   深色模式不改，還原原本版面（深藍底、實色日曆格、無大玻璃卡／膠囊／光暈／陰影）。
    生成後直接觸發系統分享（帶圖片檔案），不先彈預覽；系統不支援分享檔案時才直接下載圖片。 */
 var IMG_FONT='"PingFang HK","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif';
 function hexRgba(hex,a){
@@ -1325,9 +1327,73 @@ ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
 ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
 ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
 }
+/* 導出圖片調色跟頁面主題一致：淺色只用白＋淺藍（無淺黃／橙／青綠），深色維持原本深藍＋店色 */
 function imgPal(){return theme==='white'
-?{bg0:'#ffffff',bg1:'#f4f7fb',ink:'#16233a',muted:'#5b6b80',we:'#c64545',cell:'rgba(22,51,92,.04)',cellLine:'rgba(22,51,92,.14)',pill:'rgba(22,51,92,.05)',pillLine:'rgba(22,51,92,.16)',todayInk:'#ffffff',accentNB:'#16335c',accentHC:'#16335c',glow2:'rgba(22,51,92,.05)'}
-:{bg0:'#0e1830',bg1:'#0b1222',ink:'#f4f1ea',muted:'#a9b8cf',we:'#ff9d97',cell:'rgba(255,255,255,.07)',cellLine:'rgba(255,255,255,.18)',pill:'rgba(255,255,255,.09)',pillLine:'rgba(255,255,255,.28)',todayInk:'#1a1206',accentNB:'#f09a3e',accentHC:'#e3bc5e',glow2:'rgba(64,145,255,.10)'}}
+?{bg0:'#f2f7fc',bg1:'#ffffff',ink:'#1b2a3d',muted:'#5a6d82',we:'#c64545',todayInk:'#14507f',accentNB:'#1a6fb5',accentHC:'#1a6fb5',glow2:'rgba(147,197,253,.22)',
+cardCast:'#f8fcff',cardBase:'rgba(255,255,255,.38)',cardStops:['rgba(255,255,255,.82)','rgba(255,255,255,.40)','rgba(226,240,255,.58)'],
+cellCast:'#ffffff',cellBase:'rgba(255,255,255,.34)',cellStops:['rgba(255,255,255,.92)','rgba(255,255,255,.46)','rgba(230,242,255,.62)'],
+pillStops:['rgba(255,255,255,.96)','rgba(255,255,255,.52)','rgba(228,241,255,.68)'],
+todayStops:['rgba(255,255,255,.88)','rgba(255,255,255,.28)','rgba(198,226,255,.58)'],
+shadow:'rgba(70,115,170,.20)',shadowCard:'rgba(70,115,170,.28)',
+lineTop:'rgba(255,255,255,.98)',lineBot:'rgba(148,178,214,.42)',sheenA:.55,innerA:.95,shade:'rgba(110,155,205,.15)'}
+:{bg0:'#0e1830',bg1:'#0b1222',ink:'#f4f1ea',muted:'#a9b8cf',we:'#ff9d97',todayInk:'#1a1206',accentNB:'#f09a3e',accentHC:'#e3bc5e',glow2:'rgba(64,145,255,.12)',
+cardCast:'#121e36',cardBase:'rgba(15,26,46,.55)',cardStops:['rgba(255,255,255,.16)','rgba(255,255,255,.045)','rgba(255,255,255,.10)'],
+cellCast:'#16263f',cellBase:'rgba(17,30,54,.50)',cellStops:['rgba(255,255,255,.17)','rgba(255,255,255,.05)','rgba(255,255,255,.11)'],
+pillStops:['rgba(255,255,255,.20)','rgba(255,255,255,.06)','rgba(255,255,255,.12)'],
+todayStops:['rgba(255,255,255,.40)','rgba(255,255,255,.06)','rgba(255,255,255,.18)'],
+shadow:'rgba(0,0,0,.40)',shadowCard:'rgba(0,0,0,.48)',
+lineTop:'rgba(255,255,255,.52)',lineBot:'rgba(255,255,255,.16)',sheenA:.30,innerA:.55,shade:'rgba(0,0,0,.20)'}}
+function glassStops(ctx,x,y,w,h,stops){
+var g=ctx.createLinearGradient(x,y,x+w*.35,y+h);
+g.addColorStop(0,stops[0]);g.addColorStop(.52,stops[1]);g.addColorStop(1,stops[2]);return g;
+}
+/* 導出件（Canvas 版）：液態玻璃只限淺色——先以實色底投下柔和陰影令整件浮起，再疊半透明玻璃漸變、
+   左上橢圓高光、底部內側暗影、上亮下淡邊框同內側頂部反光；kind: card 大卡／cell 日曆格／
+   today 今日格（主題色光圈）／pill 膠囊（星期、圖例）／todayPill 今日標籤。
+   深色模式還原原本版面：無大卡、無星期／圖例膠囊、無陰影高光，日曆格實色深藍、今日標籤實色店色。 */
+function drawGlass(ctx,x,y,w,h,r,kind,accent){
+if(theme!=='white'){
+if(kind==='card'||kind==='pill')return;
+rrPath(ctx,x,y,w,h,r);
+ctx.fillStyle=kind==='todayPill'?accent:'#182a4a';ctx.fill();
+if(kind==='today'){rrPath(ctx,x+2,y+2,w-4,h-4,Math.max(r-2,1));
+ctx.lineWidth=4;ctx.strokeStyle=accent;ctx.stroke()}
+return;
+}
+var pal=imgPal(),cast,base,stops,sh,blur,dy;
+if(kind==='card'){cast=pal.cardCast;base=pal.cardBase;stops=pal.cardStops;sh=pal.shadowCard;blur=44;dy=24}
+else if(kind==='pill'){cast=pal.cellCast;base=pal.cellBase;stops=pal.pillStops;sh=pal.shadow;blur=18;dy=8}
+else if(kind==='todayPill'){cast=theme==='white'?'#d6ebff':accent;base=cast;stops=pal.todayStops;sh=theme==='white'?pal.shadow:hexRgba(accent,.45);blur=16;dy=6}
+else{cast=pal.cellCast;base=pal.cellBase;stops=pal.cellStops;blur=kind==='today'?26:20;dy=10;
+sh=kind==='today'?(theme==='white'?'rgba(26,111,181,.35)':hexRgba(accent,.50)):pal.shadow}
+ctx.save();
+ctx.shadowColor=sh;ctx.shadowBlur=blur;ctx.shadowOffsetY=dy;
+rrPath(ctx,x,y,w,h,r);ctx.fillStyle=cast;ctx.fill();
+ctx.restore();
+rrPath(ctx,x,y,w,h,r);ctx.fillStyle=base;ctx.fill();
+rrPath(ctx,x,y,w,h,r);ctx.fillStyle=glassStops(ctx,x,y,w,h,stops);ctx.fill();
+ctx.save();rrPath(ctx,x,y,w,h,r);ctx.clip();
+ctx.save();ctx.translate(x+w*.26,y+h*.06);ctx.rotate(-.22);ctx.scale(1,.42);
+var sr=Math.max(w*.62,40),sheen=ctx.createRadialGradient(0,0,0,0,0,sr);
+sheen.addColorStop(0,'rgba(255,255,255,'+pal.sheenA+')');sheen.addColorStop(1,'rgba(255,255,255,0)');
+ctx.fillStyle=sheen;ctx.beginPath();ctx.arc(0,0,sr,0,Math.PI*2);ctx.fill();ctx.restore();
+var shade=ctx.createLinearGradient(0,y+h*.62,0,y+h);
+shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(1,pal.shade);
+ctx.fillStyle=shade;ctx.fillRect(x,y,w,h);
+ctx.restore();
+var line=ctx.createLinearGradient(0,y,0,y+h);
+line.addColorStop(0,pal.lineTop);line.addColorStop(1,pal.lineBot);
+rrPath(ctx,x+.75,y+.75,w-1.5,h-1.5,Math.max(r-1,1));
+ctx.lineWidth=1.5;ctx.strokeStyle=line;ctx.stroke();
+var inner=ctx.createLinearGradient(0,y,0,y+h*.45);
+inner.addColorStop(0,'rgba(255,255,255,'+pal.innerA+')');inner.addColorStop(1,'rgba(255,255,255,0)');
+rrPath(ctx,x+2.5,y+2.5,w-5,h-5,Math.max(r-3,1));
+ctx.lineWidth=1.5;ctx.strokeStyle=inner;ctx.stroke();
+if(kind==='today'){
+rrPath(ctx,x+2,y+2,w-4,h-4,Math.max(r-2,1));
+ctx.lineWidth=4;ctx.strokeStyle=accent;ctx.stroke();
+}
+}
 /* 保存圖片店名標題跟頁面統一：淺色深黑到淺灰漸變；深色還原原本店色（NB 橙／HC 金），不套用漸變 */
 function shopNameGrad(ctx,x,w){if(theme!=='white')return calShop==='NB'?'#f09a3e':'#e3bc5e';
 var g=ctx.createLinearGradient(x,0,x+w,0);
@@ -1339,12 +1405,32 @@ var ctx=cv.getContext('2d'),pal=imgPal();
 var g=ctx.createLinearGradient(0,0,0,H);
 g.addColorStop(0,pal.bg0);g.addColorStop(1,pal.bg1);
 ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-var glow=ctx.createRadialGradient(90,40,0,90,40,520);
-glow.addColorStop(0,hexRgba(accent,.12));glow.addColorStop(1,hexRgba(accent,0));
+/* 光暈＋大玻璃卡只限淺色模式；深色模式還原原本深藍底版面，不加光暈、不加大卡 */
+if(theme==='white'){
+/* 背景柔和光暈（淺色只用淺藍），襯托玻璃浮起 */
+var glow=ctx.createRadialGradient(90,40,0,90,40,560);
+glow.addColorStop(0,hexRgba(accent,.10));glow.addColorStop(1,hexRgba(accent,0));
 ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
-var glow2=ctx.createRadialGradient(W-70,190,0,W-70,190,520);
+var glow2=ctx.createRadialGradient(W-70,190,0,W-70,190,560);
 glow2.addColorStop(0,pal.glow2);glow2.addColorStop(1,'rgba(64,145,255,0)');
 ctx.fillStyle=glow2;ctx.fillRect(0,0,W,H);
+var glow3=ctx.createRadialGradient(70,H-120,0,70,H-120,520);
+glow3.addColorStop(0,'rgba(191,219,254,.20)');
+glow3.addColorStop(1,'rgba(64,145,255,0)');
+ctx.fillStyle=glow3;ctx.fillRect(0,0,W,H);
+/* 整張月曆一塊大玻璃卡浮起：大圓角＋柔和陰影＋高光，內容全部在卡內 */
+drawGlass(ctx,24,24,W-48,H-48,44,'card',accent);
+/* 卡內透出背景光暈的色澤，令玻璃有通透感 */
+ctx.save();rrPath(ctx,24,24,W-48,H-48,44);ctx.clip();
+var tint=ctx.createRadialGradient(120,60,0,120,60,520);
+tint.addColorStop(0,hexRgba(accent,.06));tint.addColorStop(1,hexRgba(accent,0));
+ctx.fillStyle=tint;ctx.fillRect(0,0,W,H);
+var tint2=ctx.createRadialGradient(W-90,220,0,W-90,220,520);
+tint2.addColorStop(0,'rgba(147,197,253,.12)');
+tint2.addColorStop(1,'rgba(64,145,255,0)');
+ctx.fillStyle=tint2;ctx.fillRect(0,0,W,H);
+ctx.restore();
+}
 ctx.textBaseline='alphabetic';
 return{cv:cv,ctx:ctx};
 }
@@ -1352,8 +1438,11 @@ function imgWeekdays(ctx,pad,colW,gap,y){
 var wd=lang==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','一','二','三','四','五','六'];
 ctx.font='800 30px '+IMG_FONT;ctx.textAlign='center';
 wd.forEach(function(w,i){
+var x=pad+i*(colW+gap);
+/* 星期膠囊只限淺色液態玻璃；深色原本版面只顯示星期字 */
+drawGlass(ctx,x,y-32,colW,44,22,'pill');
 ctx.fillStyle=(i===0||i===6)?imgPal().we:imgPal().muted;
-ctx.fillText(w,pad+i*(colW+gap)+colW/2,y);
+ctx.fillText(w,x+colW/2,y);
 });
 ctx.textAlign='left';
 }
@@ -1405,18 +1494,14 @@ for(var d=1;d<=days;d++){
 var idx=first+d-1,col=idx%7,row=Math.floor(idx/7);
 var x=pad+col*(colW+gap),cy=gy+row*(cellH+gap);
 var dow=new Date(y,m,d).getDay(),isToday=p.year===y&&p.month===m+1&&p.day===d;
-rrPath(ctx,x,cy,colW,cellH,16);
-ctx.fillStyle=pal.cell;ctx.fill();
-ctx.lineWidth=isToday?4:1.5;
-ctx.strokeStyle=isToday?accent:pal.cellLine;ctx.stroke();
+drawGlass(ctx,x,cy,colW,cellH,22,isToday?'today':'cell',accent);
 ctx.font='900 30px '+IMG_FONT;
 ctx.fillStyle=(dow===0||dow===6)?pal.we:pal.ink;
 ctx.fillText(String(d),x+14,cy+40);
 if(isToday){
 ctx.font='900 21px '+IMG_FONT;
 var tw=ctx.measureText(T('今日','Today')).width+18;
-rrPath(ctx,x+colW-tw-8,cy+10,tw,30,15);
-ctx.fillStyle=accent;ctx.fill();
+drawGlass(ctx,x+colW-tw-8,cy+10,tw,30,15,'todayPill',accent);
 ctx.fillStyle=pal.todayInk;ctx.textAlign='center';
 ctx.fillText(T('今日','Today'),x+colW-tw/2-8,cy+32);ctx.textAlign='left';
 }
@@ -1430,6 +1515,8 @@ ctx.fillText(s.name,x+colW/2,ny+28);ctx.textAlign='left';
 }
 var ly=gy+gridH+30;
 legendRows.forEach(function(rowItems){
+/* 圖例玻璃條只限淺色液態玻璃；深色原本版面無底條（名字本身只留彩色字） */
+drawGlass(ctx,pad,ly-3,W-pad*2,50,25,'pill');
 var total=rowItems.reduce(function(a,it){return a+it.w},0)+(rowItems.length-1)*36;
 var x=(W-total)/2;
 rowItems.forEach(function(it){
@@ -1471,10 +1558,7 @@ var idx=first+d-1,col=idx%7,row=Math.floor(idx/7);
 var x=pad+col*(colW+gap),cy=gy+row*(cellH+gap);
 var dow=new Date(y,m,d).getDay(),isToday=p.year===y&&p.month===m+1&&p.day===d;
 var st=personalStatus(selectedStaffId,calShop,y,m,d);
-rrPath(ctx,x,cy,colW,cellH,16);
-ctx.fillStyle=pal.cell;ctx.fill();
-ctx.lineWidth=isToday?4:1.5;
-ctx.strokeStyle=isToday?accent:pal.cellLine;ctx.stroke();
+drawGlass(ctx,x,cy,colW,cellH,22,isToday?'today':'cell',accent);
 ctx.font='900 30px '+IMG_FONT;
 ctx.fillStyle=(dow===0||dow===6)?pal.we:pal.ink;
 ctx.fillText(String(d),x+14,cy+40);
