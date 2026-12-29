@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="NB CUT 將軍澳站 A2 出口 HK$70 · HC HAIR CUT 長沙灣站 A1 出口 HK$80 — 只做單剪，無需預約，可指定髮型師，現金／八達通付款。每日 10:00–20:00，附同事上班時間表。">
-<meta name="theme-color" content="#0b1222">
-<script>/* 首次開啟預設深色（blue），不要預設淺色；之後跟上次選擇 */try{var __t=localStorage.getItem('nbhc-theme-v3');document.documentElement.dataset.theme=(__t==='blue'||__t==='white')?__t:'blue'}catch(e){document.documentElement.dataset.theme='blue'}</script>
+<meta name="theme-color" content="#f5f5f7">
+<script>/* 主題兩版：深色=之前深色（blue）／淺色=Apple 顏色版本（apple，首次開啟預設）；之後跟上次選擇 */try{var __t=localStorage.getItem('nbhc-theme-v3');document.documentElement.dataset.theme=(__t==='blue'||__t==='apple')?__t:'apple'}catch(e){document.documentElement.dataset.theme='apple'}</script>
 <link rel="canonical" href="https://nbhouse.github.io/">
 <!-- WhatsApp／Facebook 分享預覽（Open Graph） -->
 <meta property="og:type" content="website">
@@ -125,7 +125,7 @@ h1{font-size:clamp(30px,6vw,46px);line-height:1.18;margin:22px 0 10px;font-weigh
 .cta .w{background:#25d366;color:#052e1b}
 .cta .w,.cta .s{display:inline-flex;align-items:center}
 .wa-ic,.tel-ic{width:21px;height:21px;fill:currentColor;flex:0 0 auto;margin-right:8px}
-.cta .s .tel-ic{color:#25d366}
+.cta .s .wa-ic{color:#25d366}
 .follow a.wa .t{display:flex;align-items:center}
 .follow a.wa .wa-ic{width:20px;height:20px;margin-right:7px}
 section{padding:40px 0 2px;scroll-margin-top:64px}h2{font-size:25px;margin:0 0 6px;font-weight:800}
@@ -221,7 +221,7 @@ section{padding:40px 0 2px;scroll-margin-top:64px}h2{font-size:25px;margin:0 0 6
 .follow .go{margin-top:12px;font-weight:800;color:var(--acc);font-size:14px}
 footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 42px;text-align:center;color:var(--muted);font-size:14px}
 footer .b{font-weight:800;color:var(--ink);margin-bottom:6px}
-/* ===== 定版結構（色彩多）：單店 logo＋大價錢下「只做單剪，專注剪髮」標語＋說明，其後標籤／營業狀態＋剪髮流程三步卡＋時間表直接展開可見；地址卡保留、卡下加橙色導航按鈕，再下 WhatsApp（左，無綠底綠圖標）／電話 6333 0567（右，無綠底綠圖標）縮小並排，整組移到時間表日曆下面，上方不再重複地址小字；常見問題／追蹤聯絡摺疊 ===== */
+/* ===== 定版結構（色彩多）：單店 logo＋大價錢下「只做單剪，專注剪髮」標語＋說明，其後標籤／營業狀態＋剪髮流程三步卡＋時間表直接展開可見；地址卡保留、卡下加橙色導航按鈕，再下 WhatsApp 頻道（左，無綠底綠圖標）／WhatsApp 聯絡（右，無綠底綠圖標）縮小並排，整組移到時間表日曆下面，上方不再重複地址小字；常見問題／追蹤聯絡摺疊 ===== */
 .hs-hours{display:none}
 /* 地址卡＋導航按鈕整組移到時間表日曆下面（JS搬移同一組節點） */
 .addr-group{max-width:640px;margin:0 auto}
@@ -243,14 +243,14 @@ body .pills{margin:16px auto 0;max-width:640px}
 body .hours-row{margin-top:8px;text-align:center}
 body .hours-row .pill{display:inline-block}
 body .status{margin-top:8px}
-/* WhatsApp（左）同電話（右）縮小左右並排、各佔一半，唔好上下全寬（內容闊度加埋超手機闊度會換行，故用 flex-basis:0 均分＋唔換行）；
-   整組移到時間表下面、地址卡同導航按鈕之後（JS搬移，見 placeAddrGroup）。WhatsApp 同電話都唔用綠底、只留綠色圖標 */
+/* WhatsApp 頻道（左）同 WhatsApp 聯絡（右）縮小左右並排、各佔一半，唔好上下全寬（內容闊度加埋超手機闊度會換行，故用 flex-basis:0 均分＋唔換行）；
+   整組移到時間表下面、地址卡同導航按鈕之後（JS搬移，見 placeAddrGroup）。兩個 WhatsApp 按鈕都唔用綠底、只留綠色圖標 */
 body .cta{margin-top:12px;max-width:560px;margin-left:auto;margin-right:auto;flex-wrap:nowrap}
 body .cta a{flex:1 1 0;min-width:0;text-align:center;justify-content:center;padding:11px 10px;font-size:15px;white-space:nowrap}
 body .cta .w{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 body .cta .w .wa-ic{color:#25d366}
 body .cta .s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-body .cta .s .tel-ic{color:#25d366}
+body .cta .s .wa-ic{color:#25d366}
 @media(max-width:480px){body .cta a{font-size:15px;padding-left:8px;padding-right:8px}body .wa-ic,body .tel-ic{width:20px;height:20px;margin-right:6px}}
 @media(max-width:360px){body .cta a{font-size:14px;padding-left:6px;padding-right:6px}body .wa-ic,body .tel-ic{width:18px;height:18px;margin-right:5px}}
 body section{padding:12px 0 2px;scroll-margin-top:150px}
@@ -262,8 +262,8 @@ body section.foldable>h2::after{content:"＋";color:var(--acc);font-weight:800;f
 body section.foldable.open>h2::after{content:"－"}
 body section.foldable>h2:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 body section.foldable:not(.open)>*:not(h2){display:none}
-body section.foldable.open>.lead{margin-top:14px}
-body #follow>.lead{margin-bottom:0}
+body #follow.open .lead{margin-top:14px}
+body #follow .lead{margin-bottom:0}
 body section.foldable.open>h2+*{margin-top:14px}
 body footer{margin-top:22px;padding:18px 0 30px}
 body #footerAddr{display:none}
@@ -482,7 +482,7 @@ padding:0;border:none;border-radius:0;background:transparent;box-shadow:none}
 .today-line .nm{min-height:0;padding:0}
 .staff-picker-names{gap:6px}
 }
-/* 導航前往店、WhatsApp 聯絡、電話、四個摺疊標題（剪髮流程詳情／服務特點／
+/* 導航前往店、WhatsApp 頻道、WhatsApp 聯絡、四個摺疊標題（剪髮流程詳情／服務特點／
    常見問題／追蹤及聯絡我們）已還原至加液態玻璃前的樣子（上方一般玻璃底樣式）；
    以下液態玻璃只保留展開後追蹤聯絡內的連結卡 */
 body .follow a,body .btn{
@@ -504,7 +504,7 @@ body .follow a .go{text-shadow:0 1px 6px rgba(0,0,0,.55)}
 body .follow a.wa .t,body .follow a.wa .go{color:#6ff0a3}
 body .follow a.wa .wa-ic{filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}
 
-/* ===== 主題切換：淺色（白底液態玻璃）／深色（原本深藍），記住選擇；選店前與進入後都在左上角 ===== */
+/* ===== 主題切換：深色（原本深藍）／淺色（Apple 顏色版本，預設），記住選擇；選店前與進入後都在左上角 ===== */
 .theme-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;height:30px;border-radius:999px;flex:0 0 auto;
 background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.10));
 border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
@@ -525,343 +525,6 @@ border-radius:999px;padding:0 10px;min-height:24px;height:24px;font-size:12.5px;
 @media(max-width:400px){.theme-switch button,.share-btn,.lang-pill{font-size:12px}.top .wrap,.chooser-top{gap:6px}}
 @media(max-width:340px){.share-btn span{display:none}.share-btn{padding:0 9px}}
 .card,.cal-card,.faq-item,.mini,.personal-cal,.pill,.day,body section.foldable>h2,body .cta a,body .addr-group .p{transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
-/* 淺色主題 */
-html[data-theme="white"]{background:#fff;color-scheme:light}
-html[data-theme="white"] body{--bg:#fff;--bg2:#f3f7fc;--card:#fff;--ink:#16233a;--muted:#55677e;--line:#dfe8f3;--acc:#c2610a;--acc2:#8a6d00;--acc-ink:#fff;--soft:#eef3fa;
-background:linear-gradient(180deg,#f3f7fc,#fff 560px) #fff;color:var(--ink)}
-html[data-theme="white"] body[data-shop="HC"]{--acc:#8a6d00}
-html[data-theme="white"] body::before{background:
-radial-gradient(520px 380px at 12% 6%,rgba(186,210,236,.20),transparent 65%),
-radial-gradient(560px 420px at 88% 18%,rgba(64,145,255,.07),transparent 65%),
-radial-gradient(480px 400px at 78% 72%,rgba(210,226,244,.18),transparent 65%)}
-html[data-theme="white"] .top{background:rgba(255,255,255,.90);border-bottom:1px solid #e3ebf5;box-shadow:0 6px 24px rgba(22,51,92,.06)}
-html[data-theme="white"] .lang-pill,html[data-theme="white"] .share-btn,html[data-theme="white"] .theme-switch{
-background:#fff;border:1px solid #dbe5f1;color:var(--ink);box-shadow:0 4px 14px rgba(22,51,92,.08)}
-html[data-theme="white"] .theme-switch button{color:var(--muted)}
-html[data-theme="white"] .theme-switch button[aria-pressed="true"]{background:#16335c;color:#fff;box-shadow:0 4px 12px rgba(22,51,92,.28)}
-html[data-theme="white"] .lang-menu{background:#fff;border:1px solid #dbe5f1;box-shadow:0 18px 42px rgba(22,51,92,.16)}
-html[data-theme="white"] .lang-option:hover,html[data-theme="white"] .lang-option:focus-visible{background:#eef3fa}
-html[data-theme="white"] .lang-option[aria-checked="true"]{background:#fdf0e0}
-html[data-theme="white"] body .switcher{background:linear-gradient(180deg,rgba(255,255,255,.94) 78%,rgba(255,255,255,0))}
-html[data-theme="white"] .switch-track{background:#e9eff7;border:1px solid #d7e2ef;box-shadow:inset 0 1px 3px rgba(22,51,92,.08),0 10px 26px rgba(22,51,92,.10)}
-html[data-theme="white"] .switch-track::before{background:#fff;border:1px solid #cfdeee;box-shadow:0 6px 16px rgba(22,51,92,.16)}
-html[data-theme="white"] .switch-track button{color:var(--muted);text-shadow:none}
-html[data-theme="white"] .switch-track button[aria-pressed="true"]{color:#12263f;text-shadow:none}
-html[data-theme="white"] .mark-price strong{color:#14508c}
-html[data-theme="white"] .hero-mark .mark-logo,html[data-theme="white"] .addr-logo{box-shadow:0 2px 10px rgba(22,51,92,.16)}
-html[data-theme="white"] .hero-shop .hs-name .o,html[data-theme="white"] .hero-shop .hs-name .g{color:#c2610a}
-html[data-theme="white"] .card,html[data-theme="white"] .cal-card,html[data-theme="white"] .faq-item,
-html[data-theme="white"] .follow a,html[data-theme="white"] body section.foldable>h2,
-html[data-theme="white"] body .addr-group .hero-shop,html[data-theme="white"] .hero-shop,
-html[data-theme="white"] .mini,html[data-theme="white"] .personal-cal{
-background:#fff;border:1px solid #e0e9f4;backdrop-filter:none;-webkit-backdrop-filter:none;
-box-shadow:0 10px 30px rgba(22,51,92,.07)}
-html[data-theme="white"] .pill,html[data-theme="white"] .mini-tag,html[data-theme="white"] .months button,
-html[data-theme="white"] .day:not(.blank),html[data-theme="white"] body .cta a,
-html[data-theme="white"] body .addr-group .p,html[data-theme="white"] .btn-g,html[data-theme="white"] .seg{
-background:#f5f8fc;border:1px solid #dfe8f3;color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;
-box-shadow:0 4px 14px rgba(22,51,92,.05)}
-html[data-theme="white"] .months button{color:var(--muted)}
-html[data-theme="white"] .months button.on{background:#16335c;border:1px solid #16335c;color:#fff;text-shadow:none;box-shadow:0 8px 20px rgba(22,51,92,.25)}
-html[data-theme="white"] .months button:focus-visible{outline:2px solid var(--acc)}
-html[data-theme="white"] .status{border:1px solid #dfe8f3;box-shadow:0 4px 14px rgba(22,51,92,.06)}
-html[data-theme="white"] .status.open{background:#e2f5ea;color:#0e7a4d;border-color:#bfe6cf}
-html[data-theme="white"] .status.closed{background:#fde8e8;color:#c0392b;border-color:#f5c6c6}
-html[data-theme="white"] .today-line{color:var(--ink)}
-html[data-theme="white"] .cal .wd.we,html[data-theme="white"] .day.we .d,
-html[data-theme="white"] .personal-grid .wd.we,html[data-theme="white"] .pday.we .pd{color:#d64545}
-html[data-theme="white"] .day.selected,html[data-theme="white"] .pday.selected{box-shadow:inset 0 0 0 1.5px var(--acc),0 6px 16px rgba(22,51,92,.12)}
-html[data-theme="white"] .cal-notice{background:#f5f8fc}
-html[data-theme="white"] .feat .ic{background:#eef3fa;border:1px solid #dfe8f3;box-shadow:none}
-html[data-theme="white"] body .follow a,html[data-theme="white"] body .btn{
-background:#fff;border:1px solid #e0e9f4;color:var(--ink);text-shadow:none;
-backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px rgba(22,51,92,.07)}
-html[data-theme="white"] body .follow a:hover,html[data-theme="white"] body .btn:hover{border-color:#c3d4e8;box-shadow:0 12px 32px rgba(22,51,92,.10)}
-html[data-theme="white"] body .follow a:focus-visible,html[data-theme="white"] body .btn:focus-visible{outline:2px solid var(--acc)}
-html[data-theme="white"] body .follow a .d{color:var(--muted);text-shadow:none}
-html[data-theme="white"] body .follow a .go{text-shadow:none}
-html[data-theme="white"] body .follow a.wa{border-color:#bfe6cf}
-html[data-theme="white"] body .follow a.wa .t,html[data-theme="white"] body .follow a.wa .go{color:#0e7a4d}
-html[data-theme="white"] body .follow a.wa .wa-ic{filter:none}
-html[data-theme="white"] body .cta .w .wa-ic,html[data-theme="white"] body .cta .s .tel-ic{color:#128c4a}
-html[data-theme="white"] .shop-chooser{background:linear-gradient(180deg,#f3f7fc,#fff 560px) #fff;backdrop-filter:none;-webkit-backdrop-filter:none}
-html[data-theme="white"] .chooser-title,html[data-theme="white"] .chooser-sub,html[data-theme="white"] .chooser-note{text-shadow:none}
-html[data-theme="white"] .chooser-card{background:#fff;border:1px solid #dbe5f1;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 14px 36px rgba(22,51,92,.10)}
-html[data-theme="white"] .chooser-card::before{background:radial-gradient(ellipse at center,rgba(64,145,255,.10),rgba(64,145,255,0) 70%)}
-html[data-theme="white"] .chooser-card.nb .c-name,html[data-theme="white"] .chooser-card.hc .c-name{color:#8a6d00}
-html[data-theme="white"] .chooser-card.nb:hover{border-color:#e8912d;box-shadow:0 16px 38px rgba(194,97,10,.16)}
-html[data-theme="white"] .chooser-card.hc:hover{border-color:#c9a83c;box-shadow:0 16px 38px rgba(138,109,0,.16)}
-html[data-theme="white"] .magnifier{background:rgba(255,255,255,.94);border:3px solid #cfdeee;
-box-shadow:0 22px 48px rgba(22,51,92,.20),0 0 0 1px rgba(194,97,10,.25)}
-html[data-theme="white"] .magnifier::before{background:radial-gradient(ellipse at center,rgba(64,145,255,.14),rgba(64,145,255,0) 70%)}
-html[data-theme="white"] .mag-shop,html[data-theme="white"] .mag-date,html[data-theme="white"] .mag-name{text-shadow:none}
-html[data-theme="white"] .mag-date{color:var(--ink)}
-html[data-theme="white"] .mag-empty{color:var(--muted);text-shadow:none}
-html[data-theme="white"] .share-toast{background:#16335c;color:#fff;box-shadow:0 10px 30px rgba(22,51,92,.30)}
-html[data-theme="white"] .staff-pick{background:#fff;border:1px solid #d7e2ef;backdrop-filter:none;-webkit-backdrop-filter:none;
-box-shadow:0 4px 14px rgba(22,51,92,.08);text-shadow:none}
-html[data-theme="white"] .staff-pick:hover{border-color:#b9cde4}
-html[data-theme="white"] .staff-pick.on{background:#e3eefc;border:1px solid #8fb4da;box-shadow:0 6px 16px rgba(22,51,92,.14)}
-html[data-theme="white"] .staff-pick.month-pick{color:#0b6fa4}
-html[data-theme="white"] .personal-close{background:#f5f8fc;border:1px solid #dfe8f3;color:var(--ink)}
-html[data-theme="white"] .personal-stat{background:#f5f8fc;border:1px solid #dfe8f3}
-html[data-theme="white"] .personal-stat.work{color:#0e7a4d}
-html[data-theme="white"] .personal-stat.rest{color:#d64545}
-html[data-theme="white"] .personal-stat.other{color:#1971c2}
-html[data-theme="white"] .personal-stat.tko{color:#0b6fa4}
-html[data-theme="white"] .personal-stat.csw{color:#8a6d00}
-html[data-theme="white"] .pday{background:#f7fafd;border:1px solid #e0e9f4}
-html[data-theme="white"] .pday.blank{background:transparent;border-color:transparent}
-html[data-theme="white"] .pday.work .pstatus{color:#0e7a4d}
-html[data-theme="white"] .pday.rest .pstatus{color:#d64545}
-html[data-theme="white"] .pday.other .pstatus{color:#1971c2}
-html[data-theme="white"] .pday.tko .pstatus{color:#0b6fa4}
-html[data-theme="white"] .pday.csw .pstatus{color:#8a6d00}
-html[data-theme="white"] .save-img-btn{background:#fff;border:1px solid #d7e2ef;color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 4px 14px rgba(22,51,92,.08)}
-
-/* 淺色主題液態玻璃加強：半透明玻璃面＋背景模糊飽和＋高光邊框＋內側反光＋浮起柔和陰影，
-   大圓角、層次分明；底色保留白色清爽，靠柔和淺藍灰光暈透出玻璃感，文字深色清楚 */
-html[data-theme="white"] body{--radius:26px;--btn-r:18px;
-background:radial-gradient(760px 520px at 88% -4%,rgba(96,165,250,.20),transparent 65%),
-radial-gradient(680px 480px at 4% 10%,rgba(203,224,247,.22),transparent 65%),
-linear-gradient(180deg,#eef5fd,#fff 640px) #fff}
-html[data-theme="white"] body::before{background:
-radial-gradient(560px 420px at 10% 4%,rgba(190,214,240,.20),transparent 65%),
-radial-gradient(620px 470px at 90% 16%,rgba(64,145,255,.20),transparent 65%),
-radial-gradient(540px 450px at 80% 70%,rgba(205,226,246,.16),transparent 65%),
-radial-gradient(560px 460px at 6% 88%,rgba(216,230,246,.16),transparent 65%)}
-html[data-theme="white"] .top{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42) 55%,rgba(232,243,255,.58));
-border-bottom:1px solid rgba(255,255,255,.85);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);
-box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 12px 32px rgba(31,68,120,.12)}
-html[data-theme="white"] .lang-pill,html[data-theme="white"] .share-btn,html[data-theme="white"] .theme-switch{
-background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.48) 55%,rgba(232,243,255,.66));
-border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);
-box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(110,155,205,.20),0 0 0 1px rgba(150,180,215,.25),0 10px 24px rgba(31,68,120,.16)}
-html[data-theme="white"] .theme-switch button[aria-pressed="true"]{
-background:linear-gradient(135deg,#21497c,#122c50);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.18),0 8px 18px rgba(18,44,80,.35)}
-html[data-theme="white"] .lang-menu{border-radius:20px;
-background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.62) 55%,rgba(232,243,255,.74)),rgba(255,255,255,.55);
-border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(24px) saturate(195%);-webkit-backdrop-filter:blur(24px) saturate(195%);
-box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 0 0 1px rgba(150,180,215,.25),0 24px 50px rgba(31,68,120,.22)}
-html[data-theme="white"] body .switcher{background:linear-gradient(180deg,rgba(255,255,255,.74) 72%,rgba(255,255,255,0));
-backdrop-filter:blur(16px) saturate(185%);-webkit-backdrop-filter:blur(16px) saturate(185%)}
-html[data-theme="white"] .switch-track{
-background:linear-gradient(135deg,rgba(214,230,248,.62),rgba(255,255,255,.38) 48%,rgba(200,222,247,.55));
-border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(195%);-webkit-backdrop-filter:blur(22px) saturate(195%);
-box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(110,155,205,.22),0 0 0 1px rgba(150,180,215,.28),0 16px 36px rgba(31,68,120,.18)}
-html[data-theme="white"] .switch-track::before{
-background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,1),rgba(255,255,255,0) 50%),linear-gradient(150deg,rgba(255,255,255,.97),rgba(240,247,255,.78) 52%,rgba(255,255,255,.90));
-border:1px solid rgba(255,255,255,1);
-box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(140,180,225,.20),inset 2px 0 6px rgba(255,255,255,.85),0 10px 24px rgba(31,68,120,.24)}
-html[data-theme="white"] .card,html[data-theme="white"] .cal-card,html[data-theme="white"] .faq-item,
-html[data-theme="white"] .follow a,html[data-theme="white"] body section.foldable>h2,
-html[data-theme="white"] body .addr-group .hero-shop,html[data-theme="white"] .hero-shop,
-html[data-theme="white"] .mini,html[data-theme="white"] .personal-cal{
-background:linear-gradient(135deg,rgba(255,255,255,.80),rgba(255,255,255,.44) 46%,rgba(230,242,255,.56) 82%,rgba(255,255,255,.64));
-border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(195%);-webkit-backdrop-filter:blur(22px) saturate(195%);
-box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(110,155,205,.20),inset 1px 0 0 rgba(255,255,255,.70),inset -1px 0 0 rgba(110,155,205,.14),0 0 0 1px rgba(150,180,215,.26),0 22px 44px rgba(31,68,120,.16),0 6px 16px rgba(31,68,120,.10)}
-html[data-theme="white"] body section.foldable>h2{border-radius:20px}
-html[data-theme="white"] .hero-shop{border-radius:24px}
-html[data-theme="white"] .mini{border-radius:26px}
-html[data-theme="white"] .personal-cal{border-radius:24px}
-html[data-theme="white"] .pill,html[data-theme="white"] .mini-tag,html[data-theme="white"] .months button,
-html[data-theme="white"] body .cta a,html[data-theme="white"] body .addr-group .p,
-html[data-theme="white"] .btn-g,html[data-theme="white"] .seg,html[data-theme="white"] .staff-pick,
-html[data-theme="white"] .save-img-btn,html[data-theme="white"] .personal-stat,html[data-theme="white"] .personal-close{
-background:linear-gradient(135deg,rgba(255,255,255,.84),rgba(255,255,255,.48) 55%,rgba(232,243,255,.64));
-border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);
-box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(110,155,205,.18),0 0 0 1px rgba(150,180,215,.26),0 12px 26px rgba(31,68,120,.14)}
-html[data-theme="white"] .months button{border-radius:16px;color:var(--muted)}
-html[data-theme="white"] .months button.on{
-background:linear-gradient(135deg,#21497c,#122c50);border:1px solid rgba(255,255,255,.55);color:#fff;
-box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 14px rgba(0,0,0,.18),0 14px 30px rgba(18,44,80,.32)}
-html[data-theme="white"] .staff-pick.on{
-background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(190,220,255,.82),rgba(255,255,255,.62) 55%,rgba(205,228,255,.78));
-border:1px solid rgba(255,255,255,1);
-box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -6px 12px rgba(110,160,220,.22),0 0 0 1px rgba(120,170,225,.40),0 12px 26px rgba(31,68,120,.20)}
-html[data-theme="white"] .day:not(.blank),html[data-theme="white"] .pday:not(.blank){
-background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.40) 55%,rgba(232,243,255,.54));
-border:1px solid rgba(255,255,255,.92);border-radius:14px;
-box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(150,180,215,.20),0 8px 18px rgba(31,68,120,.09)}
-html[data-theme="white"] .pday{border-radius:13px}
-html[data-theme="white"] .day.today,html[data-theme="white"] .pday.today{
-border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc),inset 0 1px 0 rgba(255,255,255,.95),0 12px 26px rgba(194,97,10,.20)}
-html[data-theme="white"] .status{backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);
-box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(150,180,215,.22),0 12px 26px rgba(31,68,120,.14)}
-html[data-theme="white"] .status.open{background:linear-gradient(135deg,rgba(210,245,226,.85),rgba(255,255,255,.50));border-color:rgba(255,255,255,.95)}
-html[data-theme="white"] .status.closed{background:linear-gradient(135deg,rgba(253,224,224,.88),rgba(255,255,255,.52));border-color:rgba(255,255,255,.95)}
-html[data-theme="white"] .feat .ic{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(232,243,255,.55));
-border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 8px 18px rgba(31,68,120,.12)}
-html[data-theme="white"] body .follow a,html[data-theme="white"] body .btn{
-background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.46) 48%,rgba(230,242,255,.58) 82%,rgba(255,255,255,.66));
-border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(20px) saturate(195%);-webkit-backdrop-filter:blur(20px) saturate(195%);
-box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(110,155,205,.20),0 0 0 1px rgba(150,180,215,.26),0 18px 38px rgba(31,68,120,.15),0 5px 14px rgba(31,68,120,.09)}
-html[data-theme="white"] body .follow a:hover{transform:translateY(-2px);border-color:rgba(255,255,255,1);
-box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 0 0 1px rgba(150,180,215,.32),0 24px 46px rgba(31,68,120,.20),0 8px 18px rgba(31,68,120,.11)}
-html[data-theme="white"] .shop-chooser{background:linear-gradient(180deg,rgba(238,246,255,.52),rgba(255,255,255,.70) 620px);
-backdrop-filter:blur(5px) saturate(155%);-webkit-backdrop-filter:blur(5px) saturate(155%)}
-html[data-theme="white"] .chooser-card{border-radius:24px;min-height:88px;
-background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(255,255,255,.46) 46%,rgba(230,242,255,.60) 82%,rgba(255,255,255,.68));
-border:1px solid rgba(255,255,255,.97);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);
-box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -12px 24px rgba(140,180,225,.16),inset 2px 0 8px rgba(255,255,255,.75),0 0 0 1px rgba(150,180,215,.28),0 26px 52px rgba(31,68,120,.20),0 8px 20px rgba(31,68,120,.11)}
-html[data-theme="white"] .chooser-card::before{background:radial-gradient(ellipse at center,rgba(255,255,255,.90),rgba(255,255,255,0) 70%)}
-html[data-theme="white"] .chooser-card:hover{transform:translateY(-2px)}
-html[data-theme="white"] .chooser-card.nb:hover{border-color:rgba(232,145,45,.85);box-shadow:inset 0 1px 1px rgba(255,255,255,1),0 0 0 1px rgba(232,145,45,.35),0 28px 54px rgba(194,97,10,.24),0 8px 20px rgba(31,68,120,.11)}
-html[data-theme="white"] .chooser-card.hc:hover{border-color:rgba(201,168,60,.85);box-shadow:inset 0 1px 1px rgba(255,255,255,1),0 0 0 1px rgba(201,168,60,.35),0 28px 54px rgba(138,109,0,.22),0 8px 20px rgba(31,68,120,.11)}
-html[data-theme="white"] .magnifier{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.92),rgba(255,255,255,.52) 44%,rgba(230,242,255,.42) 70%),rgba(255,255,255,.38);
-border:3px solid rgba(255,255,255,.97);backdrop-filter:blur(14px) saturate(195%);-webkit-backdrop-filter:blur(14px) saturate(195%);
-box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -18px 34px rgba(140,180,225,.20),0 26px 54px rgba(31,68,120,.26),0 0 0 1px rgba(150,180,215,.35)}
-html[data-theme="white"] .hero-mark .mark-logo,html[data-theme="white"] .addr-logo{box-shadow:0 10px 26px rgba(31,68,120,.22)}
-@media(max-width:560px){html[data-theme="white"] .day:not(.blank){border-radius:11px}html[data-theme="white"] .pday{border-radius:10px}}
-/* ===== 淺色簡化（按參考圖）：只用白、淺藍灰、深藍一種主色，去掉橙／金／青綠光暈，唔好太花；
-   同事名字統一深藍色一種（深色主題名字顏色維持不變） ===== */
-html[data-theme="white"] body{--bg:#fff;--bg2:#f4f7fb;--card:#fff;--ink:#16233a;--muted:#5b6b80;--line:#dfe7f1;--acc:#16335c;--acc2:#16335c;--acc-ink:#fff;--soft:#eef3f9;
-background:linear-gradient(180deg,#f4f7fb,#fff 560px) #fff}
-html[data-theme="white"] body[data-shop="HC"]{--acc:#16335c}
-html[data-theme="white"] body::before{background:radial-gradient(640px 460px at 50% -6%,rgba(22,51,92,.06),transparent 65%)}
-html[data-theme="white"] .card,html[data-theme="white"] .cal-card,html[data-theme="white"] .faq-item,
-html[data-theme="white"] .follow a,html[data-theme="white"] body section.foldable>h2,
-html[data-theme="white"] body .addr-group .hero-shop,html[data-theme="white"] .hero-shop,
-html[data-theme="white"] .mini,html[data-theme="white"] .personal-cal,
-html[data-theme="white"] body .follow a,html[data-theme="white"] body .btn,html[data-theme="white"] .chooser-card{
-background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.72) 55%,rgba(244,247,251,.88));
-border:1px solid #dfe7f1;
-box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 14px 34px rgba(22,51,92,.08),0 3px 10px rgba(22,51,92,.05)}
-html[data-theme="white"] .pill,html[data-theme="white"] .mini-tag,html[data-theme="white"] .months button,
-html[data-theme="white"] body .cta a,html[data-theme="white"] body .addr-group .p,
-html[data-theme="white"] .btn-g,html[data-theme="white"] .seg,html[data-theme="white"] .staff-pick,
-html[data-theme="white"] .save-img-btn,html[data-theme="white"] .personal-stat,html[data-theme="white"] .personal-close,
-html[data-theme="white"] .lang-pill,html[data-theme="white"] .share-btn,html[data-theme="white"] .theme-switch{
-background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(244,247,251,.82));
-border:1px solid #dfe7f1;
-box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 6px 18px rgba(22,51,92,.07)}
-html[data-theme="white"] .day:not(.blank),html[data-theme="white"] .pday:not(.blank){
-background:rgba(255,255,255,.78);border:1px solid #e3ebf4;
-box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 4px 12px rgba(22,51,92,.05)}
-html[data-theme="white"] .switch-track{background:#e9eff6;border:1px solid #d9e4f0;box-shadow:inset 0 1px 3px rgba(22,51,92,.07),0 8px 22px rgba(22,51,92,.08)}
-html[data-theme="white"] .switch-track::before{background:#fff;border:1px solid #d3e0ee;box-shadow:0 5px 14px rgba(22,51,92,.13)}
-html[data-theme="white"] .top{background:rgba(255,255,255,.88);border-bottom:1px solid #e3ebf4;box-shadow:0 6px 22px rgba(22,51,92,.05)}
-html[data-theme="white"] body .switcher{background:linear-gradient(180deg,rgba(244,247,251,.94) 72%,rgba(244,247,251,0))}
-html[data-theme="white"] .shop-chooser{background:linear-gradient(180deg,#f4f7fb,#fff 560px) #fff}
-html[data-theme="white"] .chooser-card::before{background:radial-gradient(ellipse at center,rgba(255,255,255,.9),rgba(255,255,255,0) 70%)}
-html[data-theme="white"] .chooser-card.nb .c-name,html[data-theme="white"] .chooser-card.hc .c-name,
-html[data-theme="white"] .hero-shop .hs-name .o,html[data-theme="white"] .hero-shop .hs-name .g,
-html[data-theme="white"] .mark-price strong{color:#16335c}
-html[data-theme="white"] .chooser-card.nb:hover,html[data-theme="white"] .chooser-card.hc:hover{
-border-color:#b9cde4;box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 16px 36px rgba(22,51,92,.12)}
-html[data-theme="white"] .hero-mark .mark-logo,html[data-theme="white"] .addr-logo{border-color:#d3e0ee;box-shadow:0 6px 18px rgba(22,51,92,.12)}
-html[data-theme="white"] .lang-option[aria-checked="true"]{background:#eef3f9}
-html[data-theme="white"] .staff-pick.on{background:#e7eef7;border:1px solid #b9cde4;box-shadow:0 6px 16px rgba(22,51,92,.10)}
-html[data-theme="white"] .months button.on,html[data-theme="white"] .theme-switch button[aria-pressed="true"]{
-background:#16335c;border-color:#16335c;color:#fff;box-shadow:0 8px 20px rgba(22,51,92,.22)}
-/* 同事名字：淺色統一深藍一種（日曆、今日、本月選擇、個人月曆標題、放大鏡） */
-html[data-theme="white"] .day .name,html[data-theme="white"] .today-line .nm,
-html[data-theme="white"] .staff-pick,html[data-theme="white"] .staff-pick.month-pick,
-html[data-theme="white"] .personal-title,html[data-theme="white"] .mag-name{color:#16233a}
-/* 個人月曆狀態：上班／其他店統一深藍，只休息保留紅色 */
-html[data-theme="white"] .personal-stat.work,html[data-theme="white"] .personal-stat.other,
-html[data-theme="white"] .personal-stat.tko,html[data-theme="white"] .personal-stat.csw,
-html[data-theme="white"] .pday.work .pstatus,html[data-theme="white"] .pday.other .pstatus,
-html[data-theme="white"] .pday.tko .pstatus,html[data-theme="white"] .pday.csw .pstatus{color:#16335c}
-html[data-theme="white"] .personal-stat.rest,html[data-theme="white"] .pday.rest .pstatus{color:#c64545}
-html[data-theme="white"] .cal .wd.we,html[data-theme="white"] .day.we .d,
-html[data-theme="white"] .personal-grid .wd.we,html[data-theme="white"] .pday.we .pd{color:#c64545}
-html[data-theme="white"] body .follow a.wa{border-color:#dfe7f1}
-html[data-theme="white"] body .follow a.wa .t{color:var(--ink)}
-html[data-theme="white"] body .follow a.wa .go,html[data-theme="white"] body .follow a .go{color:#16335c}
-html[data-theme="white"] .magnifier{background:rgba(255,255,255,.95);border:3px solid #d3e0ee;box-shadow:0 20px 44px rgba(22,51,92,.18)}
-html[data-theme="white"] .day.today,html[data-theme="white"] .pday.today{
-border-color:#16335c;box-shadow:inset 0 0 0 1.5px #16335c,0 8px 20px rgba(22,51,92,.12)}
-html[data-theme="white"] .status.open{background:#eef3f9;color:#16335c;border-color:#d9e4f0}
-html[data-theme="white"] .status.closed{background:#f7ecec;color:#b03a3a;border-color:#ecd7d7}
-html[data-theme="white"] .feat .ic{background:#eef3f9;border:1px solid #dfe7f1;color:#16335c;box-shadow:none}
-
-/* ===== 淺色主題最終版：整個畫面淺色、無深藍底，玻璃立體加強（浮起＋陰影＋高光＋邊框層次）；
-   背景只用淺藍為主、白色襯底，簡單乾淨，無淺黃／橙／青綠光暈；深色模式背景不改；
-   包括時間表月份按鍵（2026年12月選中）與日曆格，選中只用淺色浮起玻璃。
-   深色主題維持原本深藍，預設深色，可切換。 ===== */
-html[data-theme="white"] body{--bg:#f7fbff;--bg2:#eef5fd;--card:rgba(255,255,255,.62);--ink:#1b2a3d;--muted:#5a6d82;--line:rgba(148,178,214,.45);--acc:#1a6fb5;--acc2:#1a6fb5;--acc-ink:#fff;--soft:rgba(255,255,255,.55);--radius:26px;--btn-r:18px;
-background:radial-gradient(720px 500px at 92% -4%,rgba(147,197,253,.22),transparent 65%),
-radial-gradient(640px 460px at 2% 12%,rgba(203,224,247,.24),transparent 65%),
-linear-gradient(180deg,#f2f7fc,#fff 640px) #fff}
-html[data-theme="white"] body[data-shop="HC"]{--acc:#1a6fb5}
-html[data-theme="white"] body::before{background:
-radial-gradient(600px 460px at 90% 16%,rgba(191,219,254,.18),transparent 65%),
-radial-gradient(540px 450px at 6% 88%,rgba(219,234,254,.16),transparent 65%)}
-/* 大卡：半透明玻璃＋模糊＋雙層邊框（外細藍灰、內白高光）＋浮起陰影 */
-html[data-theme="white"] .card,html[data-theme="white"] .cal-card,html[data-theme="white"] .faq-item,
-html[data-theme="white"] .follow a,html[data-theme="white"] body section.foldable>h2,
-html[data-theme="white"] body .addr-group .hero-shop,html[data-theme="white"] .hero-shop,
-html[data-theme="white"] .mini,html[data-theme="white"] .personal-cal,
-html[data-theme="white"] body .follow a,html[data-theme="white"] body .btn,html[data-theme="white"] .chooser-card{
-background:radial-gradient(120% 80% at 18% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.42) 48%,rgba(226,240,255,.55) 82%,rgba(255,255,255,.60));
-border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);
-box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -14px 26px rgba(140,180,225,.16),inset 2px 0 8px rgba(255,255,255,.75),inset -2px 0 8px rgba(140,180,225,.12),0 0 0 1px rgba(148,178,214,.32),0 26px 52px rgba(70,115,170,.20),0 8px 20px rgba(70,115,170,.12)}
-/* 小件／按鈕：同樣浮起玻璃 */
-html[data-theme="white"] .pill,html[data-theme="white"] .mini-tag,html[data-theme="white"] .months button,
-html[data-theme="white"] body .cta a,html[data-theme="white"] body .addr-group .p,
-html[data-theme="white"] .btn-g,html[data-theme="white"] .seg,html[data-theme="white"] .staff-pick,
-html[data-theme="white"] .save-img-btn,html[data-theme="white"] .personal-stat,html[data-theme="white"] .personal-close,
-html[data-theme="white"] .lang-pill,html[data-theme="white"] .share-btn,html[data-theme="white"] .theme-switch,
-html[data-theme="white"] .status,html[data-theme="white"] .feat .ic{
-background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.98),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.48) 55%,rgba(228,241,255,.66));
-border:1px solid rgba(255,255,255,.97);backdrop-filter:blur(20px) saturate(195%);-webkit-backdrop-filter:blur(20px) saturate(195%);
-box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(140,180,225,.18),inset 2px 0 6px rgba(255,255,255,.80),0 0 0 1px rgba(148,178,214,.30),0 14px 30px rgba(70,115,170,.17),0 4px 12px rgba(70,115,170,.10)}
-/* 頂部與切換列 */
-html[data-theme="white"] .top{background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(255,255,255,.44) 55%,rgba(232,243,255,.60));border-bottom:1px solid rgba(255,255,255,.90);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 14px 34px rgba(70,115,170,.14)}
-html[data-theme="white"] body .switcher{background:linear-gradient(180deg,rgba(244,249,255,.82) 72%,rgba(244,249,255,0));backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%)}
-html[data-theme="white"] .switch-track{background:linear-gradient(135deg,rgba(205,226,250,.66),rgba(255,255,255,.42) 48%,rgba(196,220,248,.58));border:1px solid rgba(255,255,255,.97);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -2px 6px rgba(110,155,205,.22),0 0 0 1px rgba(148,178,214,.34),0 18px 40px rgba(70,115,170,.20)}
-html[data-theme="white"] .switch-track::before{background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,1),rgba(255,255,255,0) 50%),linear-gradient(150deg,rgba(255,255,255,.99),rgba(238,246,255,.84) 52%,rgba(255,255,255,.94));border:1px solid rgba(255,255,255,1);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(140,180,225,.22),inset 2px 0 6px rgba(255,255,255,.90),0 0 0 1px rgba(148,178,214,.28),0 12px 28px rgba(70,115,170,.26)}
-html[data-theme="white"] .switch-track button{color:#5a6d82;text-shadow:none}
-html[data-theme="white"] .switch-track button[aria-pressed="true"]{color:#14324f;text-shadow:none}
-html[data-theme="white"] .lang-menu{background:linear-gradient(135deg,rgba(255,255,255,.90),rgba(255,255,255,.62) 55%,rgba(232,243,255,.76)),rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.97);backdrop-filter:blur(26px) saturate(200%);-webkit-backdrop-filter:blur(26px) saturate(200%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 0 0 1px rgba(148,178,214,.30),0 26px 54px rgba(70,115,170,.24)}
-html[data-theme="white"] .lang-option[aria-checked="true"]{background:rgba(219,237,255,.75)}
-/* 選中狀態一律淺色浮起玻璃（月份／主題／同事／分段），不用深藍底 */
-html[data-theme="white"] .months button.on,html[data-theme="white"] .staff-pick.on,
-html[data-theme="white"] .seg button.on,html[data-theme="white"] .seg button.on.hc{
-background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,1),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(214,235,255,.95),rgba(255,255,255,.78) 55%,rgba(198,226,255,.92));
-border:1px solid rgba(255,255,255,1);color:#14324f;text-shadow:none;
-box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(110,165,225,.26),inset 2px 0 6px rgba(255,255,255,.90),0 0 0 1.5px rgba(96,160,220,.55),0 16px 34px rgba(70,115,170,.26),0 5px 14px rgba(70,115,170,.14)}
-html[data-theme="white"] .months button{color:#5a6d82}
-html[data-theme="white"] .staff-pick{color:#1b2a3d;text-shadow:none}
-html[data-theme="white"] .staff-pick.on{text-decoration-color:#1a6fb5}
-/* 日曆格：淺色玻璃小格，逐格浮起 */
-html[data-theme="white"] .day:not(.blank),html[data-theme="white"] .pday:not(.blank){
-background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.96),rgba(255,255,255,0) 54%),linear-gradient(155deg,rgba(255,255,255,.80),rgba(255,255,255,.44) 56%,rgba(230,242,255,.60));
-border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(14px) saturate(190%);-webkit-backdrop-filter:blur(14px) saturate(190%);
-box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(140,180,225,.14),0 0 0 1px rgba(148,178,214,.26),0 10px 22px rgba(70,115,170,.13),0 3px 8px rgba(70,115,170,.08)}
-html[data-theme="white"] .day.today,html[data-theme="white"] .pday.today{border-color:rgba(255,255,255,1);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -8px 14px rgba(140,180,225,.16),0 0 0 2px rgba(26,111,181,.65),0 14px 30px rgba(70,115,170,.22)}
-html[data-theme="white"] .day.selected,html[data-theme="white"] .pday.selected{box-shadow:inset 0 1px 1px rgba(255,255,255,1),0 0 0 2px rgba(26,111,181,.70),0 14px 30px rgba(70,115,170,.24)}
-html[data-theme="white"] .day .today-tag{background:rgba(219,237,255,.95);color:#14507f;border:1px solid rgba(148,190,235,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 4px 10px rgba(70,115,170,.16)}
-html[data-theme="white"] .cal-notice{background:rgba(255,255,255,.55);border:1px dashed rgba(148,178,214,.55)}
-/* 數字圈、狀態、圖標 */
-html[data-theme="white"] .mini-step .n,html[data-theme="white"] .fsteps .n{background:radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,1),rgba(255,255,255,0) 55%),linear-gradient(150deg,rgba(214,235,255,.97),rgba(255,255,255,.80));color:#14507f;border:1px solid rgba(255,255,255,1);box-shadow:inset 0 1px 1px rgba(255,255,255,1),0 0 0 1px rgba(148,178,214,.35),0 8px 18px rgba(70,115,170,.20)}
-html[data-theme="white"] .status.open{background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.98),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(204,246,224,.88),rgba(255,255,255,.55));color:#0e7a4d;border-color:rgba(255,255,255,.97)}
-html[data-theme="white"] .status.closed{background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.98),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(254,224,224,.90),rgba(255,255,255,.55));color:#b03a3a;border-color:rgba(255,255,255,.97)}
-html[data-theme="white"] .feat .ic{color:#1a6fb5}
-/* 文字強調色改明亮藍，不用深藍 */
-html[data-theme="white"] .chooser-card.nb .c-name,html[data-theme="white"] .chooser-card.hc .c-name,
-html[data-theme="white"] .hero-shop .hs-name .o,html[data-theme="white"] .hero-shop .hs-name .g,
-html[data-theme="white"] .mark-price strong{color:#1668b4}
-html[data-theme="white"] body .follow a .go,html[data-theme="white"] body .follow a.wa .go{color:#1668b4}
-html[data-theme="white"] body .follow a.wa .t{color:var(--ink)}
-html[data-theme="white"] .personal-stat.work,html[data-theme="white"] .personal-stat.other,
-html[data-theme="white"] .personal-stat.tko,html[data-theme="white"] .personal-stat.csw,
-html[data-theme="white"] .pday.work .pstatus,html[data-theme="white"] .pday.other .pstatus,
-html[data-theme="white"] .pday.tko .pstatus,html[data-theme="white"] .pday.csw .pstatus{color:#1668b4}
-html[data-theme="white"] .hero-mark .mark-logo,html[data-theme="white"] .addr-logo{border-color:rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(148,178,214,.35),0 12px 28px rgba(70,115,170,.24)}
-/* 選店頁與放大鏡、提示 */
-html[data-theme="white"] .shop-chooser{background:linear-gradient(180deg,rgba(238,246,255,.55),rgba(255,255,255,.68) 620px);backdrop-filter:blur(6px) saturate(160%);-webkit-backdrop-filter:blur(6px) saturate(160%)}
-html[data-theme="white"] .chooser-card::before{background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
-html[data-theme="white"] .chooser-card.nb:hover,html[data-theme="white"] .chooser-card.hc:hover{transform:translateY(-2px);border-color:rgba(255,255,255,1);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -14px 26px rgba(140,180,225,.16),0 0 0 1.5px rgba(96,160,220,.50),0 32px 60px rgba(70,115,170,.26),0 10px 24px rgba(70,115,170,.14)}
-html[data-theme="white"] .magnifier{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,.55) 44%,rgba(230,242,255,.45) 70%),rgba(255,255,255,.40);border:3px solid rgba(255,255,255,.98);backdrop-filter:blur(16px) saturate(200%);-webkit-backdrop-filter:blur(16px) saturate(200%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -18px 34px rgba(140,180,225,.20),0 0 0 1px rgba(148,178,214,.38),0 28px 58px rgba(70,115,170,.28)}
-html[data-theme="white"] .share-toast{background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(230,242,255,.82));color:#14324f;border:1px solid rgba(255,255,255,.97);backdrop-filter:blur(18px) saturate(195%);-webkit-backdrop-filter:blur(18px) saturate(195%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 0 0 1px rgba(148,178,214,.32),0 18px 40px rgba(70,115,170,.24)}
-@media(hover:hover){html[data-theme="white"] .months button:hover,html[data-theme="white"] .staff-pick:hover,html[data-theme="white"] body .cta a:hover,html[data-theme="white"] body .addr-group .p:hover{transform:translateY(-1px)}}
-/* 個人月曆地點／跨店上班字色換回之前：將軍澳（NB上班）淺藍、長沙灣（HC上班）淺黃；
-   深色用原本淺色字，淺色用對應深一點可讀版本；只改字顏色，狀態字無底色、無邊框 */
-html[data-theme="white"] .personal-stat.tko,html[data-theme="white"] .pday.tko .pstatus{color:#0b6fa4}
-html[data-theme="white"] .personal-stat.csw,html[data-theme="white"] .pday.csw .pstatus{color:#8a6d00}
-html[data-theme="white"] .pday.tko .pstatus,html[data-theme="white"] .pday.csw .pstatus{background:transparent;border-color:transparent}
 /* ===== 主題切換掣：無圓點，左右滑動切換（滑塊跟手），點按亦可；兩主題共用 ===== */
 .theme-switch{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent}
 .theme-switch.dragging{cursor:grabbing}
@@ -870,35 +533,14 @@ background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,.42),rgba(255,255
 border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);
 box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -6px 12px rgba(255,255,255,.08),0 6px 16px rgba(0,0,0,.30);
 transition:transform .42s cubic-bezier(.34,1.45,.5,1)}
-/* 深色排前面（左）、淺色後面（右） */
+/* 深色排前面（左）、淺色後面（右）；淺色滑塊位置見下面兩段主題掣 */
 html[data-theme="blue"] .theme-switch{--theme-thumb:0%}
-html[data-theme="white"] .theme-switch{--theme-thumb:100%}
 .theme-switch.dragging::before{transition:none}
 .theme-switch button{position:relative;z-index:1;flex:1 1 0;justify-content:center}
 .theme-switch button[aria-pressed="true"]{background:transparent;box-shadow:none}
 html[data-theme="blue"] .theme-switch button[aria-pressed="true"]{color:#fff}
-html[data-theme="white"] .theme-switch::before{background:radial-gradient(120% 90% at 22% 0%,rgba(255,255,255,1),rgba(255,255,255,0) 52%),linear-gradient(150deg,rgba(214,235,255,.97),rgba(255,255,255,.82) 55%,rgba(198,226,255,.94));border:1px solid rgba(255,255,255,1);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 -6px 12px rgba(110,165,225,.24),0 0 0 1px rgba(96,160,220,.45),0 10px 22px rgba(70,115,170,.24)}
-html[data-theme="white"] .theme-switch button{color:#5a6d82}
-html[data-theme="white"] .theme-switch button[aria-pressed="true"]{background:transparent;color:#14324f;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.theme-switch::before{transition:none}}
-/* 店名黑色漸變由深黑到淺灰只限淺色主題：NB／HC 開頭最深凸顯，後面 CUT／HAIR CUT 慢慢變淺；
-   開站選店卡、入內切換鍵及入內所有店名標題（地址卡、時間表標題、流程標籤、追蹤卡標題、
-   頁尾店名、放大鏡與個人月曆副題，.shop-grad）統一（地區小字不套用）；只漸變字色，無底色。
-   深色主題不套用漸變，還原加淺色主題之前的原本深藍模式店名顏色（見下） */
-html[data-theme="white"] .shop-grad,
-html[data-theme="white"] .chooser-card.nb .c-name.grad-nb,
-html[data-theme="white"] .chooser-card.hc .c-name.grad-hc,
-html[data-theme="white"] .switch-track button .switch-name,
-html[data-theme="white"] .hero-shop .hs-name .o,html[data-theme="white"] .hero-shop .hs-name .g,
-html[data-theme="white"] .cal-head .t .o,html[data-theme="white"] .cal-head .t .g{display:inline-block;font-weight:900;text-shadow:none;
--webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-background-image:linear-gradient(90deg,#000000 0%,#101114 30%,#43484f 64%,#868d97 100%)}
-/* 淺色切換鍵未選中一邊店名漸變較淡，選中一邊全色凸顯 */
-html[data-theme="white"] .switch-track button .switch-name{transition:opacity .25s}
-html[data-theme="white"] .switch-track button[aria-pressed="false"] .switch-name{opacity:.55}
-html[data-theme="white"] .switch-track button[aria-pressed="true"] .switch-name{opacity:1}
-/* 深色主題還原原本深藍模式：店名不用漸變、不用黑／白漸變字色，回到加淺色主題之前的顏色與字重；
-   淺色改動只影響淺色。預設深色、主題掣深色排前面（左）保留不變 */
+/* 深色主題店名：不用漸變，維持原本深藍模式顏色與字重；主題掣深色排前面（左）、淺色（預設）排後面（右） */
 html[data-theme="blue"] .shop-grad{color:inherit;-webkit-text-fill-color:currentColor;background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:inherit;text-shadow:inherit}
 html[data-theme="blue"] .chooser-card.nb .c-name,html[data-theme="blue"] .chooser-card.hc .c-name{color:#e3bc5e;-webkit-text-fill-color:#e3bc5e;background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:800}
 html[data-theme="blue"] .switch-track button .switch-name{color:inherit;-webkit-text-fill-color:currentColor;background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:inherit;opacity:1}
@@ -906,11 +548,374 @@ html[data-theme="blue"] .hero-shop .hs-name .o,html[data-theme="blue"] .hero-sho
 html[data-theme="blue"] .cal-head .t .o{color:var(--acc);-webkit-text-fill-color:var(--acc);background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:800}
 html[data-theme="blue"] .cal-head .t .g{color:var(--acc2);-webkit-text-fill-color:var(--acc2);background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:800}
 
+/* ===== 主題兩版：深色（blue，之前深色）／淺色（apple，Apple 顏色版本，預設） ===== */
+/* 兩段主題掣：滑塊闊度一半，位置依次深色／淺色 */
+.theme-switch{display:grid;grid-template-columns:repeat(2,1fr);width:136px;max-width:100%}
+.theme-switch button{min-width:0;padding:0 9px}
+.theme-switch::before{width:calc(50% - 2px)}
+html[data-theme="apple"] .theme-switch{--theme-thumb:calc(100% + 1px)}
+@media(max-width:560px){
+.top .share-btn span{display:none}.top .share-btn{padding:0 9px}
+.theme-switch{width:min(128px,40vw)}
+.theme-switch button{padding:0 2px;font-size:11.5px}
+.lang-pill{padding:0 9px;font-size:12px}
+.top .wrap,.chooser-top{gap:6px}
+}
+@media(max-width:380px){.theme-switch{width:min(120px,38vw)}.theme-switch button{padding:0 1px;font-size:11px}.lang-pill{padding:0 7px}}
+
+/* ---------- Apple 官網版：apple.com 產品頁——白／#f5f5f7 底、#1d1d1f 字、
+   #6e6e73 次要字、#0066cc 連結、#0071e3 膠囊主按鈕、磨砂全寬導覽列、
+   扁平大圓角磚、細分隔線、留白多、無玻璃光暈 ---------- */
+html[data-theme="apple"]{background:#f5f5f7;color-scheme:light}
+html[data-theme="apple"] body{--bg:#fff;--bg2:#f5f5f7;--card:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--acc:#0071e3;--acc2:#0071e3;--acc-ink:#fff;--soft:#f5f5f7;--radius:18px;--btn-r:999px;
+background:linear-gradient(180deg,#fff,#fbfbfd 480px,#f5f5f7 1100px) #f5f5f7;color:var(--ink)}
+html[data-theme="apple"] body[data-shop="HC"]{--acc:#0071e3}
+html[data-theme="apple"] body::before{background:none}
+/* 磨砂全寬導覽列（apple.com global nav） */
+html[data-theme="apple"] .top{background:rgba(251,251,253,.82);border-bottom:1px solid rgba(0,0,0,.08);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:none}
+html[data-theme="apple"] .top .wrap{padding-top:8px;padding-bottom:8px}
+html[data-theme="apple"] body .switcher{top:50px;background:linear-gradient(180deg,rgba(255,255,255,.88) 72%,rgba(255,255,255,0));backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%)}
+html[data-theme="apple"] .lang-pill,html[data-theme="apple"] .share-btn,html[data-theme="apple"] .theme-switch{
+background:rgba(232,232,237,.72);border:1px solid transparent;color:#1d1d1f;backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);box-shadow:none;font-weight:600}
+html[data-theme="apple"] .theme-switch button{color:#6e6e73;font-weight:600}
+html[data-theme="apple"] .theme-switch::before{background:#fff;border:1px solid rgba(0,0,0,.06);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 3px 10px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.10)}
+html[data-theme="apple"] .theme-switch button[aria-pressed="true"]{background:transparent;color:#1d1d1f;box-shadow:none}
+html[data-theme="apple"] .lang-menu{border-radius:18px;background:rgba(251,251,253,.96);border:1px solid rgba(0,0,0,.08);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 18px 44px rgba(0,0,0,.16)}
+html[data-theme="apple"] .lang-option:hover,html[data-theme="apple"] .lang-option:focus-visible{background:#f5f5f7}
+html[data-theme="apple"] .lang-option[aria-checked="true"]{background:#e8f1fd}
+html[data-theme="apple"] .lang-option .lang-check{color:#0066cc}
+/* 分店切換：淺灰軌道＋白滑塊 */
+html[data-theme="apple"] .switch-track{background:#e8e8ed;border:1px solid transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+html[data-theme="apple"] .switch-track::before{background:#fff;border:1px solid rgba(0,0,0,.05);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 4px 14px rgba(0,0,0,.14),0 1px 4px rgba(0,0,0,.08)}
+html[data-theme="apple"] .switch-track button{color:#6e6e73;text-shadow:none;font-weight:700}
+html[data-theme="apple"] .switch-track button[aria-pressed="true"]{color:#1d1d1f;text-shadow:none}
+html[data-theme="apple"] .switch-track button .switch-name{color:inherit;-webkit-text-fill-color:currentColor;background-image:none;font-weight:700;opacity:1}
+/* 產品頁大標題與留白（字體不變，只放大級距） */
+html[data-theme="apple"] .hero{padding-top:34px}
+html[data-theme="apple"] .hero h1{font-size:clamp(36px,7vw,56px);letter-spacing:-.025em;line-height:1.08;margin:24px 0 12px}
+html[data-theme="apple"] .hero .sub{font-size:19px;color:#6e6e73}
+html[data-theme="apple"] h2{letter-spacing:-.02em}
+html[data-theme="apple"] .mark-price strong{color:#1d1d1f;letter-spacing:-.02em}
+html[data-theme="apple"] .shop-grad,html[data-theme="apple"] .chooser-card.nb .c-name,html[data-theme="apple"] .chooser-card.hc .c-name,
+html[data-theme="apple"] .hero-shop .hs-name .o,html[data-theme="apple"] .hero-shop .hs-name .g,
+html[data-theme="apple"] .cal-head .t .o,html[data-theme="apple"] .cal-head .t .g{color:#1d1d1f;-webkit-text-fill-color:#1d1d1f;background-image:none;-webkit-background-clip:border-box;background-clip:border-box;font-weight:800;text-shadow:none}
+html[data-theme="apple"] .chooser-title{letter-spacing:-.025em}
+html[data-theme="apple"] .chooser-title,html[data-theme="apple"] .chooser-sub,html[data-theme="apple"] .chooser-note{text-shadow:none}
+html[data-theme="apple"] .shop-chooser{background:#f5f5f7;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-theme="apple"] .hero-mark .mark-logo,html[data-theme="apple"] .addr-logo{border-color:#d2d2d7;box-shadow:0 6px 20px rgba(0,0,0,.10)}
+/* 扁平磚卡 */
+html[data-theme="apple"] .card,html[data-theme="apple"] .cal-card,html[data-theme="apple"] .faq-item,
+html[data-theme="apple"] .follow a,html[data-theme="apple"] body section.foldable>h2,
+html[data-theme="apple"] body .addr-group .hero-shop,html[data-theme="apple"] .hero-shop,
+html[data-theme="apple"] .mini,html[data-theme="apple"] .personal-cal,html[data-theme="apple"] .chooser-card{
+background:#fff;border:1px solid rgba(0,0,0,.05);backdrop-filter:none;-webkit-backdrop-filter:none;
+box-shadow:0 4px 20px rgba(0,0,0,.05)}
+html[data-theme="apple"] .cal-card,html[data-theme="apple"] .mini,html[data-theme="apple"] .personal-cal{background:#fbfbfd}
+html[data-theme="apple"] body section.foldable>h2{border-radius:18px}
+html[data-theme="apple"] .hero-shop{border-radius:18px}
+html[data-theme="apple"] .chooser-card{border-radius:18px;min-height:92px}
+html[data-theme="apple"] .chooser-card::before{background:none}
+html[data-theme="apple"] .chooser-card:hover{transform:none}
+html[data-theme="apple"] .chooser-card.nb:hover,html[data-theme="apple"] .chooser-card.hc:hover{border-color:rgba(0,0,0,.10);box-shadow:0 10px 30px rgba(0,0,0,.10)}
+html[data-theme="apple"] .chooser-card .c-area{color:#6e6e73}
+/* 小件：淺灰膠囊／磚 */
+html[data-theme="apple"] .pill,html[data-theme="apple"] .mini-tag,html[data-theme="apple"] .months button,
+html[data-theme="apple"] body .cta a,html[data-theme="apple"] .btn-g,html[data-theme="apple"] .seg,
+html[data-theme="apple"] .staff-pick,html[data-theme="apple"] .save-img-btn,
+html[data-theme="apple"] .personal-stat,html[data-theme="apple"] .personal-close,html[data-theme="apple"] .status{
+background:#f5f5f7;border:1px solid transparent;color:#1d1d1f;text-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+html[data-theme="apple"] .months button{border-radius:999px;color:#6e6e73}
+html[data-theme="apple"] .months button.on,html[data-theme="apple"] .seg button.on,html[data-theme="apple"] .seg button.on.hc{
+background:#0071e3;border:1px solid #0071e3;color:#fff;text-shadow:none;box-shadow:none}
+html[data-theme="apple"] .staff-pick{text-shadow:none}
+html[data-theme="apple"] .staff-pick.on{background:#1d1d1f;border:1px solid #1d1d1f;color:#fff;text-decoration:none;box-shadow:none}
+html[data-theme="apple"] .save-img-btn{color:#0066cc}
+/* 主按鈕：Apple 藍膠囊，hover 變亮 */
+html[data-theme="apple"] body .addr-group .p,html[data-theme="apple"] .cta .p,html[data-theme="apple"] .btn-p{
+background:#0071e3;border:1px solid #0071e3;color:#fff;box-shadow:none}
+@media(hover:hover){html[data-theme="apple"] body .addr-group .p:hover,html[data-theme="apple"] .cta .p:hover,html[data-theme="apple"] .btn-p:hover{background:#0077ed}}
+html[data-theme="apple"] body .cta .w .wa-ic,html[data-theme="apple"] body .cta .s .wa-ic{color:#248a3d}
+html[data-theme="apple"] .tag{background:#f5f5f7;color:#0066cc}
+html[data-theme="apple"] .flow-line b,html[data-theme="apple"] .flow-line b.gold{color:#0066cc}
+html[data-theme="apple"] .mini-step .n,html[data-theme="apple"] .fsteps .n{background:#1d1d1f;color:#fff;border:0;box-shadow:none}
+html[data-theme="apple"] .feat .ic{background:#f5f5f7;border:0;color:#0066cc;box-shadow:none}
+html[data-theme="apple"] .status.open{background:#e8f8ee;color:#248a3d}
+html[data-theme="apple"] .status.closed{background:#fdecec;color:#d70015}
+/* 日曆：淺灰格 */
+html[data-theme="apple"] .today-line{color:#1d1d1f}
+html[data-theme="apple"] .day:not(.blank),html[data-theme="apple"] .pday:not(.blank){
+background:#f5f5f7;border:1px solid transparent;border-radius:12px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+html[data-theme="apple"] .day.today,html[data-theme="apple"] .pday.today{border-color:#0071e3;box-shadow:inset 0 0 0 1px #0071e3}
+html[data-theme="apple"] .day.selected,html[data-theme="apple"] .pday.selected{box-shadow:inset 0 0 0 1.5px #0071e3}
+html[data-theme="apple"] .day .today-tag{background:#0071e3;color:#fff;border:0;box-shadow:none}
+html[data-theme="apple"] .cal .wd.we,html[data-theme="apple"] .day.we .d,html[data-theme="apple"] .personal-grid .wd.we,html[data-theme="apple"] .pday.we .pd{color:#d70015}
+html[data-theme="apple"] .cal-notice{background:#f5f5f7;border:1px dashed #d2d2d7}
+html[data-theme="apple"] .personal-stat.work,html[data-theme="apple"] .pday.work .pstatus{color:#248a3d}
+html[data-theme="apple"] .personal-stat.rest,html[data-theme="apple"] .pday.rest .pstatus{color:#d70015}
+html[data-theme="apple"] .personal-stat.other,html[data-theme="apple"] .pday.other .pstatus{color:#0066cc}
+html[data-theme="apple"] .personal-stat.tko,html[data-theme="apple"] .pday.tko .pstatus{color:#0066cc}
+html[data-theme="apple"] .personal-stat.csw,html[data-theme="apple"] .pday.csw .pstatus{color:#b25000}
+/* 追蹤／放大鏡／提示 */
+html[data-theme="apple"] body .follow a .d{color:#6e6e73;text-shadow:none}
+html[data-theme="apple"] body .follow a .go,html[data-theme="apple"] body .follow a.wa .go{color:#0066cc;text-shadow:none}
+html[data-theme="apple"] body .follow a.wa .t{color:#1d1d1f}
+html[data-theme="apple"] body .follow a.wa{border-color:rgba(0,0,0,.05)}
+html[data-theme="apple"] body .follow a.wa .wa-ic{filter:none;color:#248a3d}
+html[data-theme="apple"] .magnifier{background:rgba(251,251,253,.96);border:3px solid #d2d2d7;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 24px 54px rgba(0,0,0,.18)}
+html[data-theme="apple"] .magnifier::before{background:none}
+html[data-theme="apple"] .mag-shop{color:#0066cc}
+html[data-theme="apple"] .mag-shop,html[data-theme="apple"] .mag-date,html[data-theme="apple"] .mag-name{text-shadow:none}
+html[data-theme="apple"] .mag-date{color:#1d1d1f}
+html[data-theme="apple"] .mag-empty{color:#6e6e73;text-shadow:none}
+html[data-theme="apple"] .share-toast{background:#1d1d1f;color:#fff;border:0;box-shadow:0 16px 40px rgba(0,0,0,.24)}
+@media(max-width:560px){
+html[data-theme="apple"] .hero{padding-top:26px}
+}
+
+/* ===== Apple 官網版（按 apple.com/hk 復刻）：白／#f5f5f7 底、#1d1d1f 黑字、#6e6e73 灰字、
+   只有主按鈕與連結用 #0071e3／#0066cc 藍；系統字體 SF／PingFang、字重以 400／600 為主、
+   細分隔線 #d2d2d7、扁平白磚、摺疊行如官網頁尾（左標題、右 chevron、下細線），少顏色少元素 ===== */
+html[data-theme="apple"] body{--bg:#f5f5f7;--bg2:#f5f5f7;--card:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--acc:#0071e3;--acc2:#0071e3;--soft:#f5f5f7;--radius:18px;--btn-r:999px;
+background:#f5f5f7;font-size:17px;line-height:1.47;letter-spacing:-.01em;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang HK","PingFang TC","Helvetica Neue",Helvetica,Arial,sans-serif;
+-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[data-theme="apple"] body::before{background:none}
+/* 頂部導覽：磨砂淺灰全寬列，文字細小、無膠囊框（官網 global nav） */
+html[data-theme="apple"] .top{background:rgba(251,251,253,.8);border-bottom:0;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:none}
+html[data-theme="apple"] .share-btn,html[data-theme="apple"] .lang-pill{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#1d1d1f;font-size:12px;font-weight:400;letter-spacing:-.01em;padding:0 8px}
+html[data-theme="apple"] .share-btn:hover,html[data-theme="apple"] .lang-pill:hover{color:#000}
+html[data-theme="apple"] .lang-menu{background:rgba(251,251,253,.92);border:0;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.14)}
+html[data-theme="apple"] .lang-option{font-weight:400;font-size:14px;border-radius:8px}
+html[data-theme="apple"] .lang-option:hover,html[data-theme="apple"] .lang-option:focus-visible{background:#f5f5f7}
+html[data-theme="apple"] .lang-option[aria-checked="true"]{background:transparent;color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] .lang-option .lang-check{color:#1d1d1f}
+/* 主題／分店切換：淺灰軌道＋白滑塊，選中黑字，未選灰字，無藍色 */
+html[data-theme="apple"] .theme-switch{background:#e8e8ed;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-theme="apple"] .theme-switch::before{background:#fff;border:0;box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.08)}
+html[data-theme="apple"] .theme-switch button{color:#6e6e73;font-size:12px;font-weight:400}
+html[data-theme="apple"] .theme-switch button[aria-pressed="true"]{color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] body .switcher{background:rgba(245,245,247,.82);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-radius:0}
+html[data-theme="apple"] .switch-track{background:#e8e8ed;border:0;box-shadow:none}
+html[data-theme="apple"] .switch-track::before{background:#fff;border:0;box-shadow:0 3px 10px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.08)}
+html[data-theme="apple"] .switch-track button{color:#6e6e73;font-weight:600;font-size:15px}
+html[data-theme="apple"] .switch-track button small{font-weight:400;color:#86868b}
+html[data-theme="apple"] .switch-track button[aria-pressed="true"]{color:#1d1d1f}
+html[data-theme="apple"] .switch-track button[aria-pressed="true"] small{color:#6e6e73}
+/* 選店頁：淺灰底、大標題、白磚 */
+html[data-theme="apple"] .shop-chooser{background:#f5f5f7}
+html[data-theme="apple"] .chooser-title{font-size:clamp(32px,7vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.08;color:#1d1d1f}
+html[data-theme="apple"] .chooser-sub{color:#6e6e73;font-size:17px;font-weight:400}
+html[data-theme="apple"] .chooser-card{background:#fff;border:0;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.04);min-height:92px}
+html[data-theme="apple"] .chooser-card.nb .c-name,html[data-theme="apple"] .chooser-card.hc .c-name{color:#1d1d1f;-webkit-text-fill-color:#1d1d1f;font-weight:600;font-size:21px;letter-spacing:-.01em}
+html[data-theme="apple"] .chooser-card .c-area{color:#6e6e73;font-weight:400;font-size:15px}
+html[data-theme="apple"] .chooser-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.08)}
+html[data-theme="apple"] .chooser-note{color:#86868b;font-size:12px}
+/* Hero：價錢黑字大字，付款灰字；標籤改純文字行，無框無底色 */
+html[data-theme="apple"] .hero{padding-top:36px}
+html[data-theme="apple"] .mark-price strong{color:#1d1d1f;font-weight:600;font-size:40px;letter-spacing:-.02em}
+html[data-theme="apple"] .mark-price .mark-pay{color:#6e6e73;font-weight:400}
+html[data-theme="apple"] .mark-pay .pay-ic{filter:grayscale(1);opacity:.55}
+html[data-theme="apple"] .hero-mark .mark-logo,html[data-theme="apple"] .addr-logo{border:1px solid #d2d2d7;box-shadow:none}
+html[data-theme="apple"] .pill{background:transparent;border:0;box-shadow:none;color:#6e6e73;font-size:14px;font-weight:400;padding:4px 8px;filter:grayscale(1)}
+html[data-theme="apple"] .status{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#1d1d1f;font-size:15px;font-weight:400;padding:6px 10px}
+html[data-theme="apple"] .status.open{background:transparent;color:#1d1d1f}html[data-theme="apple"] .status.open .dot{background:#248a3d}
+html[data-theme="apple"] .status.closed{background:transparent;color:#6e6e73}html[data-theme="apple"] .status.closed .dot{background:#d70015}
+/* 流程小卡／地址卡：白磚、灰數字圈 */
+html[data-theme="apple"] .mini,html[data-theme="apple"] body .addr-group .hero-shop,html[data-theme="apple"] .hero-shop{background:#fff;border:0;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+html[data-theme="apple"] .mini-flow-head{font-weight:600;font-size:17px}
+html[data-theme="apple"] .mini-step{font-weight:400;font-size:14px;color:#1d1d1f}
+html[data-theme="apple"] .mini-step .n,html[data-theme="apple"] .fsteps .n{background:#f5f5f7;color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] .hero-shop .hs-name{font-weight:600}
+html[data-theme="apple"] .hero-shop .hs-name .o,html[data-theme="apple"] .hero-shop .hs-name .g{color:#1d1d1f;-webkit-text-fill-color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] .hero-shop .hs-addr{color:#6e6e73}
+/* 按鈕：主按鈕藍色膠囊白字；次按鈕藍圈藍字透明底（官網「進一步了解／選購」配對），其餘灰白 */
+html[data-theme="apple"] body .addr-group .p,html[data-theme="apple"] .cta .p,html[data-theme="apple"] .btn-p{background:#0071e3;border:1px solid #0071e3;color:#fff;font-weight:400;font-size:17px;box-shadow:none}
+@media(hover:hover){html[data-theme="apple"] body .addr-group .p:hover,html[data-theme="apple"] .cta .p:hover,html[data-theme="apple"] .btn-p:hover{background:#0077ed;border-color:#0077ed}}
+html[data-theme="apple"] body .cta a.w,html[data-theme="apple"] body .cta a.s{background:transparent;border:1px solid #0071e3;color:#0066cc;font-weight:400;font-size:15px;box-shadow:none}
+html[data-theme="apple"] body .cta .w .wa-ic,html[data-theme="apple"] body .cta .s .wa-ic{color:#0066cc}
+@media(hover:hover){html[data-theme="apple"] body .cta a.w:hover,html[data-theme="apple"] body .cta a.s:hover{background:#0071e3;color:#fff}html[data-theme="apple"] body .cta a.w:hover .wa-ic,html[data-theme="apple"] body .cta a.s:hover .wa-ic{color:#fff}}
+/* 時間表：白磚；月份淺灰分段；同事名統一黑色一種 */
+html[data-theme="apple"] #schedule h2{font-size:28px;font-weight:600;letter-spacing:-.02em}
+html[data-theme="apple"] .lead{color:#6e6e73;font-size:15px}
+html[data-theme="apple"] .cal-card{background:#fff;border:0;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+html[data-theme="apple"] .months{background:#e8e8ed;border-radius:999px;padding:3px;gap:0}
+html[data-theme="apple"] .months button{background:transparent;border:0;color:#6e6e73;font-weight:400;font-size:15px;border-radius:999px;box-shadow:none}
+html[data-theme="apple"] .months button.on{background:#fff;border:0;color:#1d1d1f;font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.08)}
+html[data-theme="apple"] .cal-head .t{font-weight:600}
+html[data-theme="apple"] .cal-head .t .o,html[data-theme="apple"] .cal-head .t .g{color:#1d1d1f;-webkit-text-fill-color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] .save-img-btn{background:transparent;border:0;box-shadow:none;color:#0066cc;font-weight:400;font-size:14px}
+html[data-theme="apple"] .today-line{color:#1d1d1f;font-weight:400;font-size:15px}
+html[data-theme="apple"] .today-line .nm{color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] .staff-picker-label{color:#6e6e73;font-weight:400;font-size:14px}
+html[data-theme="apple"] .staff-pick{background:#f5f5f7;border:0;color:#1d1d1f;font-weight:400;box-shadow:none;text-shadow:none}
+html[data-theme="apple"] .staff-pick.on{background:#1d1d1f;border:0;color:#fff;font-weight:600;text-decoration:none;box-shadow:none}
+html[data-theme="apple"] .cal .wd{color:#86868b;font-weight:400;font-size:12px}
+html[data-theme="apple"] .cal .wd.we,html[data-theme="apple"] .day.we .d,html[data-theme="apple"] .personal-grid .wd.we,html[data-theme="apple"] .pday.we .pd{color:#86868b}
+html[data-theme="apple"] .day:not(.blank),html[data-theme="apple"] .pday:not(.blank){background:#f5f5f7;border:1px solid transparent;border-radius:10px;box-shadow:none}
+html[data-theme="apple"] .day .d,html[data-theme="apple"] .pday .pd{font-weight:600;color:#1d1d1f}
+html[data-theme="apple"] .day .name{color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] .day.today,html[data-theme="apple"] .pday.today{border-color:#0071e3;box-shadow:inset 0 0 0 1px #0071e3}
+html[data-theme="apple"] .day.selected,html[data-theme="apple"] .pday.selected{border-color:#1d1d1f;box-shadow:inset 0 0 0 1px #1d1d1f}
+html[data-theme="apple"] .day .today-tag{background:#0071e3;color:#fff;font-weight:600}
+html[data-theme="apple"] .cal-notice{background:#f5f5f7;border:0;color:#6e6e73;font-weight:400;border-radius:12px}
+/* 個人月曆：淺灰底、白格、狀態黑／灰 */
+html[data-theme="apple"] .personal-cal{background:#f5f5f7;border:0;border-radius:18px;box-shadow:none}
+html[data-theme="apple"] .personal-title{color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] .personal-sub{color:#6e6e73;font-weight:400}
+html[data-theme="apple"] .personal-close{background:#e8e8ed;border:0;color:#6e6e73}
+html[data-theme="apple"] .personal-stat{background:#fff;border:0;color:#1d1d1f;font-weight:400}
+html[data-theme="apple"] .personal-stat.work,html[data-theme="apple"] .personal-stat.other,html[data-theme="apple"] .personal-stat.tko,html[data-theme="apple"] .personal-stat.csw{color:#1d1d1f}
+html[data-theme="apple"] .personal-stat.rest{color:#86868b}
+html[data-theme="apple"] .pday:not(.blank){background:#fff}
+html[data-theme="apple"] .pday .pstatus{font-weight:600}
+html[data-theme="apple"] .pday.work .pstatus,html[data-theme="apple"] .pday.other .pstatus,html[data-theme="apple"] .pday.tko .pstatus,html[data-theme="apple"] .pday.csw .pstatus{color:#1d1d1f}
+html[data-theme="apple"] .pday.rest .pstatus{color:#86868b}
+/* 摺疊行：如官網頁尾——透明底、上下細分隔線、左標題右 chevron，無卡無膠囊 */
+html[data-theme="apple"] body section.foldable{max-width:640px}
+html[data-theme="apple"] body section.foldable>h2{background:transparent;border:0;border-top:1px solid #d2d2d7;border-radius:0;box-shadow:none;padding:15px 2px;font-size:17px;font-weight:400;color:#1d1d1f}
+html[data-theme="apple"] body section.foldable:last-of-type>h2{border-bottom:1px solid #d2d2d7}
+html[data-theme="apple"] body section.foldable.open>h2{border-bottom:0;font-weight:600}
+html[data-theme="apple"] body section.foldable>h2::after{content:"⌄";color:#1d1d1f;font-size:20px;font-weight:400;line-height:1;transition:transform .25s}
+html[data-theme="apple"] body section.foldable.open>h2::after{content:"⌄";transform:rotate(180deg)}
+html[data-theme="apple"] body section.foldable>h2:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html[data-theme="apple"] body section.foldable>h2::after{transition:none}}
+/* 展開內容：白磚／細線行，圖標灰底黑線，連結藍字 */
+html[data-theme="apple"] .card,html[data-theme="apple"] .follow a{background:#fff;border:0;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.04);color:#1d1d1f;text-shadow:none}
+html[data-theme="apple"] .feat .ic{background:#f5f5f7;border:0;color:#1d1d1f;box-shadow:none}
+html[data-theme="apple"] .feat h3,html[data-theme="apple"] .flow-card h3{font-weight:600}
+html[data-theme="apple"] .card p,html[data-theme="apple"] .fsteps p{color:#6e6e73}
+html[data-theme="apple"] .tag{background:#f5f5f7;color:#6e6e73;font-weight:400}
+html[data-theme="apple"] .shop-grad{color:#1d1d1f;-webkit-text-fill-color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] .flow-card .order,html[data-theme="apple"] .flow-card.hc .order{color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] .flow-line b,html[data-theme="apple"] .flow-line b.gold{color:#1d1d1f}
+html[data-theme="apple"] .fsteps li::before{background:#d2d2d7}
+html[data-theme="apple"] .fsteps h4{font-weight:600}
+html[data-theme="apple"] .faq-item{background:transparent;border:0;border-bottom:1px solid #d2d2d7;border-radius:0;box-shadow:none;padding:4px 2px;margin-bottom:0}
+html[data-theme="apple"] .faq-q{font-weight:600;font-size:17px}
+html[data-theme="apple"] .faq-item p{color:#6e6e73}
+html[data-theme="apple"] body .follow a .t{font-weight:600;color:#1d1d1f;filter:grayscale(1)}
+html[data-theme="apple"] body .follow a .d{color:#6e6e73;text-shadow:none}
+html[data-theme="apple"] body .follow a .go,html[data-theme="apple"] body .follow a.wa .go{color:#0066cc;font-weight:400;text-shadow:none}
+html[data-theme="apple"] body .follow a.wa{border:0}
+html[data-theme="apple"] body .follow a.wa .wa-ic{color:#1d1d1f;filter:none}
+html[data-theme="apple"] .btn-g{background:transparent;border:1px solid #0071e3;color:#0066cc;font-weight:400;box-shadow:none}
+/* 放大鏡／提示／頁尾 */
+html[data-theme="apple"] .magnifier{background:rgba(251,251,253,.96);border:1px solid #d2d2d7;box-shadow:0 16px 40px rgba(0,0,0,.14)}
+html[data-theme="apple"] .mag-shop{color:#6e6e73;font-weight:400}
+html[data-theme="apple"] .mag-date{color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] .mag-name{color:#1d1d1f;font-weight:600}
+html[data-theme="apple"] .mag-empty{color:#6e6e73;font-weight:400}
+html[data-theme="apple"] .share-toast{background:#1d1d1f;color:#fff;font-weight:400;box-shadow:0 12px 32px rgba(0,0,0,.20)}
+html[data-theme="apple"] footer{border-top:1px solid #d2d2d7;color:#6e6e73;font-size:12px;text-align:left}
+html[data-theme="apple"] footer .b{color:#6e6e73;font-weight:600}
+html[data-theme="apple"] .share-btn:focus-visible,html[data-theme="apple"] .lang-pill:focus-visible,html[data-theme="apple"] body .cta a:focus-visible,html[data-theme="apple"] .months button:focus-visible,html[data-theme="apple"] .staff-pick:focus-visible,html[data-theme="apple"] .save-img-btn:focus-visible,html[data-theme="apple"] .chooser-card:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+@media(max-width:560px){html[data-theme="apple"] .hero{padding-top:26px}html[data-theme="apple"] .mark-price strong{font-size:34px}html[data-theme="apple"] #schedule h2{font-size:24px}}
+
+/* ===== 淺色再調整：選擇按鈕藍框藍字、已選藍底白字、標籤黑字（只影響淺色，深色不變） ===== */
+/* 選店頁：分店按鈕白底藍框、店名與地區藍字 */
+html[data-theme="apple"] .chooser-sub{color:#1d1d1f}
+html[data-theme="apple"] .chooser-card{background:#fff;border:1.5px solid #0071e3;box-shadow:none}
+html[data-theme="apple"] .chooser-card.nb .c-name,html[data-theme="apple"] .chooser-card.hc .c-name{color:#0066cc;-webkit-text-fill-color:#0066cc;transition:color .18s}
+html[data-theme="apple"] .chooser-card .c-area{color:#0066cc;transition:color .18s}
+html[data-theme="apple"] .chooser-card:active{background:#0066cc;border-color:#0066cc}
+html[data-theme="apple"] .chooser-card:active .c-name,html[data-theme="apple"] .chooser-card:active .c-area{color:#fff;-webkit-text-fill-color:#fff}
+/* 頂部小按鈕：分享／Language 藍框藍字 */
+html[data-theme="apple"] .share-btn,html[data-theme="apple"] .lang-pill{background:rgba(255,255,255,.72);border:1px solid #0071e3;color:#0066cc;padding:0 9px}
+html[data-theme="apple"] .lang-option[aria-checked="true"]{background:#0071e3;color:#fff;font-weight:600}
+html[data-theme="apple"] .lang-option[aria-checked="true"] .lang-check{color:#fff}
+/* 上方選項（主題／分店切換）：未選黑字，選中滑塊藍底白字 */
+html[data-theme="apple"] .theme-switch::before{background:#0071e3;box-shadow:0 3px 8px rgba(0,113,227,.28)}
+html[data-theme="apple"] .theme-switch button{color:#1d1d1f}
+html[data-theme="apple"] .theme-switch button[aria-pressed="true"]{color:#fff;font-weight:600}
+html[data-theme="apple"] .switch-track::before{background:#0071e3;box-shadow:0 3px 10px rgba(0,113,227,.28)}
+html[data-theme="apple"] .switch-track button{color:#1d1d1f}
+html[data-theme="apple"] .switch-track button small{color:#6e6e73}
+html[data-theme="apple"] .switch-track button[aria-pressed="true"]{color:#fff}
+html[data-theme="apple"] .switch-track button[aria-pressed="true"] small{color:rgba(255,255,255,.88)}
+html[data-theme="apple"] .switch-track button .switch-name{color:inherit;-webkit-text-fill-color:currentColor}
+/* 標籤字改黑色（可指定髮型師等），不再灰色 */
+html[data-theme="apple"] .pill{color:#000;font-weight:600}
+html[data-theme="apple"] .mark-price .mark-pay{color:#1d1d1f}
+html[data-theme="apple"] .tag{color:#1d1d1f}
+html[data-theme="apple"] .staff-picker-label{color:#000;font-weight:600}
+/* 年份月份／本月同事選擇：未選白底藍框藍字，選中藍底白字 */
+html[data-theme="apple"] .months{background:transparent;padding:0;gap:8px}
+html[data-theme="apple"] .months button{background:#fff;border:1px solid #0071e3;color:#0066cc;font-weight:400;box-shadow:none}
+html[data-theme="apple"] .months button.on{background:#0071e3;border:1px solid #0071e3;color:#fff;font-weight:600;box-shadow:none}
+html[data-theme="apple"] .staff-pick{background:#fff;border:1px solid #0071e3;color:#0066cc;box-shadow:none;text-shadow:none}
+html[data-theme="apple"] .staff-pick.on{background:#0071e3;border:1px solid #0071e3;color:#fff;font-weight:600;text-decoration:none;box-shadow:none}
+html[data-theme="apple"] .save-img-btn{background:#fff;border:1px solid #0071e3;color:#0066cc;box-shadow:none}
+html[data-theme="apple"] .personal-close{background:#fff;border:1px solid #0071e3;color:#0066cc}
+/* 日曆格子保持簡潔，點選日期用藍框（與今日藍框一致） */
+html[data-theme="apple"] .day.selected,html[data-theme="apple"] .pday.selected{border-color:#0071e3;box-shadow:inset 0 0 0 1px #0071e3}
+@media(hover:hover){
+html[data-theme="apple"] .chooser-card:hover{background:#0071e3;border-color:#0071e3;box-shadow:none}
+html[data-theme="apple"] .chooser-card:hover .c-name,html[data-theme="apple"] .chooser-card:hover .c-area{color:#fff;-webkit-text-fill-color:#fff}
+html[data-theme="apple"] .share-btn:hover,html[data-theme="apple"] .lang-pill:hover,
+html[data-theme="apple"] .months button:not(.on):hover,html[data-theme="apple"] .staff-pick:not(.on):hover,
+html[data-theme="apple"] .save-img-btn:hover,html[data-theme="apple"] .personal-close:hover{background:#0071e3;color:#fff}
+}
+html[data-theme="apple"] .theme-switch button:focus-visible,html[data-theme="apple"] .switch-track button:focus-visible,
+html[data-theme="apple"] .personal-close:focus-visible,html[data-theme="apple"] .lang-option:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+
+/* ===== 淺色再調整：標籤還原原本彩色、太淺灰字改深，唔好死氣沉沉（只影響淺色，深色不變） ===== */
+/* 次要灰字由 #6e6e73／#86868b 改深一截，仍然分到主次、但清楚有生氣 */
+html[data-theme="apple"] body{--muted:#48484e}
+html[data-theme="apple"] .chooser-note,html[data-theme="apple"] .hero .sub,
+html[data-theme="apple"] .hero-shop .hs-addr,html[data-theme="apple"] .lead,
+html[data-theme="apple"] .card p,html[data-theme="apple"] .fsteps p,
+html[data-theme="apple"] .faq-item p,html[data-theme="apple"] body .follow a .d,
+html[data-theme="apple"] footer,html[data-theme="apple"] footer .b,
+html[data-theme="apple"] .cal-notice,html[data-theme="apple"] .personal-sub,
+html[data-theme="apple"] .mag-shop,html[data-theme="apple"] .mag-empty,
+html[data-theme="apple"] .switch-track button small,html[data-theme="apple"] .cal .wd,
+html[data-theme="apple"] .personal-grid .wd,html[data-theme="apple"] .row .k{color:#48484e}
+/* 週末日期／休息還原紅色（同深色、淺色版一致），唔再淺灰 */
+html[data-theme="apple"] .cal .wd.we,html[data-theme="apple"] .day.we .d,
+html[data-theme="apple"] .personal-grid .wd.we,html[data-theme="apple"] .pday.we .pd,
+html[data-theme="apple"] .personal-stat.rest,html[data-theme="apple"] .pday.rest .pstatus{color:#c81e1e}
+/* 標籤（可指定髮型師等）：去掉灰階、白底膠囊＋細邊框，emoji 還原原本顏色 */
+html[data-theme="apple"] .pill{filter:none;background:#fff;border:1px solid #d2d2d7;box-shadow:0 2px 8px rgba(0,0,0,.06);color:#1d1d1f;font-weight:700;padding:7px 14px}
+/* 現金／八達通：圖標保留原本綠色／橙紅色，兩個字同分隔符改黑色，不用其他顏色 */
+html[data-theme="apple"] .mark-pay .pay-ic{filter:none;opacity:1}
+html[data-theme="apple"] .mark-price .mark-pay{font-weight:700}
+html[data-theme="apple"] .mark-pay .pay-item:first-child,html[data-theme="apple"] .mark-pay .pay-item:last-child{color:#000}
+html[data-theme="apple"] .mark-pay .pay-sep{color:#000;opacity:1}
+/* 營業狀態／流程數字／特色圖標／追蹤標題還原彩色 */
+html[data-theme="apple"] .status{font-weight:600}
+html[data-theme="apple"] .status.open{color:#1a7a37}
+html[data-theme="apple"] .status.closed{color:#c81e1e}
+html[data-theme="apple"] .mini-step .n,html[data-theme="apple"] .fsteps .n{background:#0071e3;color:#fff}
+html[data-theme="apple"] .feat .ic{background:#e8f1fd;color:#0066cc}
+html[data-theme="apple"] body .follow a .t{filter:none}
+html[data-theme="apple"] body .follow a.wa .wa-ic,html[data-theme="apple"] body .cta .w .wa-ic,
+html[data-theme="apple"] body .cta .s .wa-ic{color:#128c4a}
+@media(hover:hover){html[data-theme="apple"] body .cta a.w:hover .wa-ic,html[data-theme="apple"] body .cta a.s:hover .wa-ic{color:#fff}}
+
+/* ===== 淺色個人月曆：將軍澳用 Apple 藍、長沙灣還原之前金黃色、休息紅色
+   （日曆顯示同導出圖片一致，導出顏色見 statColor；只影響淺色，深色不變） ===== */
+html[data-theme="apple"] .personal-stat.tko,html[data-theme="apple"] .pday.tko .pstatus{color:#0066cc}
+html[data-theme="apple"] .personal-stat.csw,html[data-theme="apple"] .pday.csw .pstatus{color:#8a6d00}
+html[data-theme="apple"] .personal-stat.rest,html[data-theme="apple"] .pday.rest .pstatus{color:#c81e1e}
+/* 放大鏡個人標籤跟返同一組顏色（整店同事名 --c 在 Apple 本來就是黑色，不受影響） */
+html[data-theme="apple"] .mag-name{color:var(--c,#1d1d1f)}
+
+/* ===== 摺疊下拉動畫（深色／淺色兩版一致）：如 apple.com 頁尾——點標題後內容平滑向下滑出、
+   下方分隔線跟住推落，收起時平滑縮回；淺色 chevron 同步旋轉，深色維持原本 ＋／－ ===== */
+html[data-theme="apple"] body section.foldable>.fold-body,html[data-theme="blue"] body section.foldable>.fold-body{display:grid;grid-template-rows:0fr;margin-top:0;
+transition:grid-template-rows .45s cubic-bezier(.28,.11,.32,1),margin-top .45s cubic-bezier(.28,.11,.32,1)}
+html[data-theme="apple"] body section.foldable.open>.fold-body,html[data-theme="blue"] body section.foldable.open>.fold-body{grid-template-rows:1fr;margin-top:14px}
+html[data-theme="apple"] body section.foldable .fold-inner,html[data-theme="blue"] body section.foldable .fold-inner{min-height:0;overflow:hidden;opacity:0;transform:translateY(-8px);visibility:hidden;
+transition:opacity .3s ease,transform .45s cubic-bezier(.28,.11,.32,1),visibility 0s linear .45s}
+html[data-theme="apple"] body section.foldable.open .fold-inner,html[data-theme="blue"] body section.foldable.open .fold-inner{opacity:1;transform:none;visibility:visible;
+transition:opacity .35s ease .04s,transform .45s cubic-bezier(.28,.11,.32,1),visibility 0s}
+html[data-theme="apple"] body section.foldable>h2::after{transition:transform .45s cubic-bezier(.28,.11,.32,1)}
+
 </style></head>
 <body data-shop="NB" class="chooser-open">
 <noscript><style>.shop-chooser{display:none}body.chooser-open{overflow:auto}</style></noscript>
 <div class="shop-chooser" id="shopChooser" role="dialog" aria-modal="true" aria-labelledby="chooserTitle">
-<div class="chooser-top"><div class="theme-switch" role="group" aria-label="主題 Theme"><button type="button" data-theme-option="blue" aria-pressed="true"><span data-zh="深色" data-en="Dark">深色</span></button><button type="button" data-theme-option="white" aria-pressed="false"><span data-zh="淺色" data-en="Light">淺色</span></button></div>
+<div class="chooser-top"><div class="theme-switch" role="group" aria-label="主題 Theme"><button type="button" data-theme-option="blue" aria-pressed="false"><span data-zh="深色" data-en="Dark">深色</span></button><button type="button" data-theme-option="apple" aria-pressed="true"><span data-zh="淺色" data-en="Light">淺色</span></button></div>
 <div class="lang-wrap chooser-lang"><button type="button" class="lang-pill" aria-haspopup="menu" aria-expanded="false" aria-label="Language">Language<svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button><div class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" class="lang-option" role="menuitemradio" aria-checked="true" data-lang-option="zh"><span>繁體中文</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="en"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="zhs"><span>簡體中文</span><span class="lang-check" aria-hidden="true">✓</span></button></div></div></div>
 <div class="chooser-inner">
 <h1 class="chooser-title" id="chooserTitle" data-zh="選擇分店" data-en="Choose a shop">選擇分店</h1>
@@ -929,7 +934,7 @@ html[data-theme="blue"] .cal-head .t .g{color:var(--acc2);-webkit-text-fill-colo
 <header class="top">
 <div class="wrap">
 <div class="share-row"><button type="button" class="share-btn" id="shareBtn" aria-label="分享網站 Share this page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg><span data-zh="分享網站" data-en="Share this page">分享網站</span></button></div>
-<div class="theme-switch" role="group" aria-label="主題 Theme"><button type="button" data-theme-option="blue" aria-pressed="true"><span data-zh="深色" data-en="Dark">深色</span></button><button type="button" data-theme-option="white" aria-pressed="false"><span data-zh="淺色" data-en="Light">淺色</span></button></div>
+<div class="theme-switch" role="group" aria-label="主題 Theme"><button type="button" data-theme-option="blue" aria-pressed="false"><span data-zh="深色" data-en="Dark">深色</span></button><button type="button" data-theme-option="apple" aria-pressed="true"><span data-zh="淺色" data-en="Light">淺色</span></button></div>
 <div class="lang-wrap"><button type="button" class="lang-pill" aria-haspopup="menu" aria-expanded="false" aria-label="Language">Language<svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg></button><div class="lang-menu" role="menu" aria-label="Language" hidden><button type="button" class="lang-option" role="menuitemradio" aria-checked="true" data-lang-option="zh"><span>繁體中文</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="en"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button><button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang-option="zhs"><span>簡體中文</span><span class="lang-check" aria-hidden="true">✓</span></button></div></div></div>
 </header>
 
@@ -967,8 +972,8 @@ html[data-theme="blue"] .cal-head .t .g{color:var(--acc2);-webkit-text-fill-colo
 <div class="mini-step"><span class="n">3</span><span data-zh="剪髮" data-en="Haircut">剪髮</span></div>
 </div></div>
 <div class="cta"><a class="p" id="heroNav" href="https://www.google.com/maps/search/?api=1&amp;query=NB+CUT+%E5%B0%87%E8%BB%8D%E6%BE%B3%E5%AF%B6%E7%9B%88%E8%8A%B1%E5%9C%92%E5%95%86%E5%A0%B4%E5%9C%B0%E4%B8%8B+S10C" target="_blank" rel="noopener">📍 導航前往</a>
-<a class="w" href="https://wa.me/message/WL2PQCN74DPTL1" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-zh="WhatsApp 聯絡" data-en="WhatsApp us">WhatsApp 聯絡</span></a>
-<a class="s" href="tel:+85263330567" aria-label="致電 6333 0567"><svg class="tel-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span data-zh="電話 6333 0567" data-en="Call 6333 0567">電話 6333 0567</span></a></div>
+<a class="w" href="https://whatsapp.com/channel/0029Va6r0hDKrWQuvrLhTI1N" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-zh="WhatsApp 頻道" data-en="WhatsApp channel">WhatsApp 頻道</span></a>
+<a class="s" href="https://wa.me/message/WL2PQCN74DPTL1" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-zh="WhatsApp 聯絡" data-en="WhatsApp us">WhatsApp 聯絡</span></a></div>
 </div>
 
 <section id="schedule"><h2 data-zh="同事上班時間表" data-en="Staff roster">同事上班時間表</h2>
@@ -1069,16 +1074,18 @@ html[data-theme="blue"] .cal-head .t .g{color:var(--acc2);-webkit-text-fill-colo
 <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
 <script>
 var lang='zh'; /* zh=繁體中文（默認） en=English zhs=簡體中文 */
-/* 主題：blue=深色（首次開啟預設深色，不要預設淺色） white=淺色；選擇記在裝置，下次開啟跟上次 */
-var theme=document.documentElement.dataset.theme==='white'?'white':'blue';
+/* 主題兩版：blue=深色（之前深色） apple=淺色（Apple 顏色版本，首次開啟預設）；選擇記在裝置，下次開啟跟上次 */
+var THEMES=['blue','apple'];
+var theme=THEMES.indexOf(document.documentElement.dataset.theme)>=0?document.documentElement.dataset.theme:'apple';
 /* 同事名字顏色：深色維持各自固定顏色；淺色統一深藍一種 */
-function staffColor(s){return theme==='white'?'#16233a':s.color}
+function staffColor(s){if(theme==='apple')return '#1d1d1f';return s.color}
 function statColor(key){
-if(theme==='white')return{tko:'#0b6fa4',csw:'#8a6d00',work:'#16335c',rest:'#c64545',other:'#16335c',magOther:'#16335c'}[key];
+/* 淺色：將軍澳 Apple 藍 #0066cc、長沙灣還原之前金黃色 #8a6d00、休息紅色（同日曆顯示一致） */
+if(theme==='apple')return{tko:'#0066cc',csw:'#8a6d00',work:'#1d1d1f',rest:'#c81e1e',other:'#1d1d1f',magOther:'#1d1d1f'}[key];
 return{tko:'#8ed1f5',csw:'#fff6a3',work:'#5fce96',rest:'#ff8787',other:'#8fd3ff',magOther:'#74c0fc'}[key]}
 function applyTheme(t,save){theme=t;document.documentElement.dataset.theme=t;
 document.querySelectorAll('[data-theme-option]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-theme-option')===t?'true':'false')});
-var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='white'?'#ffffff':'#0b1222');
+var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='apple'?'#f5f5f7':'#0b1222');
 if(save){try{localStorage.setItem('nbhc-theme-v3',t)}catch(e){}}}
 var themeDragged=false;
 document.querySelectorAll('[data-theme-option]').forEach(function(b){
@@ -1086,9 +1093,10 @@ b.addEventListener('click',function(){if(themeDragged){themeDragged=false;return
 /* 主題切換掣左右滑動：滑塊跟手，放手按位置切換淺色／深色；點按照常 */
 document.querySelectorAll('.theme-switch').forEach(function(sw){
 var startX=null,startThumb=0,moved=false;
-function thumbMax(){return sw.clientWidth/2-2}
+function segW(){return sw.clientWidth/THEMES.length}
+function thumbMax(){return segW()*(THEMES.length-1)}
 sw.addEventListener('pointerdown',function(e){startX=e.clientX;moved=false;
-startThumb=(theme==='white'?thumbMax():0);sw.classList.add('dragging');
+startThumb=THEMES.indexOf(theme)*segW();sw.classList.add('dragging');
 try{sw.setPointerCapture(e.pointerId)}catch(err){}});
 sw.addEventListener('pointermove',function(e){if(startX===null)return;
 var dx=e.clientX-startX;if(Math.abs(dx)>4)moved=true;if(!moved)return;
@@ -1097,7 +1105,7 @@ sw.style.setProperty('--theme-thumb',x+'px')});
 function endDrag(e){if(startX===null)return;var wasMoved=moved;startX=null;moved=false;
 sw.classList.remove('dragging');sw.style.removeProperty('--theme-thumb');
 themeDragged=true;setTimeout(function(){themeDragged=false},350);
-var r=sw.getBoundingClientRect();var px=(e.clientX-r.left)/r.width;var t=px<0.5?'blue':'white';
+var r=sw.getBoundingClientRect();var px=(e.clientX-r.left)/r.width;var t=THEMES[Math.max(0,Math.min(THEMES.length-1,Math.floor(px*THEMES.length)))];
 if(t!==theme){applyTheme(t,true);renderCal()}}
 sw.addEventListener('pointerup',endDrag);
 sw.addEventListener('pointercancel',function(){startX=null;moved=false;sw.classList.remove('dragging');sw.style.removeProperty('--theme-thumb')});
@@ -1109,13 +1117,13 @@ function toZhs(s){return String(s).replace(/[\u4e00-\u9fff]/g,function(c){return
 function T(zh,en){return lang==='en'?en:(lang==='zhs'?toZhs(zh):zh)}
 /* 同事固定顏色（跨店、跨月固定；Jacky 不變，Ail／Heidy 同一粉紅色，其餘用較深色） */
 var STAFF=[
-{id:'ivan',name:'Ivan',full:'Ivan Kwok',color:'#ff8a00',colorW:'#cc6200',shops:['NB','HC']},
-{id:'heidykenny',name:'Heidy',full:'Heidy Yu',color:'#ff4d94',colorW:'#d81b6a',shops:['HC']},
-{id:'jacky',name:'Jacky',full:'Jacky Luo',color:'#4dabf7',colorW:'#1971c2',shops:['HC']},
-{id:'ken',name:'Ken',full:'Ken Chan',color:'#1faa59',colorW:'#0e7a3d',shops:['HC']},
-{id:'joe',name:'Joe',full:'Joe Tang',color:'#f03e3e',colorW:'#d92b2b',shops:['HC']},
-{id:'ail',name:'Ail',full:'Ail Li',color:'#ff4d94',colorW:'#d81b6a',shops:['NB']},
-{id:'hinson',name:'Hinson',full:'Hinson Tam',color:'#9b5de5',colorW:'#7b2fbf',shops:['NB']}
+{id:'ivan',name:'Ivan',full:'Ivan Kwok',color:'#ff8a00',shops:['NB','HC']},
+{id:'heidykenny',name:'Heidy',full:'Heidy Yu',color:'#ff4d94',shops:['HC']},
+{id:'jacky',name:'Jacky',full:'Jacky Luo',color:'#4dabf7',shops:['HC']},
+{id:'ken',name:'Ken',full:'Ken Chan',color:'#1faa59',shops:['HC']},
+{id:'joe',name:'Joe',full:'Joe Tang',color:'#f03e3e',shops:['HC']},
+{id:'ail',name:'Ail',full:'Ail Li',color:'#ff4d94',shops:['NB']},
+{id:'hinson',name:'Hinson',full:'Hinson Tam',color:'#9b5de5',shops:['NB']}
 ];
 var STAFF_BY_ID={};STAFF.forEach(function(s){STAFF_BY_ID[s.id]=s});
 /* 2026年12月及2027年1月時間表（店鋪管理同步，1–31日代碼：NB=NB上班、LK=HC上班、LT不計HC上班、O休息） */
@@ -1311,14 +1319,10 @@ selectedStaffId=null;renderCal();
 });
 
 /* 保存月曆：以 Canvas 直接繪製 PNG（不依賴外部套件）。液態玻璃只用淺色模式：
-   淺色整張月曆一塊大玻璃卡浮起（柔和陰影＋左上高光＋大圓角），日曆格、星期膠囊、圖例條逐件玻璃浮起；
-   深色模式不改，還原原本版面（深藍底、實色日曆格、無大玻璃卡／膠囊／光暈／陰影）。
+   淺色整張月曆一塊大卡（純白扁平＋大圓角），日曆格、星期膠囊、圖例條跟淺色調色；
+   深色模式原本版面（深藍底、實色日曆格、無大卡／膠囊／光暈／陰影）。
    生成後直接觸發系統分享（帶圖片檔案），不先彈預覽；系統不支援分享檔案時才直接下載圖片。 */
 var IMG_FONT='"PingFang HK","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif';
-function hexRgba(hex,a){
-var n=parseInt(hex.slice(1),16);
-return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
-}
 function rrPath(ctx,x,y,w,h,r){
 r=Math.min(r,w/2,h/2);
 ctx.beginPath();
@@ -1327,109 +1331,54 @@ ctx.lineTo(x+w,y+h-r);ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
 ctx.lineTo(x+r,y+h);ctx.arcTo(x,y+h,x,y+h-r,r);
 ctx.lineTo(x,y+r);ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
 }
-/* 導出圖片調色跟頁面主題一致：淺色只用白＋淺藍（無淺黃／橙／青綠），深色維持原本深藍＋店色 */
-function imgPal(){return theme==='white'
-?{bg0:'#f2f7fc',bg1:'#ffffff',ink:'#1b2a3d',muted:'#5a6d82',we:'#c64545',todayInk:'#14507f',accentNB:'#1a6fb5',accentHC:'#1a6fb5',glow2:'rgba(147,197,253,.22)',
-cardCast:'#f8fcff',cardBase:'rgba(255,255,255,.38)',cardStops:['rgba(255,255,255,.82)','rgba(255,255,255,.40)','rgba(226,240,255,.58)'],
-cellCast:'#ffffff',cellBase:'rgba(255,255,255,.34)',cellStops:['rgba(255,255,255,.92)','rgba(255,255,255,.46)','rgba(230,242,255,.62)'],
-pillStops:['rgba(255,255,255,.96)','rgba(255,255,255,.52)','rgba(228,241,255,.68)'],
-todayStops:['rgba(255,255,255,.88)','rgba(255,255,255,.28)','rgba(198,226,255,.58)'],
-shadow:'rgba(70,115,170,.20)',shadowCard:'rgba(70,115,170,.28)',
-lineTop:'rgba(255,255,255,.98)',lineBot:'rgba(148,178,214,.42)',sheenA:.55,innerA:.95,shade:'rgba(110,155,205,.15)'}
-:{bg0:'#0e1830',bg1:'#0b1222',ink:'#f4f1ea',muted:'#a9b8cf',we:'#ff9d97',todayInk:'#1a1206',accentNB:'#f09a3e',accentHC:'#e3bc5e',glow2:'rgba(64,145,255,.12)',
+/* 導出圖片調色跟頁面主題一致：淺色用 Apple 白／#f5f5f7＋Apple 藍，深色維持原本深藍＋店色 */
+function imgPal(){
+if(theme==='apple')return{bg0:'#f5f5f7',bg1:'#ffffff',ink:'#1d1d1f',muted:'#48484e',we:'#c81e1e',todayInk:'#ffffff',accentNB:'#0071e3',accentHC:'#0071e3',glow2:'rgba(0,0,0,0)',
+cardCast:'#ffffff',cardBase:'#ffffff',cardStops:['#ffffff','#ffffff','#ffffff'],
+cellCast:'#f5f5f7',cellBase:'#f5f5f7',cellStops:['#f5f5f7','#f5f5f7','#f5f5f7'],
+pillStops:['#e8e8ed','#e8e8ed','#e8e8ed'],
+todayStops:['#0071e3','#0071e3','#0071e3'],
+shadow:'rgba(0,0,0,.06)',shadowCard:'rgba(0,0,0,.08)',
+lineTop:'rgba(0,0,0,.06)',lineBot:'rgba(0,0,0,.06)',sheenA:0,innerA:0,shade:'rgba(0,0,0,0)'};
+return {bg0:'#0e1830',bg1:'#0b1222',ink:'#f4f1ea',muted:'#a9b8cf',we:'#ff9d97',todayInk:'#1a1206',accentNB:'#f09a3e',accentHC:'#e3bc5e',glow2:'rgba(64,145,255,.12)',
 cardCast:'#121e36',cardBase:'rgba(15,26,46,.55)',cardStops:['rgba(255,255,255,.16)','rgba(255,255,255,.045)','rgba(255,255,255,.10)'],
 cellCast:'#16263f',cellBase:'rgba(17,30,54,.50)',cellStops:['rgba(255,255,255,.17)','rgba(255,255,255,.05)','rgba(255,255,255,.11)'],
 pillStops:['rgba(255,255,255,.20)','rgba(255,255,255,.06)','rgba(255,255,255,.12)'],
 todayStops:['rgba(255,255,255,.40)','rgba(255,255,255,.06)','rgba(255,255,255,.18)'],
 shadow:'rgba(0,0,0,.40)',shadowCard:'rgba(0,0,0,.48)',
 lineTop:'rgba(255,255,255,.52)',lineBot:'rgba(255,255,255,.16)',sheenA:.30,innerA:.55,shade:'rgba(0,0,0,.20)'}}
-function glassStops(ctx,x,y,w,h,stops){
-var g=ctx.createLinearGradient(x,y,x+w*.35,y+h);
-g.addColorStop(0,stops[0]);g.addColorStop(.52,stops[1]);g.addColorStop(1,stops[2]);return g;
-}
-/* 導出件（Canvas 版）：液態玻璃只限淺色——先以實色底投下柔和陰影令整件浮起，再疊半透明玻璃漸變、
-   左上橢圓高光、底部內側暗影、上亮下淡邊框同內側頂部反光；kind: card 大卡／cell 日曆格／
-   today 今日格（主題色光圈）／pill 膠囊（星期、圖例）／todayPill 今日標籤。
-   深色模式還原原本版面：無大卡、無星期／圖例膠囊、無陰影高光，日曆格實色深藍、今日標籤實色店色。 */
+/* 導出件（Canvas 版）：淺色扁平白／#f5f5f7（今日格 Apple 藍圈、今日標籤實色）；
+   kind: card 大卡／cell 日曆格／today 今日格／pill 膠囊（星期、圖例）／todayPill 今日標籤。
+   深色模式原本版面：無大卡、無星期／圖例膠囊，日曆格實色深藍、今日標籤實色店色。 */
 function drawGlass(ctx,x,y,w,h,r,kind,accent){
-if(theme!=='white'){
+if(theme==='apple'){
+var ap=imgPal();
+rrPath(ctx,x,y,w,h,r);
+ctx.fillStyle=kind==='card'?'#ffffff':kind==='todayPill'?accent:kind==='pill'?'#e8e8ed':'#f5f5f7';ctx.fill();
+if(kind==='card'){ctx.lineWidth=1.5;ctx.strokeStyle='rgba(0,0,0,.06)';ctx.stroke()}
+if(kind==='today'){rrPath(ctx,x+2,y+2,w-4,h-4,Math.max(r-2,1));
+ctx.lineWidth=4;ctx.strokeStyle=accent;ctx.stroke()}
+return;
+}
 if(kind==='card'||kind==='pill')return;
 rrPath(ctx,x,y,w,h,r);
 ctx.fillStyle=kind==='todayPill'?accent:'#182a4a';ctx.fill();
 if(kind==='today'){rrPath(ctx,x+2,y+2,w-4,h-4,Math.max(r-2,1));
 ctx.lineWidth=4;ctx.strokeStyle=accent;ctx.stroke()}
-return;
 }
-var pal=imgPal(),cast,base,stops,sh,blur,dy;
-if(kind==='card'){cast=pal.cardCast;base=pal.cardBase;stops=pal.cardStops;sh=pal.shadowCard;blur=44;dy=24}
-else if(kind==='pill'){cast=pal.cellCast;base=pal.cellBase;stops=pal.pillStops;sh=pal.shadow;blur=18;dy=8}
-else if(kind==='todayPill'){cast=theme==='white'?'#d6ebff':accent;base=cast;stops=pal.todayStops;sh=theme==='white'?pal.shadow:hexRgba(accent,.45);blur=16;dy=6}
-else{cast=pal.cellCast;base=pal.cellBase;stops=pal.cellStops;blur=kind==='today'?26:20;dy=10;
-sh=kind==='today'?(theme==='white'?'rgba(26,111,181,.35)':hexRgba(accent,.50)):pal.shadow}
-ctx.save();
-ctx.shadowColor=sh;ctx.shadowBlur=blur;ctx.shadowOffsetY=dy;
-rrPath(ctx,x,y,w,h,r);ctx.fillStyle=cast;ctx.fill();
-ctx.restore();
-rrPath(ctx,x,y,w,h,r);ctx.fillStyle=base;ctx.fill();
-rrPath(ctx,x,y,w,h,r);ctx.fillStyle=glassStops(ctx,x,y,w,h,stops);ctx.fill();
-ctx.save();rrPath(ctx,x,y,w,h,r);ctx.clip();
-ctx.save();ctx.translate(x+w*.26,y+h*.06);ctx.rotate(-.22);ctx.scale(1,.42);
-var sr=Math.max(w*.62,40),sheen=ctx.createRadialGradient(0,0,0,0,0,sr);
-sheen.addColorStop(0,'rgba(255,255,255,'+pal.sheenA+')');sheen.addColorStop(1,'rgba(255,255,255,0)');
-ctx.fillStyle=sheen;ctx.beginPath();ctx.arc(0,0,sr,0,Math.PI*2);ctx.fill();ctx.restore();
-var shade=ctx.createLinearGradient(0,y+h*.62,0,y+h);
-shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(1,pal.shade);
-ctx.fillStyle=shade;ctx.fillRect(x,y,w,h);
-ctx.restore();
-var line=ctx.createLinearGradient(0,y,0,y+h);
-line.addColorStop(0,pal.lineTop);line.addColorStop(1,pal.lineBot);
-rrPath(ctx,x+.75,y+.75,w-1.5,h-1.5,Math.max(r-1,1));
-ctx.lineWidth=1.5;ctx.strokeStyle=line;ctx.stroke();
-var inner=ctx.createLinearGradient(0,y,0,y+h*.45);
-inner.addColorStop(0,'rgba(255,255,255,'+pal.innerA+')');inner.addColorStop(1,'rgba(255,255,255,0)');
-rrPath(ctx,x+2.5,y+2.5,w-5,h-5,Math.max(r-3,1));
-ctx.lineWidth=1.5;ctx.strokeStyle=inner;ctx.stroke();
-if(kind==='today'){
-rrPath(ctx,x+2,y+2,w-4,h-4,Math.max(r-2,1));
-ctx.lineWidth=4;ctx.strokeStyle=accent;ctx.stroke();
-}
-}
-/* 保存圖片店名標題跟頁面統一：淺色深黑到淺灰漸變；深色還原原本店色（NB 橙／HC 金），不套用漸變 */
-function shopNameGrad(ctx,x,w){if(theme!=='white')return calShop==='NB'?'#f09a3e':'#e3bc5e';
-var g=ctx.createLinearGradient(x,0,x+w,0);
-var stops=['#000000','#101114','#43484f','#868d97'];
-g.addColorStop(0,stops[0]);g.addColorStop(.3,stops[1]);g.addColorStop(.64,stops[2]);g.addColorStop(1,stops[3]);return g}
+/* 保存圖片店名標題跟頁面統一：淺色黑色；深色原本店色（NB 橙／HC 金） */
+function shopNameGrad(ctx,x,w){if(theme==='apple')return '#1d1d1f';
+return calShop==='NB'?'#f09a3e':'#e3bc5e'}
 function imgCanvas(W,H,accent){
 var cv=document.createElement('canvas');cv.width=W;cv.height=H;
 var ctx=cv.getContext('2d'),pal=imgPal();
 var g=ctx.createLinearGradient(0,0,0,H);
 g.addColorStop(0,pal.bg0);g.addColorStop(1,pal.bg1);
 ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-/* 光暈＋大玻璃卡只限淺色模式；深色模式還原原本深藍底版面，不加光暈、不加大卡 */
-if(theme==='white'){
-/* 背景柔和光暈（淺色只用淺藍），襯托玻璃浮起 */
-var glow=ctx.createRadialGradient(90,40,0,90,40,560);
-glow.addColorStop(0,hexRgba(accent,.10));glow.addColorStop(1,hexRgba(accent,0));
-ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
-var glow2=ctx.createRadialGradient(W-70,190,0,W-70,190,560);
-glow2.addColorStop(0,pal.glow2);glow2.addColorStop(1,'rgba(64,145,255,0)');
-ctx.fillStyle=glow2;ctx.fillRect(0,0,W,H);
-var glow3=ctx.createRadialGradient(70,H-120,0,70,H-120,520);
-glow3.addColorStop(0,'rgba(191,219,254,.20)');
-glow3.addColorStop(1,'rgba(64,145,255,0)');
-ctx.fillStyle=glow3;ctx.fillRect(0,0,W,H);
-/* 整張月曆一塊大玻璃卡浮起：大圓角＋柔和陰影＋高光，內容全部在卡內 */
+/* 大卡只限淺色（純白扁平、無光暈）；深色原本深藍底、無大卡 */
+if(theme!=='blue'){
+/* 整張月曆一塊大卡：大圓角，內容全部在卡內 */
 drawGlass(ctx,24,24,W-48,H-48,44,'card',accent);
-/* 卡內透出背景光暈的色澤，令玻璃有通透感 */
-ctx.save();rrPath(ctx,24,24,W-48,H-48,44);ctx.clip();
-var tint=ctx.createRadialGradient(120,60,0,120,60,520);
-tint.addColorStop(0,hexRgba(accent,.06));tint.addColorStop(1,hexRgba(accent,0));
-ctx.fillStyle=tint;ctx.fillRect(0,0,W,H);
-var tint2=ctx.createRadialGradient(W-90,220,0,W-90,220,520);
-tint2.addColorStop(0,'rgba(147,197,253,.12)');
-tint2.addColorStop(1,'rgba(64,145,255,0)');
-ctx.fillStyle=tint2;ctx.fillRect(0,0,W,H);
-ctx.restore();
 }
 ctx.textBaseline='alphabetic';
 return{cv:cv,ctx:ctx};
@@ -1439,7 +1388,7 @@ var wd=lang==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','一','二
 ctx.font='800 30px '+IMG_FONT;ctx.textAlign='center';
 wd.forEach(function(w,i){
 var x=pad+i*(colW+gap);
-/* 星期膠囊只限淺色液態玻璃；深色原本版面只顯示星期字 */
+/* 星期膠囊只限淺色；深色原本版面只顯示星期字 */
 drawGlass(ctx,x,y-32,colW,44,22,'pill');
 ctx.fillStyle=(i===0||i===6)?imgPal().we:imgPal().muted;
 ctx.fillText(w,x+colW/2,y);
@@ -1451,7 +1400,7 @@ ctx.textAlign='center';
 ctx.font='700 29px '+IMG_FONT;ctx.fillStyle=imgPal().muted;
 ctx.fillText(T(info.addrZh,info.addrEn)+' · '+T(info.mtrZh,info.mtrEn).replace('🚇 ',''),W/2,y);
 ctx.font='900 32px '+IMG_FONT;ctx.fillStyle=imgPal().ink;
-ctx.fillText('nbhouse.github.io',W/2,y+46);
+ctx.fillText('NBHouse.GitHub.io',W/2,y+46);
 ctx.textAlign='left';
 }
 function currentCalYM(){
@@ -1732,7 +1681,7 @@ function syncFolds(){
 document.querySelectorAll('section.foldable').forEach(function(sec){
 var h=sec.querySelector('h2');if(!h)return;
 h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded',sec.classList.contains('open'))})}
-/* 地址卡＋導航按鈕＋WhatsApp／電話組：整組放在時間表日曆下面（地址卡→導航→WhatsApp左／電話右） */
+/* 地址卡＋導航按鈕＋WhatsApp 組：整組放在時間表日曆下面（地址卡→導航→WhatsApp頻道左／WhatsApp聯絡右） */
 var addrGroup=document.getElementById('addrGroup');
 addrGroup.appendChild(document.querySelector('.hero-shop-wrap'));
 addrGroup.appendChild(document.getElementById('heroNav'));
@@ -1741,6 +1690,13 @@ addrGroup.appendChild(document.querySelector('.cta'));
 var howSec=document.getElementById('how'),featSec=document.getElementById('features'),faqSec=document.getElementById('faq');
 faqSec.parentNode.insertBefore(howSec,faqSec);
 faqSec.parentNode.insertBefore(featSec,faqSec);
+/* 摺疊內容包一層 fold-body／fold-inner：深色／淺色兩版都靠 CSS grid 高度過渡做官網式平滑下拉／收起 */
+document.querySelectorAll('section.foldable').forEach(function(sec){
+var foldBody=document.createElement('div');foldBody.className='fold-body';foldBody.id=sec.id+'-body';
+var foldInner=document.createElement('div');foldInner.className='fold-inner';
+while(sec.children.length>1){foldInner.appendChild(sec.children[1])}
+foldBody.appendChild(foldInner);sec.appendChild(foldBody);
+var foldH=sec.querySelector('h2');if(foldH)foldH.setAttribute('aria-controls',foldBody.id);});
 function syncHowTitle(){
 document.getElementById('howTitle').textContent=T('剪髮流程詳情','How it works in detail');}
 document.querySelectorAll('section.foldable>h2').forEach(function(h){
